@@ -18,8 +18,10 @@
 
 失败构成：
 
-- Firefox 真正拒绝 **402 条**：其中 55 条是成对规则（54 条带 AdGuard-only 选项组合，uBO 侧拒绝但 AdGuard 侧仍保留；另 1 条为其他选择器错误，同样保留 AdGuard 侧），347 条非成对规则。非成对规则按首个特征归类：`:upward()` 264、伪元素 `:before/:after` 加 `:style` 等 37、`:matches-property` 17、`:xpath` 7、`:contains` 6、`:abp-contains` 1、其他 1，加上已确认不支持的 `:-abp-properties()` 14 条。
-- Chromium 另外有 **177 条** `##^` HTML 过滤规则，Firefox 可用但 Chromium MV2 的 `canFilterResponseBody` 不可用。
+- Firefox 解析器拒绝 **402 条**：348 条是一般 cosmetic/语法错误 `AST_ERROR_0`，54 条是 `AST_ERROR_OPTION_UNKNOWN`。这批规则**不是**因为 uBO 不支持这些过程式操作符本身。
+- uBO 1.78.2 解析器实测接受的写法包括 `:upward(2)`、`:upward(.foo)`、`:has-text(...)`、`:contains(...)`、`:matches-prop(...)`、`:xpath(//...)`、`::after` 等。被拒绝的是具体行里的写法错误，例如：`:upward()` 缺少必需的参数、`:matches-property(...)` 不是 uBO 的操作符名（应为 `:matches-prop(...)`）、单个冒号的 `:before`／`:after`（应使用 `::before`／`::after`），以及部分以 `.//*` 开头导致解析器报 `")" is expected` 的 `:xpath(...)` 写法等。
+- 402 条中 55 条是成对规则（54 条带 AdGuard-only 选项组合；另 1 条为其他选择器错误），uBO 侧拒绝但 AdGuard 侧仍保留；347 条非成对规则进入隔离区，其中 14 条解析器的明确消息是 `-abp-properties is not supported`，其余为一般选择器／语法错误。
+- Chromium 另外有 **177 条** `##^` HTML 过滤规则：Firefox 接受，但 Chromium MV2 的 `canFilterResponseBody` 不可用。这些规则只移到 Firefox 条件块，并未当作永久无效规则隔离。
 - 转换器损坏的 1 条 uBO 原生规则改用原始写法恢复（两个 profile 各记 1 次）：`yandex.*#@#+js(aopr, Object.prototype.renderDirect):matches-path(...)`。
 
 ## 清理后
