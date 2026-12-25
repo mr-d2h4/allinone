@@ -40,7 +40,7 @@
 2. 威胁 DNS：固定 seq 18、37、90、91、94；域名和 IP 分文本，mihomo Alpha 编译为 `domain` 与 `ipcidr` MRS。
 3. 其余规则：只从 raw 表层扣掉已交付 host／TIF 行；`!#if` 按 Firefox uBO、Chromium MV2 uBO、AdGuard Windows 三环境求值；活跃 `!#include` 展开，新带入规则按候选参与分类。
 4. uBO 单文件：公共区 + `!#if env_firefox` + `!#if env_chromium`；AdGuard 文件已按 `adguard_app_windows` 扁平化。`elemhide/generichide/specifichide/jsinject` 网络例外双写，`$document` 留 AdGuard，uBO 站点放行由 uBO 自身设置处理。
-5. 隔离区只审计不加载：1,311 条 AdGuard scriptlet registry 未实现名称＋2 条 agtree 无效 uBO 过程式规则。`Dandelion Sprout's Website Stretcher.txt` 在 include 解析器硬排除。
-6. 验证边界：uBO 按约定信任 agtree 语法检查，不做 Firefox／Chrome 实机回归；AdGuard 验证语法和实际 scriptlet 名称。第三方 ABP 旧 snippet 不再追补。
+5. 隔离区只审计不加载：1,311 条 AdGuard scriptlet registry 未实现名称 + 14 条 uBO 不支持的 `:-abp-properties()` + 2 条 agtree 无效 uBO 过程式规则。`Dandelion Sprout's Website Stretcher.txt` 在 include 解析器硬排除。
+6. 验证边界：uBO 先按 agtree 语法检查，并对已知 uBO 不支持的 `:-abp-properties()` 剔除隔离；不做 Firefox／Chrome 实机回归。旧 ABP 扩展选择器保留 `#?#`／`#@?#` 分隔符。AdGuard 验证语法和实际 scriptlet 名称。第三方 ABP 旧 snippet 不再追补。
 
 各目录 README 保留了此前某次构建的详细数字；流水线每天更新后，以 `build_report.json` 与 `verification_report.json` 的当次数据为准。

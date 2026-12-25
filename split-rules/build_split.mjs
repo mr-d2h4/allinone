@@ -456,18 +456,41 @@ stats.environments.adguardWindows.unique_canonical_rules_before_runtime_filter =
 stats.environments.adguardWindows.unique_canonical_rules = ag.size;
 stats.environments.adguardWindows.removed_unresolved_scriptlet_rules = unresolvedScriptletQuarantine.length;
 
+// uBO 1.67 no longer supports ABP's :-abp-properties() pseudo-class, even with
+// the #?# separator. There is no lossless generic rewrite to :matches-css
+// (argument syntax differs), so quarantine these rules instead of shipping
+// rules uBO rejects as unsupported.
+const uboUnsupportedPropertyQuarantine = [];
+stats.environments.uboFirefox.unique_canonical_rules_before_unsupported_filter = ff.size;
+stats.environments.uboChromiumMv2.unique_canonical_rules_before_unsupported_filter = cr.size;
+for (const [rule, origin] of [...ff, ...cr]) {
+  if (!rule.includes(':-abp-properties(')) continue;
+  if (!ff.has(rule) && !cr.has(rule)) continue;
+  ff.delete(rule); cr.delete(rule);
+  if (!uboUnsupportedPropertyQuarantine.some((x) => x.raw === rule)) {
+    uboUnsupportedPropertyQuarantine.push({ reason: 'ubo_unsupported_abp_properties', origin, raw: rule });
+  }
+}
+stats.environments.uboFirefox.unique_canonical_rules = ff.size;
+stats.environments.uboChromiumMv2.unique_canonical_rules = cr.size;
+stats.environments.uboFirefox.removed_unsupported_abp_properties = uboUnsupportedPropertyQuarantine.length;
+stats.environments.uboChromiumMv2.removed_unsupported_abp_properties = uboUnsupportedPropertyQuarantine.length;
+
 const quarantineAll = [
   ...stats.quarantine.map(({ _key, ...x }) => x),
   ...unresolvedScriptletQuarantine.map(({ reason, origin, raw, missing_names }) => ({ reason, origin, raw, missing_names })),
+  ...uboUnsupportedPropertyQuarantine,
 ];
 const quarantineLines = [
   '!',
   '! Quarantined from the split outputs (do not load):',
   `! agtree invalid: ${stats.quarantine.length}`,
   `! AdGuard unresolved scriptlet name: ${unresolvedScriptletQuarantine.length}`,
+  `! uBO unsupported :-abp-properties(): ${uboUnsupportedPropertyQuarantine.length}`,
   '!',
   ...stats.quarantine.map((x) => x.raw),
   ...unresolvedScriptletQuarantine.map((x) => x.raw),
+  ...uboUnsupportedPropertyQuarantine.map((x) => x.raw),
 ];
 fs.writeFileSync(QUARANTINE_OUT, quarantineLines.join('\n') + '\n', 'utf8');
 
@@ -547,6 +570,7 @@ const report = {
     disposition: 'Out of scope after round 3: legacy ABP snippet names and 2 agtree-invalid uBO-processual rules remain audit-only. Do not load quarantine.txt. No further coverage chase.',
     agtree_invalid: stats.quarantine.length,
     adguard_unresolved_scriptlet: unresolvedScriptletQuarantine.length,
+    ubo_unsupported_abp_properties: uboUnsupportedPropertyQuarantine.length,
     by_reason: byTop(quarantineAll),
     unresolved_scriptlet_names: [...unresolvedByName.entries()].sort((a, b) => b[1] - a[1]).map(([name, rules]) => ({ name, rules })),
     samples: quarantineAll.slice(0, 40),

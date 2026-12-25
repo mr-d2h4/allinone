@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T13:23:37.432Z",
+  "built_at": "2026-12-25T13:37:01.253Z",
   "status": "third pass (final split)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -29,7 +29,9 @@
       "owned_rule_occurrences": 363228,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 173658,
-      "unique_canonical_rules": 189570
+      "unique_canonical_rules": 189556,
+      "unique_canonical_rules_before_unsupported_filter": 189570,
+      "removed_unsupported_abp_properties": 14
     },
     "uboChromiumMv2": {
       "name": "uBO / Chromium MV2",
@@ -44,7 +46,9 @@
       "owned_rule_occurrences": 363238,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 173639,
-      "unique_canonical_rules": 189599
+      "unique_canonical_rules": 189585,
+      "unique_canonical_rules_before_unsupported_filter": 189599,
+      "removed_unsupported_abp_properties": 14
     },
     "adguardWindows": {
       "name": "AdGuard for Windows",
@@ -128,14 +132,19 @@
   ],
   "quarantine": {
     "file": "quarantine.txt",
-    "unique_rule_texts": 1313,
+    "unique_rule_texts": 1327,
     "disposition": "Out of scope after round 3: legacy ABP snippet names and 2 agtree-invalid uBO-processual rules remain audit-only. Do not load quarantine.txt. No further coverage chase.",
     "agtree_invalid": 2,
     "adguard_unresolved_scriptlet": 1311,
+    "ubo_unsupported_abp_properties": 14,
     "by_reason": [
       [
         "adguard_unresolved_scriptlet",
         1311
+      ],
+      [
+        "ubo_unsupported_abp_properties",
+        14
       ],
       [
         "invalid_agtree",
@@ -587,7 +596,7 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 189243,
+    "common_rules": 189229,
     "firefox_only_rules": 327,
     "chromium_only_rules": 356,
     "conditional_blocks": [
@@ -598,10 +607,10 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13508254,
-      "sha256": "0f7b5f3825624a9b4cc4d25b85d02b45344d7425e26d22635c1e2019db1ae251",
-      "lines": 189935,
-      "rule_lines": 189926,
+      "bytes": 13507013,
+      "sha256": "36a8e09cee0fd81b33a9fc6f19c4db488d3e22305347cb397892b23f32234319",
+      "lines": 189921,
+      "rule_lines": 189912,
       "header_lines": 5,
       "condition_lines": 4
     },
@@ -616,7 +625,7 @@
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23561471,
+    "bytes": 23560790,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },

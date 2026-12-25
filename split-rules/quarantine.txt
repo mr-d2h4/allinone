@@ -2,6 +2,7 @@
 ! Quarantined from the split outputs (do not load):
 ! agtree invalid: 2
 ! AdGuard unresolved scriptlet name: 1311
+! uBO unsupported :-abp-properties(): 14
 !
 youtube.com,~m.youtube.com##:not(:matches-path(/watch)):not(:matches-path(/embed)) #movie_player video:remove()
 youtube.com,~m.youtube.com##:not(:matches-path(/watch)):not(:matches-path(/embed)) ytd-miniplayer:remove()
@@ -1316,3 +1317,17 @@ m.youtube.com#%#//scriptlet('abp-simulate-mouse-event', 'button.ytp-skip-ad-butt
 m.youtube.com#%#//scriptlet('abp-simulate-mouse-event', 'yt-formatted-string.line-text.style-scope.yt-confirm-dialog-renderer[respect-html-dir][split-lines]', 'button.yt-spec-button-shape-next.yt-spec-button-shape-next--text.yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--size-m[aria-label="Yes"]$delay=0')
 open.spotify.com#%#//scriptlet('abp-use-blob')
 energiasolare100.it,lundracing.com,red17.co.uk,workplace-products.co.uk#%#//scriptlet('ubo-trusted-replace-argument', 'String.prototype.includes', '0', 'undefined', 'condition', '/^checkout$/')
+ajaxshowtime.com#?#div:-abp-properties(content: "Advertentie";)
+indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: "Ad")))
+indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: " Ad ")))
+olx.*#?#div:-abp-has(> div:-abp-has(> div:-abp-has(> a div:-abp-has(> div:-abp-properties(/content: "Wyróżnione";|"TOP";|"ТОП";|"PROMOVAT";|"Промотирана обява";/)))))
+pcbeta.com#?#div[class]:-abp-properties(/height: (169|171)px;/)
+pcbeta.com#?##wp > div[class][id]:-abp-properties(width: 980px;)
+redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)
+redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)
+redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)
+pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)
+pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)
+redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)
+gamepadla.com#?#.pMain:has(div:-abp-properties(Partner))
+zhangxinxu.com#?#:-abp-properties(display: block;*width: 336px;)

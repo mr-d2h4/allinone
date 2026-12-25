@@ -62,6 +62,7 @@ const checks = {
   ag_unique: new Set(agRules).size === agRules.length,
   ag_no_ubo_scriptlet_plusjs: !agRules.some((x) => x.includes('+js(')),
   ubo_legacy_abp_extended_uses_question_separator: legacyAbpExtendedWithoutQuestionSeparator.length === 0,
+  ubo_no_unsupported_abp_properties: !activeFF.some((x) => x.includes(':-abp-properties(')) && !activeCR.some((x) => x.includes(':-abp-properties(')),
 };
 const uboParse = parseCheck([...new Set([...activeFF, ...activeCR])], 'uBO union');
 const agParse = parseCheck(agRules, 'AdGuard Windows');
@@ -81,6 +82,7 @@ const verification = {
   checks,
   ubo: { common: uboProfiles.common.length, firefox_only: uboProfiles.firefoxOnly.length, chromium_only: uboProfiles.chromiumOnly.length, active_firefox: activeFF.length, active_chromium_mv2: activeCR.length, parser: uboParse },
   ubo_legacy_abp_extended: { lines: legacyAbpExtendedLines.length, lines_without_question_separator: legacyAbpExtendedWithoutQuestionSeparator.length, examples: legacyAbpExtendedWithoutQuestionSeparator.slice(0, 10) },
+  ubo_unsupported_abp_properties: { lines: [...new Set([...activeFF, ...activeCR])].filter((x) => x.includes(':-abp-properties(')).length },
   adguard_windows: { rule_lines: agRules.length, parser: agParse, scriptlet_names: { distinct: scriptletNames.size, unresolved_names: unresolvedScriptletNames.length, unresolved_rule_lines: unresolvedScriptletLines, top: unresolvedScriptletNames.slice(0, 40) } },
   note: 'Parser check uses agtree; it is not a Firefox/Chrome runtime test of uBO. Unresolved AdGuard scriptlet names are reported as gaps, not fixed here.',
 };

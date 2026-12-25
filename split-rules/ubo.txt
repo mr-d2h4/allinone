@@ -221,7 +221,6 @@ expres.cz##videoplayer>video[data-io-video-title*="_idnestv_"]
 expres.cz##a[href*="preroll"]
 expres.cz##a[href*=";cdata="]
 expres.cz##a[href*="/supertag=InstreamVideo/"]
-ajaxshowtime.com#?#div:-abp-properties(content: "Advertentie";)
 ajaxshowtime.com##div.leaderboard_ad + div
 bab.la##[data-iaw="container"]
 bab.la##[data-google-query-id]
@@ -319,8 +318,6 @@ idiva.com#?#div:-abp-has(> h2:-abp-contains(More From Web))
 indiatimes.com##a[onclick*="timesofindia.indiatimes.com/tilockbk/"]
 mensxp.com##a[onclick*="mensxp.com//asddjm/"]
 businessinsider.in#?#li[class*="display-"]:-abp-has(div > h3 + p:-abp-contains(Ad: ))
-indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: "Ad")))
-indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: " Ad ")))
 bombaytimes.com##a[onclick*="click"][rel="nofollow,noindex"]
 indiatimes.com,mensxp.com##a[onclick][rel*="nofollow"]
 businessinsider.in#?#div:-abp-has(> a[target="_self"][rel="nofollow,noindex"])
@@ -531,7 +528,6 @@ noon.com##img[src^="ad-tag"]
 noon.com##div[id*="adBannerModule"]
 noon.com##div[class*="_carouselItem_"]:has(a[href*="&pcl="], a[href*="?pcl="])
 noon.com##div[data-qa="plp-product-box"]:has(a[href*="&pcl="], a[href*="?pcl="])
-olx.*#?#div:-abp-has(> div:-abp-has(> div:-abp-has(> a div:-abp-has(> div:-abp-properties(/content: "Wyróżnione";|"TOP";|"ТОП";|"PROMOVAT";|"Промотирана обява";/)))))
 olx.com.br###advertising-top-banner
 otomoto.*##[data-testid="financing-widget-simulator-entrypoint"]:has(span:has-text(reklama))
 fiverr.com##div.gig-card-layout:has(img[src*="YzEFzlaaSMVP3pyV.png"], img[src*="PlHPg0VAMUq3k8MO.png"], img[src*="7cTIsjUSgkdgK0Bk.png"], img[src*="vrOgqsutoVxdvHBv.png"], img[src*="xsojvfNqty1OkhG3.png"], img[src*="VAfFjdh3MxARiP5v.png"], img[src*="bvO47Pjgkz8Bdn6e.png"], img[src*="GDeZgjIiDRZ3ucrV.png"], img[src*="EZwiIAQw1NgqcseU.png"], img[src*="pLT0Pd51b8LTiWz2.png"], img[src*="gzZORX9VpAAD1ahS.png"], img[src*="yQ4DaDqdmaRjSa09.png"], img[src*="d44vopPlztJelgkF.png"], img[src*="f4BuMrQhCQhhQmpa.png"], img[src*="Wmv6Sa53TAtLCICr.png"], img[src*="ltY96aP0ZMeqw5af.png"], img[src*="Jw6jfEMxvLeztpCV.png"], img[src*="05n8VpFiXq4WJtdZ.png"], img[src*="3TbSg1UdeicA2y8o.png"], img[src*="vGwTpczOcjMLD4iV.png"], img[src*="WK5DffG4uQmdAikk.png"], img[src*="qHjzx1kxZSeDoHRY.png"], img[src*="6ZLuYEtJpZQUkFIx.png"], img[src*="Cu3zWzDeW6V5RSiu.png"], img[src*="afc8OddHw15GHxy1.png"], img[src*="EbV5eKvUO3lwc2Ag.png"], img[src*="P38ZQ66Hf6XUIIPu.png"], img[src*="t3Du5C6Chm0N0zPt.png"])
@@ -5922,7 +5918,6 @@ itkeyword.com##p[style="line-height:1.4; margin-top:8px; margin-bottom:10px;"]
 ruanyifeng.com##p[style="text-align:center;font-size: 16px;"]
 zzkdhb.com##p[style^="width: 100%; margin: 0px;"]
 isiyuan.net#?##page-list > ul > .layui-row:-abp-has(.ad)
-pcbeta.com#?#div[class]:-abp-properties(/height: (169|171)px;/)
 zn524.cc#?##portal_block_69_content > li:-abp-has(a[href^="http"])
 ruanyifeng.com#?#.asset-content > p:-abp-contains(/二维|助教|0 元|报名费|原价/) + p + p > img
 ruanyifeng.com#?#.asset-content > p:-abp-contains(/二维|助教|0 元|报名费|原价/) + p > img
@@ -6017,7 +6012,6 @@ weibo.com#?#.wbpro-side-panel:-abp-has(span[class^="wbpro-icon-search"]:-abp-con
 weibo.com#?#tr:-abp-has(> .td-03 > .icon-txt-recommend)
 wenxuecity.com#?#div:-abp-has(> label[class^="adlab"])
 wezhicms.com#?#.card-main:-abp-has(.waimai-item-img)
-pcbeta.com#?##wp > div[class][id]:-abp-properties(width: 980px;)
 x6d.com#?#li:-abp-has(> .myad)
 yahoo.com#?#.js-stream-content:-abp-has(a[href*=".promotions."])
 yahoo.com#?#.js-stream-content:-abp-has(div:-abp-contains(雅虎搜尋))
@@ -17842,12 +17836,6 @@ reddxxx.com##div[role="gridcell"]:has(img[src="https://cdn3.reddxxx.com/f_cm5eei
 rule34.us##div[style*='height: 490px']:has(center > div[style*="overflow"] > [data-cl-spot])
 rule34.paheal.net##section[id$="main"] > .blockbody:has(> div[align="center"] > ins)
 4wank.com##.video-holder > center > :has-text(/^Advertisement$/)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)
-pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)
-pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)
-redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)
 crocotube.com##.ct-related-videos-title:has-text(/Advertisement|You may also like/)
 freeuseporn.com##section > div > div:has(h2:has-text(Friends))
 freeuseporn.com##section:has-text(Sponsor)
@@ -69909,7 +69897,6 @@ gamepadla.com##.pMain:has(div[class^="asd_"])
 gamepadla.com##.pMain:has(div[title="Partner placement"])
 gamepadla.com##a[href^="https://www.amazon.com/"] + div + picture
 gamepadla.com##.pMain:contains(Partner)
-gamepadla.com#?#.pMain:has(div:-abp-properties(Partner))
 gamepadla.com##.pMain:has-text(Partner)
 gamepadla.com##.sliderBlock:contains(ADS)
 gamepadla.com##.sliderBlock:has-text(ADS)
@@ -73454,7 +73441,6 @@ zhakao.cn##.main > div[id^="_"][style^="box-sizing: content-box; display: block;
 zhale.me##.sponsor-card
 zhangxinxu.com##a[href*=".taobao.com"]
 zhangxinxu.com##div[class^="col-left"] > a[href^="https://item.jd.com/"][style="display:block!important;position:sticky;top:0;"]
-zhangxinxu.com#?#:-abp-properties(display: block;*width: 336px;)
 zhcw.com##.hzg60
 zhcw.com##.khdpc
 zhcw.com##.tgtc
