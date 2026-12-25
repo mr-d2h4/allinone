@@ -33,14 +33,18 @@ const fileName = (seq) => seq === 119 ? 'seq-119.handover-derived.txt' : `seq-${
 async function download(item) {
   const dst = path.join(RAW, fileName(item.seq));
   let lastError;
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 7; attempt++) {
     try {
       const res = await fetch(item.url, {
         redirect: 'follow',
         headers: { 'User-Agent': UA, Accept: 'text/plain, text/*;q=0.9, */*;q=0.5', 'Accept-Encoding': 'identity' },
         signal: AbortSignal.timeout(180_000),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.retryAfter = Number(res.headers.get('retry-after')) || 0;
+        throw err;
+      }
       const bytes = Buffer.from(await res.arrayBuffer());
       if (!bytes.length) throw new Error('empty response');
       // A tiny HTML error page is not a filter list. Allow lists whose legitimate content is HTML-like only by size sanity.
@@ -55,7 +59,10 @@ async function download(item) {
       lastError = e;
       const why = String(e?.message || e).replace(/[\r\n]+/g, ' ').slice(0, 200);
       console.log(`RETRY seq${item.seq} attempt ${attempt}: ${why}`);
-      if (attempt < 4) await sleep(1000 * 2 ** (attempt - 1));
+      if (attempt < 7) {
+        const backoff = Math.max(1000 * 2 ** (attempt - 1), (lastError?.retryAfter || 0) * 1000);
+        await sleep(Math.min(60000, backoff) + Math.floor(Math.random() * 500));
+      }
     }
   }
   throw new Error(`Failed to fetch seq${item.seq} ${item.url}: ${lastError?.message || lastError}`);
@@ -68,7 +75,7 @@ fs.copyFileSync(local, localTarget);
 
 let cursor = 0;
 let done = 0;
-const workers = Array.from({ length: 6 }, async () => {
+const workers = Array.from({ length: 3 }, async () => {
   while (cursor < remote.length) {
     const item = remote[cursor++];
     await download(item);

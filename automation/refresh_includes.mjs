@@ -38,14 +38,18 @@ if (!targets.length) throw new Error('No fetched include targets found in manife
 
 async function download(item) {
   let lastError;
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
     try {
       const res = await fetch(item.url, {
         redirect: 'follow',
         headers: { 'User-Agent': UA, Accept: 'text/plain, text/*;q=0.9, */*;q=0.5', 'Accept-Encoding': 'identity' },
         signal: AbortSignal.timeout(180_000),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.retryAfter = Number(res.headers.get('retry-after')) || 0;
+        throw err;
+      }
       const bytes = Buffer.from(await res.arrayBuffer());
       if (!bytes.length) throw new Error('empty response');
       const dst = path.join(PRE, item.file);
@@ -57,14 +61,17 @@ async function download(item) {
     } catch (e) {
       lastError = e;
       console.log(`RETRY ${item.id} attempt ${attempt}: ${String(e?.message || e).slice(0, 200)}`);
-      if (attempt < 4) await sleep(1000 * 2 ** (attempt - 1));
+      if (attempt < 6) {
+        const backoff = Math.max(1000 * 2 ** (attempt - 1), (lastError?.retryAfter || 0) * 1000);
+        await sleep(Math.min(60000, backoff) + Math.floor(Math.random() * 500));
+      }
     }
   }
   throw new Error(`Failed include target ${item.id} ${item.url}: ${lastError?.message || lastError}`);
 }
 
 let cursor = 0;
-const workers = Array.from({ length: 5 }, async () => {
+const workers = Array.from({ length: 3 }, async () => {
   while (cursor < targets.length) {
     const r = targets[cursor++];
     await download({ id: r[ix.target_id], file: r[ix.raw_file], url: r[ix.fetch_url] });
