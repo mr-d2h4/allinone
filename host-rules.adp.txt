@@ -1,6 +1,6 @@
 !
 ! Title: Blocklist
-! Last modified: 2026-12-25T13:18:12.123Z
+! Last modified: 2026-12-25T13:21:43.839Z
 !
 ! Compiled by @adguard/hostlist-compiler v3.0.0
 !
