@@ -1,2 +1,5 @@
 # Refreshed on every workflow run by automation/fetch_sources.mjs
 _snapshot/pre_adp_rebuild_20261225/work/fetch/raw/
+
+# Clone of pinned gorhill/uBlock used only by build and validation
+_ubo_src/

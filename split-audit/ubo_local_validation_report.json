@@ -1,0 +1,38 @@
+{
+  "validator": "official uBlock Origin static-filtering-parser",
+  "ubo_version": "1.78.2",
+  "ubo_manifest_version": "1.9.15.101",
+  "input": "split-rules/ubo.txt",
+  "files": {
+    "common": 188662,
+    "firefox_only": 504,
+    "chromium_only": 356,
+    "union": 189522
+  },
+  "firefox": {
+    "active": 189166,
+    "invalid": 0,
+    "unsupported": 0,
+    "error_counts": [],
+    "message_counts": [],
+    "examples": [],
+    "failures": []
+  },
+  "chromium_mv2": {
+    "active": 189018,
+    "invalid": 0,
+    "unsupported": 0,
+    "error_counts": [],
+    "message_counts": [],
+    "examples": [],
+    "failures": []
+  },
+  "all_lines": {
+    "active": 189522,
+    "invalid": 0,
+    "unsupported": 0,
+    "error_counts": [],
+    "message_counts": [],
+    "examples": []
+  }
+}

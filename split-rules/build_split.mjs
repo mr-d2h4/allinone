@@ -10,7 +10,7 @@ import net from 'node:net';
 import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { domainToASCII, fileURLToPath } from 'node:url';
+import { domainToASCII, fileURLToPath, pathToFileURL } from 'node:url';
 import * as agtree from '../corelibs-probe/node_modules/@adguard/agtree/dist/index.js';
 import { scriptlets as adguardScriptlets } from '../corelibs-probe/node_modules/@adguard/scriptlets/dist/index.js';
 
@@ -25,6 +25,17 @@ const ADG_OUT = path.join(HERE, 'adguard-windows.txt');
 const QUARANTINE_OUT = path.join(HERE, 'quarantine.txt');
 const REPORT = path.join(HERE, 'build_report.json');
 const PROVENANCE = path.join(HERE, 'provenance.tsv.gz');
+
+// Official uBO parser (gorhill/uBlock release 1.78.2 in the workflow).
+// agtree is not a substitute for the target uBO parser: it accepts syntax that
+// current uBO rejects or that only another browser platform accepts.
+const UBO_SRC = process.env.UBO_SRC || path.join(os.tmpdir(), 'ubo-1.78.2-src', 'uBlock-1.78.2');
+const UBO_PARSER_PATH = path.join(UBO_SRC, 'src/js/static-filtering-parser.js');
+if (!fs.existsSync(UBO_PARSER_PATH)) {
+  throw new Error(`Official uBO parser not found at ${UBO_PARSER_PATH}; set UBO_SRC to an official gorhill/uBlock source checkout`);
+}
+const uboSfp = await import(pathToFileURL(UBO_PARSER_PATH).href);
+const UBO_LABEL = process.env.UBO_LABEL || '1.78.2';
 
 const THREAT_SEQS = new Set([18, 37, 90, 91, 94]);
 const ASC_HOSTNAME = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
@@ -163,11 +174,12 @@ const stats = {
 
 let currentProfile = null;
 const profiles = {
-  uboFirefox: { name: 'uBO / Firefox', envName: 'uboFirefox', owner: 'ubo', map: new Map(), activeRuleLines: 0, ownedOccurrences: 0, skippedConsumed: 0, duplicateCanonical: 0, includesExpanded: 0, blockedIncludes: 0, includeFiles: new Set(), conditionsSeen: 0, inactiveIfBranches: 0 },
-  uboChromiumMv2: { name: 'uBO / Chromium MV2', envName: 'uboChromiumMv2', owner: 'ubo', map: new Map(), activeRuleLines: 0, ownedOccurrences: 0, skippedConsumed: 0, duplicateCanonical: 0, includesExpanded: 0, blockedIncludes: 0, includeFiles: new Set(), conditionsSeen: 0, inactiveIfBranches: 0 },
+  uboFirefox: { name: 'uBO / Firefox', envName: 'uboFirefox', owner: 'ubo', map: new Map(), rawByCanonical: new Map(), activeRuleLines: 0, ownedOccurrences: 0, skippedConsumed: 0, duplicateCanonical: 0, includesExpanded: 0, blockedIncludes: 0, includeFiles: new Set(), conditionsSeen: 0, inactiveIfBranches: 0 },
+  uboChromiumMv2: { name: 'uBO / Chromium MV2', envName: 'uboChromiumMv2', owner: 'ubo', map: new Map(), rawByCanonical: new Map(), activeRuleLines: 0, ownedOccurrences: 0, skippedConsumed: 0, duplicateCanonical: 0, includesExpanded: 0, blockedIncludes: 0, includeFiles: new Set(), conditionsSeen: 0, inactiveIfBranches: 0 },
   adguardWindows: { name: 'AdGuard for Windows', envName: 'adguardWindows', owner: 'ag', map: new Map(), activeRuleLines: 0, ownedOccurrences: 0, skippedConsumed: 0, duplicateCanonical: 0, includesExpanded: 0, blockedIncludes: 0, includeFiles: new Set(), conditionsSeen: 0, inactiveIfBranches: 0 },
 };
 const unknownByEnv = new Map();
+const uboPairedRules = new Set();
 
 function skipCommentOrEmpty(raw) {
   return !raw || raw.startsWith('!') || raw.startsWith('#') || raw.startsWith('[');
@@ -323,6 +335,10 @@ function provideRule(profile, raw, origin) {
   if (!out || !out.length) return;
   profile.ownedOccurrences++;
   for (const line of out) {
+    if (profile.owner === 'ubo') {
+      if (!profile.rawByCanonical.has(line)) profile.rawByCanonical.set(line, raw);
+      if (r.paired) uboPairedRules.add(line);
+    }
     if (profile.map.has(line)) { profile.duplicateCanonical++; continue; }
     profile.map.set(line, origin);
   }
@@ -456,41 +472,125 @@ stats.environments.adguardWindows.unique_canonical_rules_before_runtime_filter =
 stats.environments.adguardWindows.unique_canonical_rules = ag.size;
 stats.environments.adguardWindows.removed_unresolved_scriptlet_rules = unresolvedScriptletQuarantine.length;
 
-// uBO 1.67 no longer supports ABP's :-abp-properties() pseudo-class, even with
-// the #?# separator. There is no lossless generic rewrite to :matches-css
-// (argument syntax differs), so quarantine these rules instead of shipping
-// rules uBO rejects as unsupported.
-const uboUnsupportedPropertyQuarantine = [];
-stats.environments.uboFirefox.unique_canonical_rules_before_unsupported_filter = ff.size;
-stats.environments.uboChromiumMv2.unique_canonical_rules_before_unsupported_filter = cr.size;
-for (const [rule, origin] of [...ff, ...cr]) {
-  if (!rule.includes(':-abp-properties(')) continue;
-  if (!ff.has(rule) && !cr.has(rule)) continue;
-  ff.delete(rule); cr.delete(rule);
-  if (!uboUnsupportedPropertyQuarantine.some((x) => x.raw === rule)) {
-    uboUnsupportedPropertyQuarantine.push({ reason: 'ubo_unsupported_abp_properties', origin, raw: rule });
+// ---------------------------------------------------------------------------
+// Official uBO parser validation. agtree accepts many selectors/options that
+// the target uBO parser rejects. Recover the original syntax when conversion
+// itself broke an otherwise valid uBO rule, split capability-only differences
+// by browser (for example HTML filtering is Firefox-only), and quarantine
+// rules that neither target uBO profile can use. Paired uBO sides that fail
+// are dropped from uBO only because the same source rule remains in AdGuard.
+// ---------------------------------------------------------------------------
+const uboErrorNames = new Map();
+for (const [name, value] of Object.entries(uboSfp)) {
+  if (name.startsWith('AST_ERROR_') && typeof value === 'number') uboErrorNames.set(value, name);
+}
+function makeUboParser(canFilterResponseBody) {
+  return new uboSfp.AstFilterParser({ interactive: true, trustedSource: true, nativeCssHas: true, canFilterResponseBody });
+}
+function uboParseFailure(parser, rule) {
+  parser.parse(rule);
+  if (!parser.isUnsupported() && !parser.hasError()) return null;
+  const key = parser.isUnsupported() ? 'UNSUPPORTED_FILTER_SYNTAX' : (uboErrorNames.get(parser.astError) || `AST_ERROR_${parser.astError}`);
+  const firstDetail = parser.hasError() && parser.astError === 0 && parser.result?.error
+    ? String(parser.result.error).split('\n')[0].slice(0, 180)
+    : null;
+  return firstDetail ? `${key}: ${firstDetail}` : key;
+}
+const ffParser = makeUboParser(true);
+const crParser = makeUboParser(false);
+
+// A converter can turn valid original uBO syntax into invalid syntax (e.g. a
+// uBO `#@#+js(...):matches-path(...)` exception). Prefer the original only
+// when it is accepted by the official parser and the converted form is not.
+const uboParserRecovered = [];
+for (const [profile, parser] of [[profiles.uboFirefox, ffParser], [profiles.uboChromiumMv2, crParser]]) {
+  for (const [rule, origin] of [...profile.map]) {
+    if (!uboParseFailure(parser, rule)) continue;
+    const original = profile.rawByCanonical.get(rule);
+    if (!original || original === rule || uboPairedRules.has(rule)) continue;
+    if (uboParseFailure(parser, original)) continue;
+    profile.map.delete(rule);
+    if (!profile.map.has(original)) profile.map.set(original, origin);
+    uboParserRecovered.push({ profile: profile.envName, origin, from: rule, to: original });
   }
 }
+
+const beforeFF = ff.size;
+const beforeCR = cr.size;
+stats.environments.uboFirefox.unique_canonical_rules_before_ubo_parser_filter = beforeFF;
+stats.environments.uboChromiumMv2.unique_canonical_rules_before_ubo_parser_filter = beforeCR;
+const ffFailures = new Map();
+const crFailures = new Map();
+for (const rule of ff.keys()) { const e = uboParseFailure(ffParser, rule); if (e) ffFailures.set(rule, e); }
+for (const rule of cr.keys()) { const e = uboParseFailure(crParser, rule); if (e) crFailures.set(rule, e); }
+
+const uboParserRejected = [];
+const uboPairedDropped = [];
+const uboMovedToFirefoxOnly = [];
+const uboMovedToChromiumOnly = [];
+for (const rule of new Set([...ff.keys(), ...cr.keys()])) {
+  const inFF = ff.has(rule);
+  const inCR = cr.has(rule);
+  const ffOK = inFF && !ffFailures.has(rule);
+  const crOK = inCR && !crFailures.has(rule);
+  if (ffOK && crOK) continue;
+  if (ffOK) {
+    if (inCR) { cr.delete(rule); uboMovedToFirefoxOnly.push(rule); }
+    continue;
+  }
+  if (crOK) {
+    if (inFF) { ff.delete(rule); uboMovedToChromiumOnly.push(rule); }
+    continue;
+  }
+  const origin = ff.get(rule) || cr.get(rule);
+  const paired = uboPairedRules.has(rule);
+  ff.delete(rule); cr.delete(rule);
+  const rec = {
+    engine: 'ubo',
+    origin,
+    raw: rule,
+    paired,
+    errors: {
+      ...(inFF ? { firefox: ffFailures.get(rule) } : {}),
+      ...(inCR ? { chromium_mv2: crFailures.get(rule) } : {}),
+    },
+  };
+  uboParserRejected.push(rec);
+  if (paired) uboPairedDropped.push(rec);
+}
+const uboRejectedQuarantine = uboParserRejected.filter((x) => !x.paired).map((x) => ({
+  reason: x.raw.includes(':-abp-properties(') ? 'ubo_unsupported_abp_properties' : 'ubo_parser_rejected',
+  origin: x.origin,
+  raw: x.raw,
+  errors: x.errors,
+}));
+const uboErrorCounts = (failures) => {
+  const m = {};
+  for (const e of failures.values()) { const k = String(e).split(':')[0]; m[k] = (m[k] || 0) + 1; }
+  return m;
+};
 stats.environments.uboFirefox.unique_canonical_rules = ff.size;
 stats.environments.uboChromiumMv2.unique_canonical_rules = cr.size;
-stats.environments.uboFirefox.removed_unsupported_abp_properties = uboUnsupportedPropertyQuarantine.length;
-stats.environments.uboChromiumMv2.removed_unsupported_abp_properties = uboUnsupportedPropertyQuarantine.length;
+stats.environments.uboFirefox.removed_by_ubo_parser = ffFailures.size;
+stats.environments.uboChromiumMv2.removed_by_ubo_parser = crFailures.size;
+stats.environments.uboFirefox.moved_to_chromium_only = uboMovedToChromiumOnly.length;
+stats.environments.uboChromiumMv2.moved_to_firefox_only = uboMovedToFirefoxOnly.length;
 
 const quarantineAll = [
   ...stats.quarantine.map(({ _key, ...x }) => x),
   ...unresolvedScriptletQuarantine.map(({ reason, origin, raw, missing_names }) => ({ reason, origin, raw, missing_names })),
-  ...uboUnsupportedPropertyQuarantine,
+  ...uboRejectedQuarantine,
 ];
 const quarantineLines = [
   '!',
   '! Quarantined from the split outputs (do not load):',
   `! agtree invalid: ${stats.quarantine.length}`,
   `! AdGuard unresolved scriptlet name: ${unresolvedScriptletQuarantine.length}`,
-  `! uBO unsupported :-abp-properties(): ${uboUnsupportedPropertyQuarantine.length}`,
+  `! uBO official parser rejected: ${uboRejectedQuarantine.length}`,
   '!',
   ...stats.quarantine.map((x) => x.raw),
   ...unresolvedScriptletQuarantine.map((x) => x.raw),
-  ...uboUnsupportedPropertyQuarantine.map((x) => x.raw),
+  ...uboRejectedQuarantine.map((x) => x.raw),
 ];
 fs.writeFileSync(QUARANTINE_OUT, quarantineLines.join('\n') + '\n', 'utf8');
 
@@ -541,7 +641,7 @@ const byTop = (arr) => {
 };
 const report = {
   built_at: new Date().toISOString(),
-  status: 'third pass (final split)',
+  status: 'fourth pass (official uBO parser validated)',
   agtree_version: JSON.parse(fs.readFileSync(path.join(ROOT, 'corelibs-probe/node_modules/@adguard/agtree/package.json'), 'utf8')).version,
   adguard_scriptlets_version: JSON.parse(fs.readFileSync(path.join(ROOT, 'corelibs-probe/node_modules/@adguard/scriptlets/package.json'), 'utf8')).version,
   scope: 'Remaining rules from 86 raw snapshots: top-level host and TIF-class threat rules already delivered are excluded; active !#if branches are evaluated for each target and active !#include targets are recursively expanded (same-snapshot include archive). Newly included rules are candidates and are not removed by appearance.',
@@ -552,7 +652,7 @@ const report = {
   owner_policy: {
     ubo: 'Original uBO syntax; common element-hiding/extended cosmetic; uBO-only network modifiers; explicit cosmetic-switch exceptions paired to both engines.',
     adguard: 'Network/response rules and AdGuard-native content rules; common network rules; AdGuard HTML filtering and raw JS injection.',
-    paired: 'Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to both sides. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list.',
+    paired: 'Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to AdGuard and, only if the official uBO parser accepts the converted form, to uBO. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list.',
   },
   environments: stats.environments,
   classification: {
@@ -567,10 +667,11 @@ const report = {
   quarantine: {
     file: path.basename(QUARANTINE_OUT),
     unique_rule_texts: quarantineAll.length,
-    disposition: 'Out of scope after round 3: legacy ABP snippet names and 2 agtree-invalid uBO-processual rules remain audit-only. Do not load quarantine.txt. No further coverage chase.',
+    disposition: 'Audit-only, do not load. Legacy ABP snippet names remain out of scope; added in round 4 are rules rejected by the official uBO parser for the relevant target profile. No further coverage chase.',
     agtree_invalid: stats.quarantine.length,
     adguard_unresolved_scriptlet: unresolvedScriptletQuarantine.length,
-    ubo_unsupported_abp_properties: uboUnsupportedPropertyQuarantine.length,
+    ubo_unsupported_abp_properties: uboRejectedQuarantine.filter((x) => x.reason === 'ubo_unsupported_abp_properties').length,
+    ubo_parser_rejected: uboRejectedQuarantine.filter((x) => x.reason === 'ubo_parser_rejected').length,
     by_reason: byTop(quarantineAll),
     unresolved_scriptlet_names: [...unresolvedByName.entries()].sort((a, b) => b[1] - a[1]).map(([name, rules]) => ({ name, rules })),
     samples: quarantineAll.slice(0, 40),
@@ -582,8 +683,26 @@ const report = {
     reason: 'agtree accepted the #%#//scriptlet(...) syntax but the generated scriptlet name is absent from the real AdGuard scriptlet runtime; rules are quarantined rather than emitted as usable.',
   },
   third_pass: {
-    decision: 'Do not chase the quarantined legacy ABP snippet rules; keep them audit-only. uBO validation relies on agtree; AdGuard runtime-name check stays clean for emitted rules.',
+    decision: 'Historical: legacy ABP snippet rules remain audit-only. uBO validation no longer relies only on agtree; see ubo_validation.',
     rule_outputs_changed_from_second_pass: false,
+  },
+  ubo_validation: {
+    parser: 'gorhill/uBlock src/js/static-filtering-parser.js (AstFilterParser)',
+    label: UBO_LABEL,
+    options: { interactive: true, trustedSource: true, nativeCssHas: true },
+    profile_capabilities: { firefox: { canFilterResponseBody: true }, chromium_mv2: { canFilterResponseBody: false } },
+    rules_before_filter: { firefox: beforeFF, chromium_mv2: beforeCR },
+    rules_after_filter: { firefox: ff.size, chromium_mv2: cr.size },
+    failures_before_filter: { firefox: ffFailures.size, chromium_mv2: crFailures.size },
+    error_counts: { firefox: uboErrorCounts(ffFailures), chromium_mv2: uboErrorCounts(crFailures) },
+    distinct_rejected_rules: uboParserRejected.length,
+    quarantined_non_paired: uboRejectedQuarantine.length,
+    dropped_ubo_side_still_in_adguard: uboPairedDropped.length,
+    moved_to_firefox_only: uboMovedToFirefoxOnly.length,
+    moved_to_chromium_only: uboMovedToChromiumOnly.length,
+    recovered_original_syntax_count: uboParserRecovered.length,
+    recovered_original_syntax: uboParserRecovered,
+    rejected_rules: uboParserRejected,
   },
   conversion_errors: stats.conversion_errors.slice(0, 100),
   ubo_split: {
@@ -598,11 +717,11 @@ const report = {
   },
   provenance: { file: path.basename(PROVENANCE), bytes: fs.statSync(PROVENANCE).size, content: 'gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule', note: 'first occurrence only' },
   caveats: [
-    'Third pass: the 1,313-quarantine bucket is out of scope and audit-only; the two rule files are unchanged from the second pass. uBO is accepted by agtree; AdGuard emitted scriptlet names resolve in runtime.',
+    'Fourth pass: uBO output is checked with the official uBO AstFilterParser for Firefox and Chromium MV2 capabilities. Parser-rejected single-engine rules are quarantined; rejected paired uBO sides are dropped while the source rule remains in AdGuard. Existing legacy quarantine remains audit-only.',
     'Only the 86 raw top-level host and TIF threat rule occurrences are excluded; include-added rules are retained as new candidates.',
     'Rule ownership is intentionally coarse: original syntax + common cosmetic / uBO-only network modifiers. Some conversions and semantic equivalence were not exhaustively validated.',
     '$document is not mirrored to uBO by design: $document blocking belongs to AdGuard network filtering, while page-level allowlisting in uBO uses its simpler trusted-site mechanism. This is a management boundary, not a missing split rule; AdGuard page exceptions do not auto-disable uBO cosmetics unless the site is allowed in uBO too.',
-    'uBO source file carries one Firefox-only conditional block for all FF-only rules, mainly ##^ HTML filtering.',
+    'uBO source file carries one Firefox-only conditional block for FF-only rules, including ##^ HTML filtering that uBO cannot apply on Chromium MV2.',
   ],
 };
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');

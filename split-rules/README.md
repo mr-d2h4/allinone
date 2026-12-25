@@ -1,6 +1,6 @@
 # 其余规则分流：第三轮结果
 
-> 注：以下数字是首次/早期快照的静态记录，自动更新和后续修复后以 `build_report.json`、`verification_report.json` 为准。uBO 1.67 不支持的 14 条 `:-abp-properties()` 现已移入隔离区。
+> 注：以下数字是首次/早期快照的静态记录，自动更新和后续修复后以 `build_report.json`、`verification_report.json` 为准。第四轮已改用官方 uBO 1.78.2 `AstFilterParser`：402 条 Firefox 拒绝规则从 uBO 清除（347 条非成对规则进入隔离区、55 条成对规则仅删 uBO 侧），177 条 HTML 过滤规则仅保留 Firefox 条件块；详见 `split-audit/UBO_PARSER_VALIDATION.md`。
 
 本目录是从 86 份原始快照重新展开条件、处理后的第三轮分流。已有 [remaining-rules](../remaining-rules/README.md) 的合并结果仍保留；本目录的两份文件是分引擎结果。第二轮摘出了 AdGuard runtime 不认识的 scriptlet 名称（1311 条）；第三轮决定不再追这 1313 条隔离项，它们只留作审计，不加载、不算缺口。两个规则文件相对第二轮未变。
 

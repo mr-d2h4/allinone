@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 120
     env:
       RULES_ARCHIVE: ${{ github.workspace }}/_snapshot
+      UBO_SRC: ${{ github.workspace }}/_ubo_src
+      UBO_LABEL: '1.78.2'
       NODE_OPTIONS: --max-old-space-size=6144
       TZ: Asia/Shanghai
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,6 +32,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
+
+      - name: Fetch official uBlock Origin parser (pinned 1.78.2)
+        shell: pwsh
+        run: |
+          $dst = Join-Path $env:GITHUB_WORKSPACE '_ubo_src'
+          if (-not (Test-Path (Join-Path $dst 'src\js\static-filtering-parser.js'))) {
+            git init $dst
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git -C $dst remote add origin https://github.com/gorhill/uBlock.git
+            git -C $dst fetch --depth 1 origin refs/tags/1.78.2
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git -C $dst checkout --detach FETCH_HEAD
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Test-Path (Join-Path $dst 'src\js\static-filtering-parser.js')
 
       - name: Refresh 86 raw source snapshots
         shell: pwsh
@@ -59,6 +76,12 @@ jobs:
           node --max-old-space-size=6144 split-rules/build_split.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --max-old-space-size=6144 split-rules/verify_split.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Independently validate final uBO rules with official uBO parser
+        shell: pwsh
+        run: |
+          node split-audit/validate_ubo_local.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Commit refreshed artifacts

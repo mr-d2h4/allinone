@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-25T13:39:34.741Z",
-  "status": "third pass (final split)",
+  "built_at": "2026-12-25T13:59:02.635Z",
+  "status": "fourth pass (official uBO parser validated)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
   "scope": "Remaining rules from 86 raw snapshots: top-level host and TIF-class threat rules already delivered are excluded; active !#if branches are evaluated for each target and active !#include targets are recursively expanded (same-snapshot include archive). Newly included rules are candidates and are not removed by appearance.",
@@ -13,7 +13,7 @@
   "owner_policy": {
     "ubo": "Original uBO syntax; common element-hiding/extended cosmetic; uBO-only network modifiers; explicit cosmetic-switch exceptions paired to both engines.",
     "adguard": "Network/response rules and AdGuard-native content rules; common network rules; AdGuard HTML filtering and raw JS injection.",
-    "paired": "Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to both sides. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list."
+    "paired": "Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to AdGuard and, only if the official uBO parser accepts the converted form, to uBO. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list."
   },
   "environments": {
     "uboFirefox": {
@@ -25,13 +25,14 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4193552,
-      "owned_rule_occurrences": 363228,
+      "active_rule_lines": 4192731,
+      "owned_rule_occurrences": 363229,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173658,
-      "unique_canonical_rules": 189556,
-      "unique_canonical_rules_before_unsupported_filter": 189570,
-      "removed_unsupported_abp_properties": 14
+      "duplicate_canonical_occurrences": 173661,
+      "unique_canonical_rules": 189166,
+      "unique_canonical_rules_before_ubo_parser_filter": 189568,
+      "removed_by_ubo_parser": 402,
+      "moved_to_chromium_only": 0
     },
     "uboChromiumMv2": {
       "name": "uBO / Chromium MV2",
@@ -42,13 +43,14 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4193486,
-      "owned_rule_occurrences": 363238,
+      "active_rule_lines": 4192665,
+      "owned_rule_occurrences": 363239,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173639,
-      "unique_canonical_rules": 189585,
-      "unique_canonical_rules_before_unsupported_filter": 189599,
-      "removed_unsupported_abp_properties": 14
+      "duplicate_canonical_occurrences": 173642,
+      "unique_canonical_rules": 189018,
+      "unique_canonical_rules_before_ubo_parser_filter": 189597,
+      "removed_by_ubo_parser": 579,
+      "moved_to_firefox_only": 177
     },
     "adguardWindows": {
       "name": "AdGuard for Windows",
@@ -59,31 +61,31 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4191938,
-      "owned_rule_occurrences": 3839378,
+      "active_rule_lines": 4191117,
+      "owned_rule_occurrences": 3838556,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 2022841,
-      "unique_canonical_rules": 1816142,
-      "unique_canonical_rules_before_runtime_filter": 1817453,
+      "duplicate_canonical_occurrences": 2022018,
+      "unique_canonical_rules": 1816143,
+      "unique_canonical_rules_before_runtime_filter": 1817454,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2020010,
+    "cache_size": 2020009,
     "skipped_comment": 0,
     "invalid": 2,
-    "ok_owner_ubo": 192848,
-    "ok_owner_ag": 1827160,
+    "ok_owner_ubo": 192846,
+    "ok_owner_ag": 1827161,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800173
+      "rules": 1800174
     },
     {
       "key": "ubo|Common|ElementHidingRule",
-      "rules": 150566
+      "rules": 150564
     },
     {
       "key": "ubo|UblockOrigin|ScriptletInjectionRule",
@@ -132,15 +134,20 @@
   ],
   "quarantine": {
     "file": "quarantine.txt",
-    "unique_rule_texts": 1327,
-    "disposition": "Out of scope after round 3: legacy ABP snippet names and 2 agtree-invalid uBO-processual rules remain audit-only. Do not load quarantine.txt. No further coverage chase.",
+    "unique_rule_texts": 1660,
+    "disposition": "Audit-only, do not load. Legacy ABP snippet names remain out of scope; added in round 4 are rules rejected by the official uBO parser for the relevant target profile. No further coverage chase.",
     "agtree_invalid": 2,
     "adguard_unresolved_scriptlet": 1311,
     "ubo_unsupported_abp_properties": 14,
+    "ubo_parser_rejected": 333,
     "by_reason": [
       [
         "adguard_unresolved_scriptlet",
         1311
+      ],
+      [
+        "ubo_parser_rejected",
+        333
       ],
       [
         "ubo_unsupported_abp_properties",
@@ -591,13 +598,4095 @@
     "reason": "agtree accepted the #%#//scriptlet(...) syntax but the generated scriptlet name is absent from the real AdGuard scriptlet runtime; rules are quarantined rather than emitted as usable."
   },
   "third_pass": {
-    "decision": "Do not chase the quarantined legacy ABP snippet rules; keep them audit-only. uBO validation relies on agtree; AdGuard runtime-name check stays clean for emitted rules.",
+    "decision": "Historical: legacy ABP snippet rules remain audit-only. uBO validation no longer relies only on agtree; see ubo_validation.",
     "rule_outputs_changed_from_second_pass": false
+  },
+  "ubo_validation": {
+    "parser": "gorhill/uBlock src/js/static-filtering-parser.js (AstFilterParser)",
+    "label": "1.78.2",
+    "options": {
+      "interactive": true,
+      "trustedSource": true,
+      "nativeCssHas": true
+    },
+    "profile_capabilities": {
+      "firefox": {
+        "canFilterResponseBody": true
+      },
+      "chromium_mv2": {
+        "canFilterResponseBody": false
+      }
+    },
+    "rules_before_filter": {
+      "firefox": 189568,
+      "chromium_mv2": 189597
+    },
+    "rules_after_filter": {
+      "firefox": 189166,
+      "chromium_mv2": 189018
+    },
+    "failures_before_filter": {
+      "firefox": 402,
+      "chromium_mv2": 579
+    },
+    "error_counts": {
+      "firefox": {
+        "AST_ERROR_0": 348,
+        "AST_ERROR_OPTION_UNKNOWN": 54
+      },
+      "chromium_mv2": {
+        "AST_ERROR_0": 348,
+        "AST_ERROR_OPTION_UNKNOWN": 54,
+        "AST_ERROR_CAPABILITY": 177
+      }
+    },
+    "distinct_rejected_rules": 402,
+    "quarantined_non_paired": 347,
+    "dropped_ubo_side_still_in_adguard": 55,
+    "moved_to_firefox_only": 177,
+    "moved_to_chromium_only": 0,
+    "recovered_original_syntax_count": 2,
+    "recovered_original_syntax": [
+      {
+        "profile": "uboFirefox",
+        "origin": "100:4413",
+        "from": "yandex.*#@#:matches-path(/\\/(?:weather\\/|pogoda\\/|hava\\/)/) +js(aopr, Object.prototype.renderDirect)",
+        "to": "yandex.*#@#+js(aopr, Object.prototype.renderDirect):matches-path(/\\/(?:weather\\/|pogoda\\/|hava\\/)/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "100:4413",
+        "from": "yandex.*#@#:matches-path(/\\/(?:weather\\/|pogoda\\/|hava\\/)/) +js(aopr, Object.prototype.renderDirect)",
+        "to": "yandex.*#@#+js(aopr, Object.prototype.renderDirect):matches-path(/\\/(?:weather\\/|pogoda\\/|hava\\/)/)"
+      }
+    ],
+    "rejected_rules": [
+      {
+        "engine": "ubo",
+        "origin": "5:489",
+        "raw": "ajaxshowtime.com#?#div:-abp-properties(content: \"Advertentie\";)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "5:3269",
+        "raw": "indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: \"Ad\")))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "5:3270",
+        "raw": "indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: \" Ad \")))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "5:5125",
+        "raw": "olx.*#?#div:-abp-has(> div:-abp-has(> div:-abp-has(> a div:-abp-has(> div:-abp-properties(/content: \"Wyróżnione\";|\"TOP\";|\"ТОП\";|\"PROMOVAT\";|\"Промотирана обява\";/)))))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:14999",
+        "raw": "pcbeta.com#?#div[class]:-abp-properties(/height: (169|171)px;/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:15094",
+        "raw": "pcbeta.com#?##wp > div[class][id]:-abp-properties(width: 980px;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:102304",
+        "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:102305",
+        "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:102306",
+        "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:102307",
+        "raw": "pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:102308",
+        "raw": "pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "7:102309",
+        "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "9:32652",
+        "raw": "tumblr.com##[style=\"background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);\"]:abp-contains(Join over 100 million people)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:16568",
+        "raw": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-property(naturalHeight=/^2[3-7][0-9]/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:16569",
+        "raw": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^7[0-5][0-9]/):matches-property(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:16570",
+        "raw": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^1[4-8][0-9]/):matches-property(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:18604",
+        "raw": "m.kooora.com##.mainArticle > div.cx-content-part > strong > a[target=\"_blank\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:19211",
+        "raw": "techtunes.io##section.grey > .d-flex.justify-content-center > .tAds:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:19642",
+        "raw": "tvfreak.cz##div[class^=\"heureka-affiliate-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:19797",
+        "raw": "hrej.cz##.sidebar > .sidebar-box > .sda-space:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:19800",
+        "raw": "hrej.cz##.odsazene > [id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:21389",
+        "raw": "cnbcindonesia.com###ArtikelTerkaitContainer > .col_mob_4 > .native-ads-d:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:21922",
+        "raw": "laleggepertutti.it##.content-article > div.spazioalto > script:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:22009",
+        "raw": "tuttotech.net,tuttoandroid.net##.container .card > span.ribbon:contains(Adv):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:22010",
+        "raw": "tuttoandroid.net##.container .card > .card-body > .entry-meta > .entry-meta-item > span > a[href=\"https://www.tuttoandroid.net/offerte/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:23472",
+        "raw": "poki.pl##div[class*=\" \"] > div[class] > div[style^=\"height:\"] + div[class]:contains(/^Reklama/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:23826",
+        "raw": "tustolica.pl##.colB > div.s-link-img > a[target=\"_blank\"] > img:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:23866",
+        "raw": "tubachorzowa.pl##.main .stackable.center > p > small:contains(/^REKLAMA$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:23867",
+        "raw": "tubachorzowa.pl##div[id] > .stackable.center[style] > small:contains(/^REKLAMA$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:23879",
+        "raw": "radio.pl##div[class^=\"sc-\"] > div[class^=\"sc-\"] > div[id^=\"RAD_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:23953",
+        "raw": "polscylektorzy.pl##section.pane-style--border > .pane-content > p.text-right > small:contains(/^reklama$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24274",
+        "raw": "cire.pl##h3:only-child:contains(/^REKLAMA$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24328",
+        "raw": "przyslijprzepis.pl##.recipe-index > .row > .box-item > div[data-widget=\"plista_widget_infeed\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24396",
+        "raw": "energetyka24.com##.news-text > figure > a[target=\"_blank\"] + figcaption > main:contains(/^Reklama$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24400",
+        "raw": "whatnext.pl,whatsnext.pl##.sidebar-wrap > .sidebar > #text-29 > .textwidget > div[style^=\"min-height:\"][style*=\"background-color: #\"][style*=\"margin-bottom:\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24481",
+        "raw": "niebezpiecznik.pl###sidebar > ul > li[id^=\"custom_html-\"] > h2.widgettitle:contains(/^Reklama$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24959",
+        "raw": "mamazone.pl##.row div[class][style*=\"border-bottom\"][style*=\"max-height:\"] > div[style]:contains(REKLAM):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:24960",
+        "raw": "wylecz.to##.row div[class][style*=\"border-bottom\"][style*=\"max-height:\"] > div[style]:contains(REKLAM):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25002",
+        "raw": "benchmark.pl##img[src=\"https://i.wpimg.pl/O/56x45/i.wp.pl/a/i/stg/pkf/bg.png\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25004",
+        "raw": "kafeteria.pl,autokult.pl,fitness.wp.pl,komorkomania.pl,gadzetomania.pl,fotoblogia.pl##div[class*=\" \"] > div[class]:first-child + img[src^=\"https://i.wpimg.pl/100x0/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25008",
+        "raw": "polygamia.pl##img[src=\"https://i.wpimg.pl/O/56x45/i.wp.pl/a/i/stg/pkf/bg.png\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25014",
+        "raw": "facet.wp.pl##.article div[class*=\" \"]:matches-property(\"/__reactInternalInstance/._currentElement._owner._instance.props.type\"=\"adv\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25034",
+        "raw": "www.o2.pl###root div[class]:matches-property(\"/__reactFiber/.return.memoizedProps.placeholder\"=\"true\"):has(> div > img:first-child + div:last-child)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25099",
+        "raw": "dom.wp.pl,facet.wp.pl,film.wp.pl,finanse.wp.pl,gry.wp.pl,gwiazdy.wp.pl,kobieta.wp.pl,ksiazki.wp.pl,kuchnia.wp.pl,moto.wp.pl,opinie.wp.pl,tech.wp.pl,teleshow.wp.pl,turystyka.wp.pl,wawalove.wp.pl,wiadomosci.wp.pl,wroclaw.wp.pl##td[data-reactid] > div[class] > div[class] > div[class*=\" \"] > div[class] > span:contains(/^TWOJE OKAZJE$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25233",
+        "raw": "tv.wp.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.child.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25242",
+        "raw": "pudelek.pl##div[data-testid] div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25245",
+        "raw": "money.pl##img[src=\"/static/mny-placeholder.png\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25246",
+        "raw": "moneyv.wp.pl,money.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25247",
+        "raw": "moneyv.wp.pl,money.pl###app > div[class^=\"sc-\"] > div[class]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.advNumber\"=\"/\\d+/\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25271",
+        "raw": "wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-property(\"__vue__./^\\$vnode$/.key\"=/^dynamic-slot-stream-/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25312",
+        "raw": "doci.pl##.span4 > .content > div[style=\"font-size:10px;color:grey;float:left;padding-left:5px;\"] + .iconset-details-list > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25388",
+        "raw": "abczdrowie.pl##.article__textbox > script:contains(registerSlot):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25389",
+        "raw": "abczdrowie.pl##.content-aside__item > script:contains(registerSlot):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25491",
+        "raw": "elektroda.pl##.col-md-8 div a[href=\"https://czescidodrukarek.pl\"] ~ form[action=\"https://czescidodrukarek.pl/szukaj\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25866",
+        "raw": "aftonbladet.se##main > section div[data-ad-subtype]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25867",
+        "raw": "aftonbladet.se##main > aside div[data-ad-subtype]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25868",
+        "raw": "aftonbladet.se###main > div > div div[data-ad-subtype]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:25938",
+        "raw": "lankasri.com##.theiaStickySidebar div[id^=\"div-gpt-ad-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:26125",
+        "raw": "aoxx69.net##.row > div.col-xl-3 > span[style=\"background-color:red;\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:35032",
+        "raw": "dictionary.com##p[class]:contains(Advertisement):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:35248",
+        "raw": "softwareok.com##div[style] > table[id^=\"banner_\"][class^=\"GXG_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:35388",
+        "raw": "kbb.com###kbbAdsMainCenterAd:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:35609",
+        "raw": "useragents.me##.nav-item > a[rel=\"sponsored\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:35670",
+        "raw": "ibelieve.com##.readable-text > p:has(strong:contains(/^(Teach Us to Pray|Now that you've prayed)/))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:35779",
+        "raw": "limetorrents.lol###rightbar > div:not([class]) > div.head:contains(Advertisement):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47802",
+        "raw": "pussymaturephoto.com##div[class^=\"mikex\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47815",
+        "raw": "gamesradar.com##.listingResults > div.listingResult > div.sponsored-post:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47816",
+        "raw": "silverspoon.site##table[style=\"width:100%; height:1200px\"] > tbody > tr:first-child > td > div[data-ad-slot]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47818",
+        "raw": "unsplash.com##.ripi6 > div:matches-property(/__reactFiber/.return.return.memoizedProps.ad)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47821",
+        "raw": "haho.moe##div[title=\"Click to Close the Ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47915",
+        "raw": "station-drivers.com##.container-sidebar-left > div.card > div.card-body > div.bannergroup:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47918",
+        "raw": "n4g.com##.f-grid > div.f-item > div.f-item-ad:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47921",
+        "raw": "gadgetsnow.com###app > div[class] > div[id^=\"div-gpt-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47922",
+        "raw": "gadgetsnow.com##.grid_wrapper > .col_m_6 > div[class] > div[id^=\"div-gpt-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47923",
+        "raw": "gadgetsnow.com##div[data-articlebody] > div[class^=\"_\"] > .colombia:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47927",
+        "raw": "letmejerk.com,letmejerk3.com,letmejerk4.com,letmejerk5.com,letmejerk6.com,letmejerk7.com##.th > span.th-ad:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47930",
+        "raw": "thepeoplesperson.com##.thepe-sky-video-player > div.fluid_container > ins[data-fluid-zoneid]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47931",
+        "raw": "kissjav.*##.column > div.card > div.adv:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47933",
+        "raw": "news18.com##.recomeded_story > ul > li > div[style=\"min-height:100px\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47934",
+        "raw": "x.com,twitter.com##div[style^=\"transform\"] h2 > div[style^=\"-webkit-line-clamp\"] > span:contains(/^(?:Promoted Post|Promowany Post|Post promovat|プロモポスト)$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47935",
+        "raw": "ticketmaster.*##div[aria-hidden=\"true\"] > div[id^=\"ad-slot-\"]:first-child + div[class]:last-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47940",
+        "raw": "radio.*###content-wrapper #home-top-stations ~ div[class] div[id^=\"RAD_NET_D_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47941",
+        "raw": "radio.*###content-wrapper #stations-in-family ~ div[class] div[id^=\"RAD_NET_D_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47944",
+        "raw": "tubepornclassic.com##.left > div[class] > div[class] > div[class] > a[href^=\"http://www.theclassicporn.com/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47957",
+        "raw": "hancinema.net##.main > div.box > div.ad_300x600_300x250:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47971",
+        "raw": "jp-voyeur.net##.post > div > p > a[href=\"https://shopkeys.co/premium-key/rapidgator.html\"][rel=\"noopener\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47975",
+        "raw": "fashionunited.*##.MuiGrid-root > div.MuiGrid-root[padding] > div[class^=\"css\"] > div > div[class^=\"css\"] > div.adunitContainer:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47976",
+        "raw": "fashionunited.*##.adunitContainer:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47979",
+        "raw": "familyminded.com##.story-section-content > .section-col-main > .story-section-inStory-inline > .ad-inStory:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47982",
+        "raw": "sukebei.nyaa.si##div[class*=\"-\"] > ins.adsbyexoclick:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47983",
+        "raw": "avmeme.com##.align-items-start > a[href=\"https://3dayseo.com\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47989",
+        "raw": "buondua.com##.main-body div[class] > .adsbyexoclick:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47995",
+        "raw": "hlsloader.com##body > center > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:47998",
+        "raw": "analyticsinsight.net##.article-list > div.item > div.banner:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48020",
+        "raw": "wsj.com##div[class^=\"style--column--\"] > div[class=\"\"] > div[id^=\"wrapper-AD_NATIVE\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48025",
+        "raw": "genius.com##div[class^=\"TopContentdesktop__PromoContainer-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48031",
+        "raw": "mydesi.click,mdhstream.cc,taradinhos.com,sexseeimage.com,hotxfans.com,dotadostube.com##.video-block-happy:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48036",
+        "raw": "indiatoday.in##.timeline > .breaking-section > div[id^=\"block-itg-ads-ads\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48037",
+        "raw": "mydramalist.com##.app-body > div[class] > .is-desktop > .mdl-gpt-tag:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48039",
+        "raw": "indiamart.com##.prd_body #Sidebar_Top > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48040",
+        "raw": "indiamart.com##section[id^=\"Section-\"] > .txtC.mt50 > #afscontainer1:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48041",
+        "raw": "indiamart.com###Below_Related_Section > iframe[src^=\"https://www.google.com/afs/ads\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48045",
+        "raw": "stealthoptional.com##.rs-single-footer > .ad-single-footer:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48050",
+        "raw": "gogoanime2.org##.content_right > .headnav_center > .adsverting:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48055",
+        "raw": "comick.fun##.float-right > .mx-auto > a[href^=\"https://comick.app/product/\"] > img[alt=\"affilate\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48056",
+        "raw": "comick.fun##.images-reader-container > div > .mx-auto > a[href^=\"https://comick.app/product/\"] > img[alt=\"affilate\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48057",
+        "raw": "games-guides.com##.sidebar > .inner > div[id^=\"custom_html-\"] > .textwidget > div[style=\"min-height:250px\"] > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48058",
+        "raw": "workandmoney.com##.story-section-content > .section-col-main > .story-section-inStory-inline > .ad-inStory:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48059",
+        "raw": "openculture.com##.curatedcategory > center > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48060",
+        "raw": "streamingsites.com##.card-list > .card > aside > .OUTBRAIN:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48063",
+        "raw": "demonoid.is##td.main_content > [class] > a:contains(/^(Get VPN Now for FREE!|Demonoid VPN|Trust(\\.| )Zone VPN)$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48066",
+        "raw": "techonthenet.com##div[class*=\" \"] > div[id$=\"_slot\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48067",
+        "raw": "math.tools##.box-primary > .box-header > .box-title:contains(/^Sponsored$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48068",
+        "raw": "games4king.com##.top_container > #home_right > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48069",
+        "raw": "timesnownews.com##.article-lhs > .content-block > .ad-panel-wrap:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48070",
+        "raw": "infoq.com##.related__sponsor:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48071",
+        "raw": "hidden4fun.com,coursesity.com,ichacha.net,website.informer.com,mrexcel.com,blockadblock.com##.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48072",
+        "raw": "cluset.com##.item > div.spot:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48074",
+        "raw": "seomagnifier.com###rightCol > .well > .sideXd:only-child > #Sidebar_Tab:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48080",
+        "raw": "msn.com##div[class^=\"displayAds\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48083",
+        "raw": "darkleia.com###sidebar > section[id^=\"custom_html-\"] > h2:contains(Sponsored:):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48084",
+        "raw": "app.real.discount##.container .row > div[class^=\"col-md-\"] > .card[style] > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48085",
+        "raw": "app.real.discount##.container-fluid > .row > .col-lg-7 > .card > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48086",
+        "raw": "app.real.discount##.container-fluid > .row > .col-lg-5 > div[style]:not([class]):not([id]) > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48087",
+        "raw": "mspmag.com###sticky-wrapper > div > .mp-html > #sticky-ad:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48088",
+        "raw": "mspmag.com##.mp-section-wrapper > .mp-grid-4 > .mp-container-wrapper > .mp-layout-sprocket > .mp-html > div[id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48091",
+        "raw": "i-dont-care-about-cookies.eu###sidebar > #donations_sidebar + .row > .text-center > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48092",
+        "raw": "newsgram.com##.main > div[style^=\"width:\"][style*=\"align-items: center;\"] > img[onclick^=\"window.location.href\"][onclick*=\"&utm_medium=banner\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48093",
+        "raw": "nulljungle.com##.articles > article.grid-50:not(.post) > .epcl-banner-grid_loop:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48094",
+        "raw": "webcourses.us##.herald-sidebar div[id^=\"text-\"] > h4 > span:contains(/^Advertisement$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48095",
+        "raw": "corporatebytes.in##.td-ss-main-sidebar > .td_block_template_1 > .textwidget > p > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48096",
+        "raw": "tlgrm.eu##.channel-feed-container > .channel-feed > .channel-feed__brick > .cfeed-card > .cfeed-card-header > .cfeed-card-header__avatar--banner:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48099",
+        "raw": "psychcentral.com##div[data-empty=\"true\"] > div[data-adbridg-ad-class]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48100",
+        "raw": "psychcentral.com##.article-body div[class^=\"css-\"] > aside[style=\"display: none !important;\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48101",
+        "raw": "pastebin.com##div[style]:not([class]):not([id]) > .adsbyvli:first-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48105",
+        "raw": "simplesnippets.tech###secondary > #custom_html-17 > h3 + .textwidget > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48106",
+        "raw": "tumblr.com##aside > div[class^=\"_\"][style^=\"top:\"] a[href=\"/docs/relevantads\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48107",
+        "raw": "tumblr.com##header[role=\"banner\"] > div > a[href=\"/docs/en/relevantads\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48108",
+        "raw": "nudostar.com##.p-body-inner > ul.notices > li.notice > .notice-content:only-child:not(:has(> *)):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48109",
+        "raw": "nudostar.com##.p-body-inner > ul.notices > li.notice > .notice-content > iframe[src^=\"https://go.dmzjmp.com/i?campaignId=\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48110",
+        "raw": "ucas.com##.section__sidebar-second > .region--sidebar-second.sticky > .brick--article-mpu-first:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48136",
+        "raw": "poki.com##div[class*=\" \"] > div[class] > div[style^=\"height:\"] + div[class]:contains(/^(Advertisement|Реклама|Re(c|k)lam(a|e)|Iklan|Werbung|An(u|ú)ncios?|Pubb?licit(é|à)|Hirdetés|Advertentie|Mainos|Annons|Διαφήμιση|广告|広告|광고|โฆษณา|إعلان|פרסומת)$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48137",
+        "raw": "tineye.com##.no-results > .sidebar.bottom > .promo:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48146",
+        "raw": "imagetwist.com##.text-center > iframe[name^=\"spot_id_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48148",
+        "raw": "theregister.com###right-col > .rhs_eagle_container > .adun:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48153",
+        "raw": "taxi-point.co.uk##div[id^=\"comp-\"] > a[data-testid=\"linkElement\"] > wix-image[data-src$=\"~mv2.gif\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48154",
+        "raw": "comidoc.net##.MuiBox-root > .MuiCard-root > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48155",
+        "raw": "gamedev.net##.justify-content-start.align-items-center.mb-3 > div[id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48158",
+        "raw": "shotwars.io##.menuCard[style] > div[id^=\"shotwars-io_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48161",
+        "raw": "chessmoba.us##.owl-item > div[id^=\"ads\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48164",
+        "raw": "pussyspot.net##div[id^=\"main\"] > div[class^=\"box\"] a[target=\"_new\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48165",
+        "raw": "pussyspot.net##div[id^=\"main\"] > div[class^=\"box\"] a[target=\"_blank\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48166",
+        "raw": "pussyspot.net##div[id^=\"main\"] > div[class^=\"box\"] iframe[src^=\"https://ads.cdngain.com/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48167",
+        "raw": "nationalfile.com##.theiaStickySidebar > div[id^=\"custom_html-\"] > .textwidget > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48168",
+        "raw": "writerscafe.org##.column > .box > .pay:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48169",
+        "raw": "writerscafe.org##.column > .box > center > .pay:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48170",
+        "raw": "webserver.one##.imHGroup > div[id^=\"imCell_\"]:not(#imCell_300) > div[id^=\"imCellStyleTitle_\"]:contains(/^Advertisement$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48171",
+        "raw": "askdifference.com##.section > .text-center > div:contains(/^ADVERTISEMENT$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48173",
+        "raw": "youtube.com##ytd-rich-grid-renderer ytd-rich-item-renderer div > ytd-display-ad-renderer:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48174",
+        "raw": "tokyvideo.com###related-videos > .fan--related-videos > div[id^=\"optidigital-adslot\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48175",
+        "raw": "fontspace.com##.content-rounded-both .font-container:not([style*=\"background-color\"]) > .text-center > .proper-ad-unit:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48178",
+        "raw": "keybr.com##body > .Body-header > div[style^=\"position:relative;\"]:only-child > .Placeholder:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48179",
+        "raw": "keybr.com##body > .Body-container > .Body-aside > div[style^=\"position:relative;\"]:only-child > .Placeholder:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48180",
+        "raw": "fool.com##.special-message > .promoboxAd:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48184",
+        "raw": "freeconvert.com##.convert-process-content > .row > .col-sm-offset-1 > .convert-box > .adswrapper:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48185",
+        "raw": "freeconvert.com##.convert-process-content > .row > .col-sm-offset-1 > .convert-box > advertisement:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48186",
+        "raw": "tricksplit.io##p + div[class^=\"_\"] > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48187",
+        "raw": "charlieintel.com##div[id^=\"sidebar\"] > .code-block > div > .ai-attributes:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48190",
+        "raw": "ovagames.com###left-div > .post-wrapper > div > center > #adter:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48192",
+        "raw": "gsmarena.com##.floating-title > div[style=\"margin-left: -10px; margin-top: 30px; height: 145px;\"] > div[id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48194",
+        "raw": "gta5-mods.com##.file-list > .row > .col-xs-12 > .file-list-obj > .ad-inline-mod:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48195",
+        "raw": "gta5-mods.com###content > #file-download > .row > .hidden-xs > h4:contains(/^Sponsored Link$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48196",
+        "raw": "receive-sms-free.net##.layout > .casetext > .table-hover > .col-xs-12 > .mobile_hide:contains(/^ADS$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48197",
+        "raw": "goodyfeed.com##.tdb-block-inner > .code-block > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48199",
+        "raw": "emulatorgames.net##.eg-list > .eg-incontent > .text-center > .eg-label:contains(/^advertisement$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48202",
+        "raw": "desktophut.com##.king-part-q-list > form > #container > .king-q-list-item:not([id]) > center > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48214",
+        "raw": "rule34.paheal.net##.blockbody > div[align=\"center\"] > ins.adsbyexoclick:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48226",
+        "raw": "mousecity.com##div[style^=\"display: inline-block; width: 728px; height: 90px; border:\"] > script:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48227",
+        "raw": "mousecity.com##.main-slides > div[style^=\"float: left; width: 468px; height: 60px; display: inline-block;\"] > script:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48228",
+        "raw": "lcpdfr.com##.ipsPad > div[id^=\"lcpdfr_728x90_970x90_970x250_320x50_\"].clsReductionLeaderboardHeight:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48229",
+        "raw": "bing.com##.insights > .insml > li > .ins_exp > div > ul > li > .ta_c > a[href*=\"/aclick?ld=\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48230",
+        "raw": "washingtonpost.com##.story > .bigbox-wrapper > .bottom-ad--bigbox:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48293",
+        "raw": "marketrealist.com##.ad-vertical:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48294",
+        "raw": "ecityworks.com###section_content .col-md-8 > .row > .col-12 > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48296",
+        "raw": "sentinelassam.com##.theiaStickySidebar > div[id^=\"common_top_right_\"] > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48297",
+        "raw": "sentinelassam.com###aside-home > div[id^=\"top_right_\"]:not([data-name]) > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48298",
+        "raw": "peepdaily.net###sidebar > .widget > .textwidget > p > a[href^=\"https://subyshare.com/affiliate/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48299",
+        "raw": "iphoneincanada.ca###main > .widgets-after-content > aside > div > div[id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48301",
+        "raw": "timesofindia.indiatimes.com##.sidebar > .one-third.outer > style + div[class*=\" \"] > div[data-cb=\"processCtnAds\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48302",
+        "raw": "watannetwork.com##.row > .col-md-12 > .box-radius.unavailable > div[align=\"center\"] > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48303",
+        "raw": "gamingintelligence.com##.col-lg-3 > .main > .mb-3 > div[class$=\"adsanity-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48305",
+        "raw": "rule34hentai.net##section[id$=\"left\"] > .blockbody > script[type]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48306",
+        "raw": "rule34hentai.net##section[id$=\"main\"] > .blockbody > .adsbyexoclick:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48310",
+        "raw": "yuzu-emu.org##div[class=\"hero-body\"] > div.has-text-centered > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48311",
+        "raw": "istheservicedown.in,istheservicedown.com###reports > ul > li > .promoted-infeed:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48312",
+        "raw": "istheservicedown.in,istheservicedown.com###main-content > article > section > .section > .promoted:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48322",
+        "raw": "hinkhoj.com###maint > div[class^=\"row dict_search_\"] > .custum_heading > h3:contains(/^Advertisements$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48324",
+        "raw": "examveda.com##.sidebar > .padding2 > div[id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48325",
+        "raw": "examveda.com##div[class^=\"col-md\"] > .padding2 > div[id^=\"div-gpt-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48326",
+        "raw": "examveda.com##div[class^=\"col-md\"] > .padding2 > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48329",
+        "raw": "cheatcc.com###sidebar > .side-box > .top > div:contains(/^AROUND THE WEB$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48333",
+        "raw": "browserhow.com##div[class^=\"display-block\"] > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48334",
+        "raw": "browserhow.com##.sidebar-content > .ai_widget > div[class^=\"display-block\"] > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48335",
+        "raw": "tripadvisor.*###component_2 > div[class^=\"_\"] > div > div[class^=\"iab_\"][style=\"min-height:90px\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48336",
+        "raw": "tripadvisor.*##.ui_container > div[class] > div[class^=\"_\"] > .iab_medRec:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48341",
+        "raw": "thephoblographer.com###side-bar > div.widget_text > h3.widget-head:contains(Shop eBay):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48354",
+        "raw": "pluginsaddonsextensions.com##.col-md-4 > .mapbox > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48355",
+        "raw": "tasteofcinema.com###secondary > .inner > aside[id^=\"text-\"] > h3:contains(/^Advertisement$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48360",
+        "raw": "scrolller.com##.vertical-view__item > a[rel] > div > div > div.native-ad-item-panel:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48361",
+        "raw": "electricaltechnology.org##.container-normal > .main-content-row > .main-content > .stream-item-mag > .container-wrapper > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48362",
+        "raw": "devcourseweb.com###secondary ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48373",
+        "raw": "yourbittorrent2.com##.card > div#torrent-description:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48375",
+        "raw": "jomo-news.co.jp##.article-card > div.ads_triple:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48376",
+        "raw": "ibarakinews.jp##div[style^=\"height:250px;width:300px\"] > a[href^=\"https://af.\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48378",
+        "raw": "gtainside.com##.col-lg-4 > .bar_container > .bar_headline:contains(/^Advertising$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48379",
+        "raw": "rawkuma.com###sidebar > .widget_text > .textwidget > script[id*=\"clb\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48380",
+        "raw": "rawkuma.com###sidebar > .widget_text > .textwidget > script:contains(var ad_idzone):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48382",
+        "raw": "tecadmin.net##.widget_text > .textwidget > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48383",
+        "raw": "secureblitz.com##.widget_text > .widget-title > span:contains(/^ADVERTISEMENT|Advertisement$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48384",
+        "raw": "flatpanelshd.com##.col-md-4 > div[class^=\"forsideboks\"] > .seperatorposition > .kategoritekst:contains(/^AD$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48386",
+        "raw": "vladan.fr##.widget-wrap > h4:contains(/Advertisement|BSA/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48388",
+        "raw": "cdromance.com##.game-container > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48389",
+        "raw": "cdromance.com##.widget_custom_html > .widget-title:contains(/^Advertisements$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48390",
+        "raw": "musixmatch.com##.side-panel > .box > .box-content > div > div[id^=\"div_gpt_ad_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48391",
+        "raw": "cointelegraph.com##div[class$=\"==\"] > .banner-blocked:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48393",
+        "raw": "faucetcrypto.com##.grid > .items-center > iframe[id$=\"-ad-iframe\"]:only-child:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48396",
+        "raw": "mcrypto.club##div[id^=\"custom_html-\"] > .widget_text > .bestwp-widget-title > span:contains(/^(Our )?Sponsor$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48397",
+        "raw": "canonrumors.com##.site-main > .block-xpress[id^=\"text-\"] > .block-container > .block-row > .textwidget > #taboola-below-article-thumbnails:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48398",
+        "raw": "cybermania.ws##.widget_text > .textwidget > p > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48400",
+        "raw": "thewindowsclub.com###genesis-content > .textwidget > span[id^=\"ezoic-pub-ad-placeholder-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48401",
+        "raw": "thewindowsclub.com###genesis-content > .textwidget > center > span[id^=\"ezoic-pub-ad-placeholder-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48404",
+        "raw": "c4ddownload.com##.posts > article.preview-post > .preview-wrapper > .adContent1:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48554",
+        "raw": "pexels.com##div[data-testid=\"column\"] > div[data-testid=\"item\"] > div.inline-ads:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48595",
+        "raw": "desiporn.tube##div[class] > a[href^=\"https://clickadilla.com/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48612",
+        "raw": "youporn.com##div[class] > a[data-tracking=\"track-close-btn-ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48613",
+        "raw": "xxxymovies.com##h4:contains(Sponsored Advertisement):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48619",
+        "raw": "notateslaapp.com##a[href^=\"https://www.getAdfinity.com\"] > img[src^=\"data:image/png;base64\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48624",
+        "raw": "cnnindonesia.com##.r_content div.mr > p[id^=\"adv-caption\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48651",
+        "raw": "uploadedpremiumlink.net##div[class^=\"blue-grey\"][style^=\"width\"] > ins[data-ad-client]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48654",
+        "raw": "audiosexstories.net##.column > div.wrapper > li.sam_pro_block_widget:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48664",
+        "raw": "inverse.com##div[class] > amp-ad:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48670",
+        "raw": "nonktube.com###wrapper div[class^=\"col-\"] > div.box-body:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48674",
+        "raw": "thequint.com##div[class] > span:contains(/^ADVERTISEMENT$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48676",
+        "raw": "techcabal.com###single-article-sidebar > div.list-sidebar-item > div.ad-box:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48699",
+        "raw": "unsplash.com##div[data-test=\"masonry-grid-count-three\"] > div[class^=\"ripi\"] > div > footer:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48719",
+        "raw": "digminecraft.com##div[id] > div[class]:not([id]) > p:contains(/^Advertisements$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48733",
+        "raw": "comidoc.net##div > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48764",
+        "raw": "getsetclean.in##a[rel^=\"sponsored\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48774",
+        "raw": "homeworklib.com##.row-fluid ~ div.box > span.ezoic-adpicker-ad:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48778",
+        "raw": "greaterkashmir.com##body > div > div[id^=\"div-gpt-ad-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48784",
+        "raw": "isitdownrightnow.com##.rightdiv > div[class^=\"ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48791",
+        "raw": "cartoq.com###home-wrapper div[id^=\"div-gpt-ad-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48793",
+        "raw": "howtogeek.com##.entry-content > p ~ div[style] > span.future_inline_clone_target:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48794",
+        "raw": "shockwave.com###page_wrapper div[class^=\"advertisement_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48796",
+        "raw": "migranturus.com##.entry-content div.migra-adlabel:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48799",
+        "raw": "coinmarketcap.com##.cmc-body-wrapper div[class^=\"sc-\"] + div[class*=\"sponsored_\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48807",
+        "raw": "asciitohex.com##body > .box.zone > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48817",
+        "raw": "newagebd.net##p:contains(/^Advertisement/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48820",
+        "raw": "washingtonpost.com##div[data-video-props] ~ div[class] > div.relative wp-ad:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48826",
+        "raw": "examveda.com##div[data-fuse]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48831",
+        "raw": "tellerreport.com##article.flex-column > div[class]:contains(/^ADS$/):upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48837",
+        "raw": "studydhaba.com##.sidebar-main > aside.widget_text > div.textwidget > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48838",
+        "raw": "healthy4pepole.com##.sidebar > div.widget_text > div.textwidget > div[id^=\"div-gpt-ad-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48839",
+        "raw": "investing.com##.wrapper div > div.OUTBRAIN:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48840",
+        "raw": "upload-4ever.com##div[class^=\"my-\"] > ins.adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48862",
+        "raw": "haho.moe##.mirror-video > div[class] > div[title=\"Click to Close the Ad\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:48868",
+        "raw": "tumblr.com###base-container aside > div[class^=\"_\"] > div[class^=\"_\"] > div[class^=\"_\"] > div[class^=\"_\"] > h1 + div[class] > div[class^=\"_\"] div.iab_sf:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:49011",
+        "raw": "amazon.*##.s-widget > [data-cel-widget^=\"MAIN\"] > [data-cel-widget^=\"tetris\"] > div[id^=\"CardInstance\"][class^=\"_tetris-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:49108",
+        "raw": "nytimes.com,nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion##section[aria-labelledby=\"new-york-section\"] > div > div[class^=\"css\"] > #pp_morein-wrapper:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:49162",
+        "raw": "station-drivers.com##aside[class^=\"tm-sidebar-\"] > .uk-panel > .bannergroup:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:49665",
+        "raw": "androidauthority.com##main div[class]:has(> div[class]:matches-property(/__reactFiber/.return.memoizedProps.type=med_rect_atf))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:49666",
+        "raw": "androidauthority.com##main div[class]:has(> div[class]:only-child:matches-property(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:49791",
+        "raw": "clickhole.com,lifehacker.com,splinternews.com,avclub.com,deadspin.com,gizmodo.com,jalopnik.com,jezebel.com,kotaku.com,qz.com,theinventory.com,theonion.com,theroot.com,thetakeout.com##section div[class] div[class] > .ad-container:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:50379",
+        "raw": "techpp.com##div[class^=\"postBox\"] > div[class^=\"articleList\"] > .infeedBlock > .adsbygoogle:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:50380",
+        "raw": "techpp.com###home-posts-section > .ct-section-inner-wrap > .ct-div-block > .ct-code-block > .code-block:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:50381",
+        "raw": "videohelp.com##div[id] * > a[href^=\"https://go.nordvpn.net/aff_c?\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:50382",
+        "raw": "videohelp.com##div[id] a[href^=\"https://www.dvdfab.cn/\"] + a[href]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "11:50383",
+        "raw": "videohelp.com##div[id] a[href]:contains(/^\\n?Try (?:D.?V.?D.?F.?a.?b.?|StreamFab)|^StreamFab|^DVDFab$/) + a[href]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:456579",
+        "raw": "newsdig.tbs.co.jp##.l-contents-wrap > div[v-scope^=\"Recommend\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458410",
+        "raw": "blog.jp##.plugin-memo > div.side > div > div[id^=\"blz_rss\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458411",
+        "raw": "jin115.com##.plugin-memo > div.side > script[src*=\"ziyu.net/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458412",
+        "raw": "minnyuu.jp##div[class$=\"BlockBase\"] > div > div > div.plugin-freearea > div.ninja-recommend-block:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458413",
+        "raw": "doorblog.jp,pachinkopachisro.com,blog.livedoor.jp,blog.jp##.plugin-memo > div.side > div.ninja-recommend-block:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458414",
+        "raw": "blogterest.net##.blockSide > div.blockWrapper > div > div.ninja-recommend-block:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458419",
+        "raw": "cartune.me##.contents-inner > div > div#taboola-alternating-thumbnails-a:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458420",
+        "raw": "livedoor.biz,ldblog.jp##.plugin-memo > div.side > a[href$=\"ziyu.net/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458421",
+        "raw": "blog.fc2.com##div[class$=\"_outline\"] > div > div.plugin-counter:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458422",
+        "raw": "jisin.jp###main-articles > section.post-group > div[data-gmoad]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458426",
+        "raw": "blog.fc2.com##.side-menu > div.sidebar-style > script[src^=\"//counter1.fc2.com/\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458427",
+        "raw": "qiita.com##div[class^=\"css\"] > div > div[id^=\"logly-\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "12:458428",
+        "raw": "m.crank-in.net##div[id^=\"_popIn_trend_ranking\"]:upward()",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:25923",
+        "raw": "@@||amazonaws.com/*/ui-service/wagenreihung-de.html$elemhide,jsinject,extension,xhr,domain=reiseauskunft.bahn.de",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:26275",
+        "raw": "@@||app.freeinvoicebuilder.com/*/index.php$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:26290",
+        "raw": "@@||app.sendgrid.com^$elemhide,jsinject",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:26516",
+        "raw": "@@||b24-*.bitrix24.ru^$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:26614",
+        "raw": "@@||beaconx.com/index.html$elemhide,jsinject,content,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:26698",
+        "raw": "@@||bing.com/VisualSystem/AudioConsentInfo$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:27440",
+        "raw": "@@||checkout.paddle.com^$elemhide,jsinject,content",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:27539",
+        "raw": "@@||cloud.189.cn^$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:27764",
+        "raw": "@@||copilot.microsoft.com/?ncedge=$elemhide,jsinject,extension,content",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28033",
+        "raw": "@@||dell.com/support/components/$xhr,jsinject,elemhide,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28068",
+        "raw": "@@||devicebind.ebay.*/signin/sub/tt.html$elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28073",
+        "raw": "@@||diamant.ua/*/search$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28191",
+        "raw": "@@||doka.guide/html^$elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28351",
+        "raw": "@@||ebank.bsstarozreby.pl^$elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28355",
+        "raw": "@@||ebay.*/*promote$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28356",
+        "raw": "@@||ebay.*/bfl/placebid/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28358",
+        "raw": "@@||ebay.*/sio/buyer/reviewSellersOffer/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28382",
+        "raw": "@@||edgeservices.bing.com^$elemhide,jsinject,extension,content",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28492",
+        "raw": "@@||ensonhaber.com/assets/html/*.html$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28608",
+        "raw": "@@||faas-fe-prd-ext.prd.aws-cb.nl/api/product-reviews/view$xhr,elemhide,jsinject,extension,domain=consumentenbond.nl",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28734",
+        "raw": "@@||filmweb.pl^$elemhide,important",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:28877",
+        "raw": "@@||fritz.com/*/apps/knowledge-base/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:29161",
+        "raw": "@@||global.localizecdn.com^$elemhide,jsinject,content",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:29666",
+        "raw": "@@||helios.pl/*/*/*?ajax=$xhr,content,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:30900",
+        "raw": "@@||lamoda.ru^$elemhide,jsinject,extension,content,header=Set-Cookie:/qrator_jsr=/",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:30934",
+        "raw": "@@||leclercdrive.fr/_res/release/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:30948",
+        "raw": "@@||leisurefire.github.io$elemhide,jsinject",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:31059",
+        "raw": "@@||live.streamtheworld.com/*/playlist.m3u8$elemhide,jsinject,extension,content",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:31761",
+        "raw": "@@||mzstatic.com/htmlResources/$elemhide,jsinject,domain=itunes.apple.com",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:31978",
+        "raw": "@@||odc.officeapps.live.com/odc/$elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:33374",
+        "raw": "@@||pricematrix.nltg.com/*/markup/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:33387",
+        "raw": "@@||prod.pandateacher.com/web-fos/app/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:33586",
+        "raw": "@@||radar.cloudflare.com^$elemhide,extension,content",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:33855",
+        "raw": "@@||s1-static.msstatic.com/mfe/huya_main/*.html$xhr,elemhide,jsinject,content,extension,domain=huya.com",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:33891",
+        "raw": "@@||sandbox.cryptpad.info^$elemhide,jsinject,content,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:33892",
+        "raw": "@@||sankakucomplex.com/*/post/index.content?next=$xhr,jsinject,elemhide,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:34223",
+        "raw": "@@||sellercentral.amazon.com/gp/remote-nav-html.html$elemhide,jsinject",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:34224",
+        "raw": "@@||sellercentral.amazon.com/hz/inventory/$elemhide,jsinject",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:34390",
+        "raw": "@@||simkl.com^$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:34624",
+        "raw": "@@||sso.adperfect.com/client_authentication/?$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:34665",
+        "raw": "@@||static*.nytimes.com/newsgraphics/*/_assets/graphics/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:35268",
+        "raw": "@@||tickets.nickelodeonadventure.co.uk^$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:35534",
+        "raw": "@@||turramusic.com.au^$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36088",
+        "raw": "@@||wfirma.pl/*/add/*?_=$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36343",
+        "raw": "@@||xnxx.com/porn-maker/$xhr,elemhide,jsinject,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36344",
+        "raw": "@@||xnxx.com/pornstar/$xhr,jsinject,elemhide,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36352",
+        "raw": "@@||xvideos.*/*-channels/*/videos/$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36353",
+        "raw": "@@||xvideos.*/amateur-channels/$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36354",
+        "raw": "@@||xvideos.*/channels/$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36355",
+        "raw": "@@||xvideos.*/models/$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36356",
+        "raw": "@@||xvideos.*/pornstars/$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:36357",
+        "raw": "@@||xvideos.*/profiles/$elemhide,jsinject,extension,xhr",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:52911",
+        "raw": "gamepadla.com#?#.pMain:has(div:-abp-properties(Partner))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:85667",
+        "raw": "wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=\" \"], [id]):matches-property(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:85670",
+        "raw": "wealth.com.tw###root > div[class] > div[class]:matches-property(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "21:88872",
+        "raw": "zhangxinxu.com#?#:-abp-properties(display: block;*width: 336px;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: -abp-properties is not supported",
+          "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:41816",
+        "raw": "footballtransfers.com##article > h2:contains(/^The FootballTransfers app$/i) ~ p:contains(/Check out FootballTransfers' new app|The FootballTransfers app/i)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:46483",
+        "raw": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:46484",
+        "raw": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:46485",
+        "raw": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container + hr",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:52293",
+        "raw": "lemon8-app.com##:is(aside, footer) > div[class$=\"-reflow\"]:is(:has(> p:contains(Open)), :has(> .qrcode > img[alt=\"Scan to get the app\"]))",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:66308",
+        "raw": "outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-property(\"/__reactProps/.children.props.children.props.adId\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "24:66310",
+        "raw": "outlook.live.com##main > div[class] > div[style] > div[class][style*=\"position\"]:matches-property(\"/__reactProps/.children.props.adIndex\")",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "25:74412",
+        "raw": "@@||lenovo.com/*/_cms_lazyload_include_/$xhr,jsinject,elemhide,extension",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "25:74435",
+        "raw": "@@://localhost/$elemhide,jsinject,important,app=HDD Regenerator.exe",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-021:15:286",
+        "raw": "google.com##:xpath(.//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\"promo\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-021:15:708",
+        "raw": "wired.com##:xpath(.//*[@data-js=\"leaderboard\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:788",
+        "raw": "artsandculture.google.com##.AFnmuc:after",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:1193",
+        "raw": "bet.com##.header__nav:before:style(top: 0 !important; height: 80px !important; transform: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:1194",
+        "raw": "bet.com##.header_full .header__search__toggle:after:style(top: 0 !important; height: 50px !important; transform: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:1530",
+        "raw": "browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead:after",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:1763",
+        "raw": "cbslocal.com###floating-player-container:before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:1773",
+        "raw": "cbsnews.com###amp-live-list--title:before:style(bottom: unset !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:1914",
+        "raw": "chrisniedenthal.com###basket-count, #header:before, body > .top-preload:style(position: absolute !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:2039",
+        "raw": "cnbc.com##.icon-search:before:style(font-size: 20px !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:2041",
+        "raw": "cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky:before:style(color: #fff !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:2324",
+        "raw": "cryptonews.com##.cn-app-header:after:style(box-shadow: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:3307",
+        "raw": "fifa.com##.fi-section-header:before:style(height: 100% !important; box-shadow: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:3311",
+        "raw": "fifa.com##.fi-section-header__wrap:after, .fi-section-header__wrap:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:3341",
+        "raw": "fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search:before:style(height: 140px !important; line-height: 140px !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:3448",
+        "raw": "foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child:before, .header-alt-layout__title",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:3557",
+        "raw": "foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title:before, .g-41.section-featured, .vid-scroll-bknd",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:5032",
+        "raw": "laweekly.com##.sticky-bar.masthead:after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:5936",
+        "raw": "news-medical.net##.body-wrap:before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:6296",
+        "raw": "palladiummag.com##body:before, body:after:style(position: absolute !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:6353",
+        "raw": "paypal.com##.pp-header:before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:6373",
+        "raw": "pcmag.com##header#main-top-nav nav .main-nav.moving.right:after, header#main-top-nav nav .main-nav.moving.right:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:6474",
+        "raw": "pixnet.net###navigation-wapper:before, #new-navigation:style(position: absolute !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:6663",
+        "raw": "propublica.org##.article .masthead-wrapper.compact .masthead .logo:after:style(display: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:7208",
+        "raw": "seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator:before, .header-wrapper.d-sticky.has-scroll-indicator:after:style(height: 2px !important; background-color: #30a2cc !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:7726",
+        "raw": "stratfor.com##.fadeout:after:style(background: unset !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:8267",
+        "raw": "theoutline.com##.headline-card__line, .hr, .post__meta:after, .pullquote > span, .pullquote.pullquote--inline:after, .pullquote.pullquote--inline:before, .quote-card__line, a:style(background-image: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:8412",
+        "raw": "timeanddate.com###nav.sticky:before:style(position: absolute !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:8856",
+        "raw": "vidoza.net##body.body_user:before:style(box-shadow: none !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-023:17:9217",
+        "raw": "withgoogle.com##.h-c-header__nav-li-link.h-is-active:after:style(background: #fff !important;)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-025:19:525",
+        "raw": "interestingengineering.com##.category-bar:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-025:19:662",
+        "raw": "newstatesman.com##.tns-modal-active:after, .tns-modal-wrapper",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-025:19:1048",
+        "raw": "youtube.com##ytd-popup-container paper-dialog:has-text(/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/)",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:187",
+        "raw": "channelnewsasia.com##.c-header--default:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:189",
+        "raw": "channelnewsasia.com##.is-region-02.header__outer:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:323",
+        "raw": "droid-life.com##.site__priNav:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:567",
+        "raw": "leadingauthorities.com##.header-wrp:after",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:795",
+        "raw": "plays.tv##:xpath(.//*[@data-module-id=\"VOPFeedCTAMod\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:798",
+        "raw": "poetryfoundation.org##.o-masthead-inner:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:839",
+        "raw": "quora.com##:xpath(.//*[@class=\"fixed_footer_gradient\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:840",
+        "raw": "quora.com##:xpath(.//*[@class=\"open_in_app_link\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:841",
+        "raw": "quora.com##:xpath(.//*[@class=\"SignupFooter\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:911",
+        "raw": "scribd.com##:xpath(.//*[@class=\"seo_banner_drop\"])",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0: \")\" is expected",
+          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:930",
+        "raw": "similarweb.com##.websiteHeader:before",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "103:>TGT-028:22:1205",
+        "raw": "yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a:after",
+        "paired": false,
+        "errors": {
+          "firefox": "AST_ERROR_0",
+          "chromium_mv2": "AST_ERROR_0"
+        }
+      },
+      {
+        "engine": "ubo",
+        "origin": "118:8238",
+        "raw": "@@||kleinanzeigen.de/s-anzeige$important,elemhide,jsinject",
+        "paired": true,
+        "errors": {
+          "firefox": "AST_ERROR_OPTION_UNKNOWN",
+          "chromium_mv2": "AST_ERROR_OPTION_UNKNOWN"
+        }
+      }
+    ]
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 189229,
-    "firefox_only_rules": 327,
+    "common_rules": 188662,
+    "firefox_only_rules": 504,
     "chromium_only_rules": 356,
     "conditional_blocks": [
       "!#if env_firefox",
@@ -607,33 +4696,33 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13507147,
-      "sha256": "f27c499eb79bb65a5993e618ef486db4a5b0247167c079746bff2f82555f38be",
-      "lines": 189921,
-      "rule_lines": 189912,
+      "bytes": 13468528,
+      "sha256": "aa9236dc924a8174e3b7f1254b6ae709b85d862154d793484caad060bd20935f",
+      "lines": 189531,
+      "rule_lines": 189522,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 51645519,
-      "sha256": "689b858589b6f3abb2861f43dc39b424f949393019b96ba0358bdbbf6fb5daff",
-      "lines": 1816147,
-      "rule_lines": 1816142,
+      "bytes": 51645543,
+      "sha256": "bb957b5bc491d50113fc4f8ad7895cf5c20851019a325a625d5b8363e7bb5da5",
+      "lines": 1816148,
+      "rule_lines": 1816143,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23561141,
+    "bytes": 23545312,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },
   "caveats": [
-    "Third pass: the 1,313-quarantine bucket is out of scope and audit-only; the two rule files are unchanged from the second pass. uBO is accepted by agtree; AdGuard emitted scriptlet names resolve in runtime.",
+    "Fourth pass: uBO output is checked with the official uBO AstFilterParser for Firefox and Chromium MV2 capabilities. Parser-rejected single-engine rules are quarantined; rejected paired uBO sides are dropped while the source rule remains in AdGuard. Existing legacy quarantine remains audit-only.",
     "Only the 86 raw top-level host and TIF threat rule occurrences are excluded; include-added rules are retained as new candidates.",
     "Rule ownership is intentionally coarse: original syntax + common cosmetic / uBO-only network modifiers. Some conversions and semantic equivalence were not exhaustively validated.",
     "$document is not mirrored to uBO by design: $document blocking belongs to AdGuard network filtering, while page-level allowlisting in uBO uses its simpler trusted-site mechanism. This is a management boundary, not a missing split rule; AdGuard page exceptions do not auto-disable uBO cosmetics unless the site is allowed in uBO too.",
-    "uBO source file carries one Firefox-only conditional block for all FF-only rules, mainly ##^ HTML filtering."
+    "uBO source file carries one Firefox-only conditional block for FF-only rules, including ##^ HTML filtering that uBO cannot apply on Chromium MV2."
   ]
 }

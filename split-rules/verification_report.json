@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T13:39:37.974Z",
+  "checked_at": "2026-12-25T13:59:06.885Z",
   "checks": {
     "ubo_hash": true,
     "ag_hash": true,
@@ -23,14 +23,14 @@
     "ubo_no_unsupported_abp_properties": true
   },
   "ubo": {
-    "common": 189229,
-    "firefox_only": 327,
+    "common": 188662,
+    "firefox_only": 504,
     "chromium_only": 356,
-    "active_firefox": 189556,
-    "active_chromium_mv2": 189585,
+    "active_firefox": 189166,
+    "active_chromium_mv2": 189018,
     "parser": {
       "label": "uBO union",
-      "checked": 189912,
+      "checked": 189522,
       "invalid": 0,
       "samples": []
     }
@@ -44,10 +44,10 @@
     "lines": 0
   },
   "adguard_windows": {
-    "rule_lines": 1816142,
+    "rule_lines": 1816143,
     "parser": {
       "label": "AdGuard Windows",
-      "checked": 1816142,
+      "checked": 1816143,
       "invalid": 0,
       "samples": []
     },
