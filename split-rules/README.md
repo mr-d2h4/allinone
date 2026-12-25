@@ -2,6 +2,8 @@
 
 > 注：以下数字是首次/早期快照的静态记录，自动更新和后续修复后以 `build_report.json`、`verification_report.json` 为准。第四轮已改用官方 uBO 1.78.2 `AstFilterParser`：最初 402 条 Firefox 拒绝规则中，68 条经确定性语法修正并通过解析器复验后保留；279 条非成对规则进入隔离区、55 条成对规则仅删 uBO 侧；177 条 HTML 过滤规则仅保留 Firefox 条件块。详见 `split-audit/UBO_PARSER_VALIDATION.md`。
 
+> Host 投影更新：分流器现在把纯 `@@||域名^` 放行导出到 `automation/host-allowlist.active.txt`，把纯 `||域名^` 阻断导出到 `automation/host-blocklist.active.txt`，二者都不再留在本目录通用输出中；当前条数以 `build_report.json` 的 `host_projection` 与 `outputs` 为准，规则见根目录 [HOST_ALLOWLIST_POLICY.md](../HOST_ALLOWLIST_POLICY.md)。
+
 本目录是从 86 份原始快照重新展开条件、处理后的第三轮分流。已有 [remaining-rules](../remaining-rules/README.md) 的合并结果仍保留；本目录的两份文件是分引擎结果。第二轮摘出了 AdGuard runtime 不认识的 scriptlet 名称（1311 条）；第三轮决定不再追这 1313 条隔离项，它们只留作审计，不加载、不算缺口。两个规则文件相对第二轮未变。
 
 ## 产物

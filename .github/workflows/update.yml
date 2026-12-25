@@ -56,14 +56,6 @@ jobs:
         shell: pwsh
         run: node automation/refresh_includes.mjs
 
-      - name: Build and verify host rules (AdGuard non-DNS format)
-        shell: pwsh
-        run: |
-          node host-rules-check/build_adguard_network.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node host-rules-check/verify_adguard_network.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
       - name: Build and verify threat-intel domain/IP MRS (latest mihomo Alpha)
         shell: pwsh
         run: |
@@ -76,6 +68,14 @@ jobs:
           node --max-old-space-size=6144 split-rules/build_split.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --max-old-space-size=6144 split-rules/verify_split.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build and verify complete host rules
+        shell: pwsh
+        run: |
+          node --max-old-space-size=6144 host-rules-check/build_adguard_network.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node host-rules-check/verify_adguard_network.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Independently validate final uBO rules with official uBO parser

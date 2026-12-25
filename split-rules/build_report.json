@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T14:20:16.261Z",
+  "built_at": "2026-12-25T14:45:56.421Z",
   "status": "fourth pass (official uBO parser validated)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -15,6 +15,1011 @@
     "adguard": "Network/response rules and AdGuard-native content rules; common network rules; AdGuard HTML filtering and raw JS injection.",
     "paired": "Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to AdGuard and, only if the official uBO parser accepts the converted form, to uBO. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list."
   },
+  "host_projection": {
+    "policy": "Pure host rules are projected out of general filtering. @@||domain^ allows (no path/wildcard/modifier) are exported only as the DNS-scope host allowlist; pure ||domain^ blocks (same restrictions) are exported as the complete host blacklist input. Neither pure host form remains in these general filter outputs.",
+    "allowlist_file": "automation/host-allowlist.active.txt",
+    "blocklist_file": "automation/host-blocklist.active.txt",
+    "pure_host_allowlist_domains": 239,
+    "pure_host_block_domains": 1270337,
+    "pure_host_block_like_kept_in_adguard": [
+      {
+        "rule": "||89.127.233.127^",
+        "domain": "89.127.233.127",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||89.126.250.172^",
+        "domain": "89.126.250.172",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||194.63.143.96^",
+        "domain": "194.63.143.96",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||103.179.189.35^",
+        "domain": "103.179.189.35",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||107.148.45.21^",
+        "domain": "107.148.45.21",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||198.23.198.110^",
+        "domain": "198.23.198.110",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||185.216.143.121^",
+        "domain": "185.216.143.121",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||185.149.120.173^",
+        "domain": "185.149.120.173",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||157.90.183.248^",
+        "domain": "157.90.183.248",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||5.61.55.143^",
+        "domain": "5.61.55.143",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||37.1.213.100^",
+        "domain": "37.1.213.100",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||154.199.255.184^",
+        "domain": "154.199.255.184",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||88.208.46.222^",
+        "domain": "88.208.46.222",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||103.224.182.210^",
+        "domain": "103.224.182.210",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||193.200.64.30^",
+        "domain": "193.200.64.30",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||193.200.64.31^",
+        "domain": "193.200.64.31",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||193.200.65.61^",
+        "domain": "193.200.65.61",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.190.201^",
+        "domain": "212.117.190.201",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.190.202^",
+        "domain": "212.117.190.202",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.190.210^",
+        "domain": "212.117.190.210",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.190.211^",
+        "domain": "212.117.190.211",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.190.212^",
+        "domain": "212.117.190.212",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.190.213^",
+        "domain": "212.117.190.213",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||91.204.226.224^",
+        "domain": "91.204.226.224",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||57.128.71.215^",
+        "domain": "57.128.71.215",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.240.108.68^",
+        "domain": "172.240.108.68",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.240.108.76^",
+        "domain": "172.240.108.76",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.240.108.84^",
+        "domain": "172.240.108.84",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.240.127.234^",
+        "domain": "172.240.127.234",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.240.253.132^",
+        "domain": "172.240.253.132",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||185.246.188.124^",
+        "domain": "185.246.188.124",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||185.246.188.125^",
+        "domain": "185.246.188.125",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||192.243.59.12^",
+        "domain": "192.243.59.12",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||192.243.59.13^",
+        "domain": "192.243.59.13",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||192.243.59.20^",
+        "domain": "192.243.59.20",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||192.243.61.225^",
+        "domain": "192.243.61.225",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||192.243.61.227^",
+        "domain": "192.243.61.227",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||194.63.140.103^",
+        "domain": "194.63.140.103",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||194.63.143.61^",
+        "domain": "194.63.143.61",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.72.219.36^",
+        "domain": "188.72.219.36",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||109.123.233.251^",
+        "domain": "109.123.233.251",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||192.151.218.66^",
+        "domain": "192.151.218.66",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.224.89.2^",
+        "domain": "23.224.89.2",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||156.233.32.123^",
+        "domain": "156.233.32.123",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||207.148.44.179^",
+        "domain": "207.148.44.179",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||37.220.26.135^",
+        "domain": "37.220.26.135",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||37.220.26.136^",
+        "domain": "37.220.26.136",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||37.220.26.137^",
+        "domain": "37.220.26.137",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||77.247.178.41^",
+        "domain": "77.247.178.41",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||78.140.134.198^",
+        "domain": "78.140.134.198",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||78.140.149.216^",
+        "domain": "78.140.149.216",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||88.85.75.147^",
+        "domain": "88.85.75.147",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||88.85.77.92^",
+        "domain": "88.85.77.92",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||91.207.192.31^",
+        "domain": "91.207.192.31",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||95.211.125.226^",
+        "domain": "95.211.125.226",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||193.200.64.20^",
+        "domain": "193.200.64.20",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||193.200.64.24^",
+        "domain": "193.200.64.24",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||206.54.181.250^",
+        "domain": "206.54.181.250",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||62.76.25.27^",
+        "domain": "62.76.25.27",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||62.76.25.28^",
+        "domain": "62.76.25.28",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||45.82.68.79^",
+        "domain": "45.82.68.79",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||94.130.167.163^",
+        "domain": "94.130.167.163",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||54.222.186.106^",
+        "domain": "54.222.186.106",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.224.199.96^",
+        "domain": "23.224.199.96",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.224.199.74^",
+        "domain": "23.224.199.74",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||31.14.252.148^",
+        "domain": "31.14.252.148",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||184.106.248.76^",
+        "domain": "184.106.248.76",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||200.72.40.46^",
+        "domain": "200.72.40.46",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||110.93.143.144^",
+        "domain": "110.93.143.144",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||180.76.2.18^",
+        "domain": "180.76.2.18",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||66.228.52.30^",
+        "domain": "66.228.52.30",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||67.228.151.70^",
+        "domain": "67.228.151.70",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||74.55.82.102^",
+        "domain": "74.55.82.102",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||79.125.117.123^",
+        "domain": "79.125.117.123",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||154.7.80.158^",
+        "domain": "154.7.80.158",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||194.59.220.161^",
+        "domain": "194.59.220.161",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||205.209.138.102^",
+        "domain": "205.209.138.102",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.231.151.252^",
+        "domain": "23.231.151.252",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||60.190.139.164^",
+        "domain": "60.190.139.164",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||141.98.82.232^",
+        "domain": "141.98.82.232",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||162.252.214.4^",
+        "domain": "162.252.214.4",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||167.71.252.38^",
+        "domain": "167.71.252.38",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||167.99.31.227^",
+        "domain": "167.99.31.227",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.103.118^",
+        "domain": "172.255.103.118",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.135^",
+        "domain": "172.255.6.135",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.137^",
+        "domain": "172.255.6.137",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.139^",
+        "domain": "172.255.6.139",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.140^",
+        "domain": "172.255.6.140",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.150^",
+        "domain": "172.255.6.150",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.152^",
+        "domain": "172.255.6.152",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.199^",
+        "domain": "172.255.6.199",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.217^",
+        "domain": "172.255.6.217",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.228^",
+        "domain": "172.255.6.228",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.248^",
+        "domain": "172.255.6.248",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.252^",
+        "domain": "172.255.6.252",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.254^",
+        "domain": "172.255.6.254",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.2^",
+        "domain": "172.255.6.2",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||172.255.6.59^",
+        "domain": "172.255.6.59",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.110^",
+        "domain": "188.42.84.110",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.137^",
+        "domain": "188.42.84.137",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.159^",
+        "domain": "188.42.84.159",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.160^",
+        "domain": "188.42.84.160",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.162^",
+        "domain": "188.42.84.162",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.21^",
+        "domain": "188.42.84.21",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||188.42.84.23^",
+        "domain": "188.42.84.23",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||194.26.232.61^",
+        "domain": "194.26.232.61",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.0^",
+        "domain": "203.195.121.0",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.103^",
+        "domain": "203.195.121.103",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.119^",
+        "domain": "203.195.121.119",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.11^",
+        "domain": "203.195.121.11",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.134^",
+        "domain": "203.195.121.134",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.184^",
+        "domain": "203.195.121.184",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.195^",
+        "domain": "203.195.121.195",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.1^",
+        "domain": "203.195.121.1",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.209^",
+        "domain": "203.195.121.209",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.217^",
+        "domain": "203.195.121.217",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.219^",
+        "domain": "203.195.121.219",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.224^",
+        "domain": "203.195.121.224",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.229^",
+        "domain": "203.195.121.229",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.24^",
+        "domain": "203.195.121.24",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.28^",
+        "domain": "203.195.121.28",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.29^",
+        "domain": "203.195.121.29",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.34^",
+        "domain": "203.195.121.34",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.36^",
+        "domain": "203.195.121.36",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.40^",
+        "domain": "203.195.121.40",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.46^",
+        "domain": "203.195.121.46",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.70^",
+        "domain": "203.195.121.70",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.72^",
+        "domain": "203.195.121.72",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.73^",
+        "domain": "203.195.121.73",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||203.195.121.74^",
+        "domain": "203.195.121.74",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||212.117.186.252^",
+        "domain": "212.117.186.252",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.121.125^",
+        "domain": "23.109.121.125",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.121.254^",
+        "domain": "23.109.121.254",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.150.208^",
+        "domain": "23.109.150.208",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.150.253^",
+        "domain": "23.109.150.253",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.170.19^",
+        "domain": "23.109.170.19",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.170.212^",
+        "domain": "23.109.170.212",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.170.228^",
+        "domain": "23.109.170.228",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.170.241^",
+        "domain": "23.109.170.241",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.170.255^",
+        "domain": "23.109.170.255",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.170.60^",
+        "domain": "23.109.170.60",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.125^",
+        "domain": "23.109.248.125",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.129^",
+        "domain": "23.109.248.129",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.130^",
+        "domain": "23.109.248.130",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.135^",
+        "domain": "23.109.248.135",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.139^",
+        "domain": "23.109.248.139",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.149^",
+        "domain": "23.109.248.149",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.14^",
+        "domain": "23.109.248.14",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.174^",
+        "domain": "23.109.248.174",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.183^",
+        "domain": "23.109.248.183",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.20^",
+        "domain": "23.109.248.20",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.229^",
+        "domain": "23.109.248.229",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.247^",
+        "domain": "23.109.248.247",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.248.29^",
+        "domain": "23.109.248.29",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.87.123^",
+        "domain": "23.109.87.123",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.195.91.195^",
+        "domain": "23.195.91.195",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.83.67.164^",
+        "domain": "23.83.67.164",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||34.102.137.201^",
+        "domain": "34.102.137.201",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||35.227.234.222^",
+        "domain": "35.227.234.222",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||35.232.188.118^",
+        "domain": "35.232.188.118",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||37.1.209.213^",
+        "domain": "37.1.209.213",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.100^",
+        "domain": "51.77.227.100",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.101^",
+        "domain": "51.77.227.101",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.102^",
+        "domain": "51.77.227.102",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.103^",
+        "domain": "51.77.227.103",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.96^",
+        "domain": "51.77.227.96",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.97^",
+        "domain": "51.77.227.97",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.98^",
+        "domain": "51.77.227.98",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.77.227.99^",
+        "domain": "51.77.227.99",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.136^",
+        "domain": "51.89.187.136",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.137^",
+        "domain": "51.89.187.137",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.138^",
+        "domain": "51.89.187.138",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.139^",
+        "domain": "51.89.187.139",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.140^",
+        "domain": "51.89.187.140",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.141^",
+        "domain": "51.89.187.141",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.142^",
+        "domain": "51.89.187.142",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||51.89.187.143^",
+        "domain": "51.89.187.143",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||88.42.84.136^",
+        "domain": "88.42.84.136",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||167.206.10.148^",
+        "domain": "167.206.10.148",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||34.215.155.61^",
+        "domain": "34.215.155.61",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||44.228.85.26^",
+        "domain": "44.228.85.26",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||185.193.38.148^",
+        "domain": "185.193.38.148",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||35.194.26.233^",
+        "domain": "35.194.26.233",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||35.239.57.233^",
+        "domain": "35.239.57.233",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||45.32.105.134^",
+        "domain": "45.32.105.134",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||77.162.125.199^",
+        "domain": "77.162.125.199",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||0.0.0.1^",
+        "domain": "0.0.0.1",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||23.109.87.170^",
+        "domain": "23.109.87.170",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||113.105.248.169^",
+        "domain": "113.105.248.169",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||in-addr.arpa^",
+        "domain": "in-addr.arpa",
+        "reason": "public-suffix-root-not-accepted-by-HLC-Validate"
+      },
+      {
+        "rule": "||121.43.235.135^",
+        "domain": "121.43.235.135",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||154.22.214.2^",
+        "domain": "154.22.214.2",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||45.15.156.210^",
+        "domain": "45.15.156.210",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||3.33.130.190^",
+        "domain": "3.33.130.190",
+        "reason": "ip-literal"
+      },
+      {
+        "rule": "||5g.in^",
+        "domain": "5g.in",
+        "reason": "public-suffix-root-not-accepted-by-HLC-Validate"
+      },
+      {
+        "rule": "||bet.ar^",
+        "domain": "bet.ar",
+        "reason": "public-suffix-root-not-accepted-by-HLC-Validate"
+      },
+      {
+        "rule": "||bet.br^",
+        "domain": "bet.br",
+        "reason": "public-suffix-root-not-accepted-by-HLC-Validate"
+      },
+      {
+        "rule": "||2.87.160.7^",
+        "domain": "2.87.160.7",
+        "reason": "ip-literal"
+      }
+    ],
+    "removed_from_outputs": {
+      "allow_removed_from_adguard": 239,
+      "allow_removed_from_ubo": 0,
+      "block_removed_from_adguard": 1270341
+    },
+    "notes": "Domain names are lowercased in the exported files. Broad exceptions with $modifiers and path/URL-anchored exceptions are not part of this projection. Host validation exclusions (public suffix/local infrastructure names) are handled by the host-rules compiler."
+  },
   "environments": {
     "uboFirefox": {
       "name": "uBO / Firefox",
@@ -25,12 +1030,13 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4192000,
-      "owned_rule_occurrences": 363233,
+      "active_rule_lines": 4191976,
+      "owned_rule_occurrences": 363229,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173657,
-      "unique_canonical_rules": 189242,
-      "unique_canonical_rules_before_ubo_parser_filter": 189576,
+      "duplicate_canonical_occurrences": 173661,
+      "unique_canonical_rules": 189234,
+      "unique_canonical_rules_before_host_projection": 189568,
+      "unique_canonical_rules_before_ubo_parser_filter": 189568,
       "removed_by_ubo_parser": 334,
       "moved_to_chromium_only": 0
     },
@@ -43,12 +1049,13 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4191934,
-      "owned_rule_occurrences": 363243,
+      "active_rule_lines": 4191910,
+      "owned_rule_occurrences": 363239,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173638,
-      "unique_canonical_rules": 189094,
-      "unique_canonical_rules_before_ubo_parser_filter": 189605,
+      "duplicate_canonical_occurrences": 173642,
+      "unique_canonical_rules": 189086,
+      "unique_canonical_rules_before_host_projection": 189597,
+      "unique_canonical_rules_before_ubo_parser_filter": 189597,
       "removed_by_ubo_parser": 511,
       "moved_to_firefox_only": 177
     },
@@ -61,31 +1068,34 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4190386,
-      "owned_rule_occurrences": 3837821,
+      "active_rule_lines": 4190362,
+      "owned_rule_occurrences": 3837801,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 2021296,
-      "unique_canonical_rules": 1816130,
-      "unique_canonical_rules_before_runtime_filter": 1817441,
+      "duplicate_canonical_occurrences": 2021277,
+      "unique_canonical_rules": 545549,
+      "unique_canonical_rules_before_host_projection": 1817440,
+      "removed_pure_host_allow_rules": 239,
+      "removed_pure_host_block_rules": 1270341,
+      "unique_canonical_rules_before_runtime_filter": 546860,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2020004,
+    "cache_size": 2019995,
     "skipped_comment": 0,
     "invalid": 2,
-    "ok_owner_ubo": 192854,
-    "ok_owner_ag": 1827148,
+    "ok_owner_ubo": 192846,
+    "ok_owner_ag": 1827147,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800161
+      "rules": 1800160
     },
     {
       "key": "ubo|Common|ElementHidingRule",
-      "rules": 150572
+      "rules": 150564
     },
     {
       "key": "ubo|UblockOrigin|ScriptletInjectionRule",
@@ -618,16 +1628,16 @@
       }
     },
     "rules_initial": {
-      "firefox": 189576,
-      "chromium_mv2": 189605
+      "firefox": 189568,
+      "chromium_mv2": 189597
     },
     "rules_after_auto_repair": {
-      "firefox": 189576,
-      "chromium_mv2": 189605
+      "firefox": 189568,
+      "chromium_mv2": 189597
     },
     "rules_after_filter": {
-      "firefox": 189242,
-      "chromium_mv2": 189094
+      "firefox": 189234,
+      "chromium_mv2": 189086
     },
     "failures_before_filter": {
       "firefox": 334,
@@ -1955,7 +2965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102311",
+        "origin": "7:102309",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)",
         "paired": false,
         "errors": {
@@ -1965,7 +2975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102312",
+        "origin": "7:102310",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)",
         "paired": false,
         "errors": {
@@ -1975,7 +2985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102313",
+        "origin": "7:102311",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)",
         "paired": false,
         "errors": {
@@ -1985,7 +2995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102314",
+        "origin": "7:102312",
         "raw": "pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)",
         "paired": false,
         "errors": {
@@ -1995,7 +3005,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102315",
+        "origin": "7:102313",
         "raw": "pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)",
         "paired": false,
         "errors": {
@@ -2005,7 +3015,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102316",
+        "origin": "7:102314",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)",
         "paired": false,
         "errors": {
@@ -5237,7 +6247,7 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 188738,
+    "common_rules": 188730,
     "firefox_only_rules": 504,
     "chromium_only_rules": 356,
     "conditional_blocks": [
@@ -5248,25 +6258,25 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13478632,
-      "sha256": "7a3543ad330b1e5e77059de8a68d1f8ec423415e6244b55fbb656ea378c441a6",
-      "lines": 189607,
-      "rule_lines": 189598,
+      "bytes": 13476487,
+      "sha256": "17cba5472680151e8638675989b0d2b296b520043ad8a0af683b7efb745dbb8e",
+      "lines": 189599,
+      "rule_lines": 189590,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 51645104,
-      "sha256": "e147f5b41f31f5316eeb2d57d0f3e9281e940c7e85a4e08d1099215d792fda20",
-      "lines": 1816135,
-      "rule_lines": 1816130,
+      "bytes": 23813590,
+      "sha256": "8de1b0aef2793bdbfbe560de6730da16aab8212b22ce9630561cec1acbe62b15",
+      "lines": 545554,
+      "rule_lines": 545549,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23546650,
+    "bytes": 12264977,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },

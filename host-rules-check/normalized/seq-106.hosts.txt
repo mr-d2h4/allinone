@@ -1,14 +1,4 @@
-127.0.0.1 localhost
 127.0.0.1 localhost.localdomain
-255.255.255.255 broadcasthost
-::1 localhost
-127.0.0.1 local
-::1 ip6-localhost ip6-loopback
-fe00::0 ip6-localnet
-ff00::0 ip6-mcastprefix
-ff02::1 ip6-allnodes
-ff02::2 ip6-allrouters
-ff02::3 ip6-allhosts
 0.0.0.0 ads234.com
 0.0.0.0 ads345.com
 0.0.0.0 www.ads234.com
@@ -1762,7 +1752,6 @@ ff02::3 ip6-allhosts
 0.0.0.0 dhauzja511.co.cc
 0.0.0.0 dhl-closeariu.kaixuankio.cn
 0.0.0.0 dhlmyorder82662-info-can.com
-0.0.0.0 dig
 0.0.0.0 digiclk.com
 0.0.0.0 digicub.fr
 0.0.0.0 digipote.fr
@@ -3158,7 +3147,6 @@ ff02::3 ip6-allhosts
 0.0.0.0 woodplans.sa.com
 0.0.0.0 worldcommunitygrid.fr
 0.0.0.0 worldwidefestival.fr
-0.0.0.0 wpad
 0.0.0.0 wpcgt.comfortykive.xyz
 0.0.0.0 wrontonshatbona.pro
 0.0.0.0 wwnc.xyz

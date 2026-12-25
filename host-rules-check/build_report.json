@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-25T14:18:13.899Z",
+  "generated_at": "2026-12-25T14:50:36.630Z",
   "tool": "@adguard/hostlist-compiler",
   "version": "3.0.0",
   "output": {
     "header_lines": 6,
-    "rule_lines": 39786,
-    "distinct_rules": 39786,
+    "compiler_compiled_rule_lines": 1252585,
+    "rule_lines": 1252549,
+    "distinct_rules": 1252549,
     "duplicates_in_output": 0,
+    "denyallow_modified_rules": 28,
+    "allowlisted_block_rules_removed": 36,
+    "standalone_allow_rules": 0,
+    "uppercase_rules_after_projection": 0,
     "uppercase_rules": 0,
     "invalid_rule_lines": 0,
     "invalid_rule_examples": [],
-    "bytes": 848510,
-    "sha256": "5fdee3b86f6d0fa0f8682cd7b0988d8d2e07c050c81db392181fc9d3f78d261c",
+    "bytes": 27120772,
+    "sha256": "ab95bfe3e3e547045efdf5c9607b9aeb490b15c940a1be2ebf63dc18d99c5452",
     "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
   },
   "raw_snapshots_scanned": 86,
   "raw_sources_with_host_rules": 16,
-  "inputs_passed_to_compiler": 16,
+  "inputs_passed_to_compiler": 17,
   "input_scope": "hosts mapping lines and single bare hostname lines only; hostnames lowercased before compilation",
   "normalization": {
     "hostname_occurrences_lowercased": 54,
@@ -79,7 +84,7 @@
       "hosts_mapping_lines": 0,
       "hosts_hostname_occurrences": 0,
       "bare_hostname_lines": 15209,
-      "normalized_lines": 15209,
+      "normalized_lines": 15208,
       "normalized_file": "host-rules-check\\normalized\\seq-015.hosts.txt"
     },
     {
@@ -160,7 +165,7 @@
       "hosts_mapping_lines": 13129,
       "hosts_hostname_occurrences": 13130,
       "bare_hostname_lines": 0,
-      "normalized_lines": 13129,
+      "normalized_lines": 13117,
       "normalized_file": "host-rules-check\\normalized\\seq-106.hosts.txt"
     },
     {
@@ -297,7 +302,7 @@
       "hosts_mapping_lines": 0,
       "hosts_hostname_occurrences": 0,
       "bare_hostname_lines": 15209,
-      "normalized_lines": 15209,
+      "normalized_lines": 15208,
       "normalized_file": "host-rules-check\\normalized\\seq-015.hosts.txt"
     },
     {
@@ -802,7 +807,7 @@
       "hosts_mapping_lines": 13129,
       "hosts_hostname_occurrences": 13130,
       "bare_hostname_lines": 0,
-      "normalized_lines": 13129,
+      "normalized_lines": 13117,
       "normalized_file": "host-rules-check\\normalized\\seq-106.hosts.txt"
     },
     {
@@ -894,56 +899,148 @@
     "bare_hostname_lines": 31069,
     "host_rule_line_occurrences": 44545,
     "hostname_occurrences": 44546,
-    "unique_hostnames": 44202,
-    "normalized_input_lines": 44545
+    "raw_host_rule_unique_hostnames": 44202,
+    "projected_network_block_domains": 1270337,
+    "projected_new_not_in_raw_host_rules": 1249904,
+    "unique_hostnames": 1294106,
+    "normalized_input_lines": 1294436,
+    "candidates_prefiltered_before_HLC_Validate": 14
+  },
+  "hlc_prefilter": {
+    "reason": "HLC Validate rejects hostnames equal to a public suffix (and IP literals). Feeding such a parent to HLC lets Compress fold valid children under it before Validate removes the parent, so the rejected roots are withheld before compilation; their children remain independently compilable.",
+    "candidates": [
+      {
+        "seq": 15,
+        "line": 13363,
+        "kind": "bare",
+        "hostname": "net.ar",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 72,
+        "kind": "hosts",
+        "hostname": "localhost",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 74,
+        "kind": "hosts",
+        "hostname": "broadcasthost",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 75,
+        "kind": "hosts",
+        "hostname": "localhost",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 76,
+        "kind": "hosts",
+        "hostname": "local",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 77,
+        "kind": "hosts",
+        "hostname": "ip6-localhost",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 77,
+        "kind": "hosts",
+        "hostname": "ip6-loopback",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 78,
+        "kind": "hosts",
+        "hostname": "ip6-localnet",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 79,
+        "kind": "hosts",
+        "hostname": "ip6-mcastprefix",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 80,
+        "kind": "hosts",
+        "hostname": "ip6-allnodes",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 81,
+        "kind": "hosts",
+        "hostname": "ip6-allrouters",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 82,
+        "kind": "hosts",
+        "hostname": "ip6-allhosts",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 1913,
+        "kind": "hosts",
+        "hostname": "dig",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      },
+      {
+        "seq": 106,
+        "line": 3309,
+        "kind": "hosts",
+        "hostname": "wpad",
+        "reason": "public-suffix-root-rejected-by-HLC-Validate"
+      }
+    ]
   },
   "compiler_summary": [
-    "[info] Original length is 14",
-    "[info] Original length is 1",
-    "[info] Original length is 1",
-    "[info] Original length is 352",
-    "[info] Original length is 15209",
-    "[info] Original length is 78",
-    "[info] Original length is 15303",
-    "[info] Original length is 1",
-    "[info] Original length is 1",
-    "[info] Original length is 27",
-    "[info] Original length is 76",
-    "[info] Original length is 347",
-    "[info] Original length is 4",
-    "[info] Original length is 13129",
-    "[info] Original length is 1",
-    "[info] Original length is 1",
-    "[info] Lines trimmed.",
-    "[info] Removed 48 comments",
-    "[info] The list was compressed from 44545 to 39799",
-    "[info] Deduplication removed 0 rules",
-    "[info] Final newline inserted",
-    "[info] Final length of the list is 39793"
+    "i Original length is 14",
+    "i Original length is 1",
+    "i Original length is 1",
+    "i Original length is 352",
+    "i Original length is 15208",
+    "i Original length is 78",
+    "i Original length is 15303",
+    "i Original length is 1",
+    "i Original length is 1",
+    "i Original length is 27",
+    "i Original length is 76",
+    "i Original length is 347",
+    "i Original length is 4",
+    "i Original length is 13117",
+    "i Original length is 1",
+    "i Original length is 1",
+    "i Original length is 1249904",
+    "i Lines trimmed.",
+    "i Removed 51 comments",
+    "i The list was compressed from 1294436 to 1252585",
+    "i Deduplication removed 0 rules",
+    "i Final newline inserted",
+    "i Final length of the list is 1252592"
   ],
-  "reconciliation": {
-    "unique_hostnames": 44202,
-    "unique_hostnames_present_as_exact_rules": 39786,
-    "unique_hostnames_covered_by_an_output_ancestor": 4403,
-    "unique_hostnames_not_covered_by_output": 13,
-    "examples_covered_by_ancestor": [
-      "ads.superawesome.tv",
-      "appmetrica.webvisor.com",
-      "bronrt.stsdk.vivo.com.cn",
-      "brort.stsdk.vivo.com.cn",
-      "brpnrt.stsdk.vivo.com.cn",
-      "hit.gemius.pl",
-      "logger.virgul.com",
-      "startup.mobile.webvisor.com",
-      "2011.goaserv.com",
-      "adk-static.affinity.net",
-      "admin.exoclick.com",
-      "advertisers.revenuehits.com",
-      "api.aqua-adserver.com",
-      "avvocati.goaserv.com",
-      "baijialebishengfazhichangjiangma.goaserv.com"
-    ],
-    "names_not_covered_by_output": [
+  "host_allowlist_application": {
+    "allowlist_domains": 239,
+    "candidate_hostnames_allowed_by_policy": 45,
+    "candidate_hostnames_expected_blocked": 1294048,
+    "candidate_hostnames_blocked_by_final_output": 1294048,
+    "candidate_hostnames_not_blocked_by_final_output": [],
+    "candidates_not_blocked_by_original_compiler_validation": [
       "net.ar",
       "localhost",
       "broadcasthost",
@@ -958,155 +1055,520 @@
       "dig",
       "wpad"
     ],
-    "names_not_covered_by_output_details": [
+    "allowed_candidate_hostnames_still_blocked": [],
+    "block_rules_removed_because_inside_allowed_subtree": [
       {
-        "hostname": "net.ar",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 15,
-            "line": 13363,
-            "kind": "bare"
-          }
+        "rule": "||ad.10010.com^",
+        "domain": "ad.10010.com",
+        "covered_by": [
+          "ad.10010.com"
         ]
       },
       {
-        "hostname": "localhost",
-        "occurrences": 2,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 72,
-            "kind": "hosts"
-          },
-          {
-            "seq": 106,
-            "line": 75,
-            "kind": "hosts"
-          }
+        "rule": "||ads.chaturbate.com^",
+        "domain": "ads.chaturbate.com",
+        "covered_by": [
+          "chaturbate.com"
         ]
       },
       {
-        "hostname": "broadcasthost",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 74,
-            "kind": "hosts"
-          }
+        "rule": "||analytics.kaltura.com^",
+        "domain": "analytics.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
         ]
       },
       {
-        "hostname": "local",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 76,
-            "kind": "hosts"
-          }
+        "rule": "||data.sec.miui.com^",
+        "domain": "data.sec.miui.com",
+        "covered_by": [
+          "data.sec.miui.com"
         ]
       },
       {
-        "hostname": "ip6-localhost",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 77,
-            "kind": "hosts"
-          }
+        "rule": "||stats.kaltura.com^",
+        "domain": "stats.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
         ]
       },
       {
-        "hostname": "ip6-loopback",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 77,
-            "kind": "hosts"
-          }
+        "rule": "||content.ingbank.pl^",
+        "domain": "content.ingbank.pl",
+        "covered_by": [
+          "content.ingbank.pl"
         ]
       },
       {
-        "hostname": "ip6-localnet",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 78,
-            "kind": "hosts"
-          }
+        "rule": "||sobot.com^",
+        "domain": "sobot.com",
+        "covered_by": [
+          "sobot.com"
         ]
       },
       {
-        "hostname": "ip6-mcastprefix",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 79,
-            "kind": "hosts"
-          }
+        "rule": "||wan.douyu.com^",
+        "domain": "wan.douyu.com",
+        "covered_by": [
+          "wan.douyu.com"
         ]
       },
       {
-        "hostname": "ip6-allnodes",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 80,
-            "kind": "hosts"
-          }
+        "rule": "||ad.ourgame.com^",
+        "domain": "ad.ourgame.com",
+        "covered_by": [
+          "ad.ourgame.com"
         ]
       },
       {
-        "hostname": "ip6-allrouters",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 81,
-            "kind": "hosts"
-          }
+        "rule": "||a8cv.cpi.ad.jp^",
+        "domain": "a8cv.cpi.ad.jp",
+        "covered_by": [
+          "ad.jp"
         ]
       },
       {
-        "hostname": "ip6-allhosts",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 82,
-            "kind": "hosts"
-          }
+        "rule": "||a8cv.secure.sakura.ad.jp^",
+        "domain": "a8cv.secure.sakura.ad.jp",
+        "covered_by": [
+          "ad.jp"
         ]
       },
       {
-        "hostname": "dig",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 1913,
-            "kind": "hosts"
-          }
+        "rule": "||ads.privacy.qq.com^",
+        "domain": "ads.privacy.qq.com",
+        "covered_by": [
+          "ads.privacy.qq.com"
         ]
       },
       {
-        "hostname": "wpad",
-        "occurrences": 1,
-        "sources": [
-          {
-            "seq": 106,
-            "line": 3309,
-            "kind": "hosts"
-          }
+        "rule": "||analytics-floating.frp2.ovp.kaltura.com^",
+        "domain": "analytics-floating.frp2.ovp.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.ca.kaltura.com^",
+        "domain": "analytics.ca.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.de.kaltura.com^",
+        "domain": "analytics.de.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.eu.kaltura.com^",
+        "domain": "analytics.eu.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.frp2.ovp.kaltura.com^",
+        "domain": "analytics.frp2.ovp.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.irp2.ovp.kaltura.com^",
+        "domain": "analytics.irp2.ovp.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.sg.kaltura.com^",
+        "domain": "analytics.sg.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||analytics.thonhotels.no^",
+        "domain": "analytics.thonhotels.no",
+        "covered_by": [
+          "thonhotels.no"
+        ]
+      },
+      {
+        "rule": "||blubroid.de^",
+        "domain": "blubroid.de",
+        "covered_by": [
+          "blubroid.de"
+        ]
+      },
+      {
+        "rule": "||data.service.paypal.com^",
+        "domain": "data.service.paypal.com",
+        "covered_by": [
+          "data.service.paypal.com"
+        ]
+      },
+      {
+        "rule": "||ey-analytics.mediaspace.kaltura.com^",
+        "domain": "ey-analytics.mediaspace.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||fp-it.fengkongcloud.com^",
+        "domain": "fp-it.fengkongcloud.com",
+        "covered_by": [
+          "fp-it.fengkongcloud.com"
+        ]
+      },
+      {
+        "rule": "||gma.alicdn.com^",
+        "domain": "gma.alicdn.com",
+        "covered_by": [
+          "gma.alicdn.com"
+        ]
+      },
+      {
+        "rule": "||kalstats.kaltura.com^",
+        "domain": "kalstats.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||livestats.kaltura.com^",
+        "domain": "livestats.kaltura.com",
+        "covered_by": [
+          "kaltura.com"
+        ]
+      },
+      {
+        "rule": "||load.msr.shenyun.com^",
+        "domain": "load.msr.shenyun.com",
+        "covered_by": [
+          "shenyun.com"
+        ]
+      },
+      {
+        "rule": "||matomo.faluninfo.net^",
+        "domain": "matomo.faluninfo.net",
+        "covered_by": [
+          "faluninfo.net"
+        ]
+      },
+      {
+        "rule": "||metrics.iij.ad.jp^",
+        "domain": "metrics.iij.ad.jp",
+        "covered_by": [
+          "ad.jp"
+        ]
+      },
+      {
+        "rule": "||minorshort.weixin.qq.com^",
+        "domain": "minorshort.weixin.qq.com",
+        "covered_by": [
+          "minorshort.weixin.qq.com"
+        ]
+      },
+      {
+        "rule": "||pgpartner.com^",
+        "domain": "pgpartner.com",
+        "covered_by": [
+          "pgpartner.com"
+        ]
+      },
+      {
+        "rule": "||settings-win.data.microsoft.com^",
+        "domain": "settings-win.data.microsoft.com",
+        "covered_by": [
+          "settings-win.data.microsoft.com"
+        ]
+      },
+      {
+        "rule": "||tags.remixd.com^",
+        "domain": "tags.remixd.com",
+        "covered_by": [
+          "tags.remixd.com"
+        ]
+      },
+      {
+        "rule": "||tracker.ai.xiaomi.com^",
+        "domain": "tracker.ai.xiaomi.com",
+        "covered_by": [
+          "tracker.ai.xiaomi.com"
+        ]
+      },
+      {
+        "rule": "||wl.jd.com^",
+        "domain": "wl.jd.com",
+        "covered_by": [
+          "wl.jd.com"
         ]
       }
+    ],
+    "block_rules_kept_with_inline_denyallow": [
+      {
+        "rule": "||2o7.net^$denyallow=alllaw.112.2o7.net|equifaxps.122.2o7.net|kiplinger.112.2o7.net|puma.112.2o7.net|vitacost.122.2o7.net",
+        "base_rule": "||2o7.net^",
+        "domain": "2o7.net",
+        "denyallow": [
+          "alllaw.112.2o7.net",
+          "equifaxps.122.2o7.net",
+          "kiplinger.112.2o7.net",
+          "puma.112.2o7.net",
+          "vitacost.122.2o7.net"
+        ]
+      },
+      {
+        "rule": "||adjust.com^$denyallow=app.adjust.com",
+        "base_rule": "||adjust.com^",
+        "domain": "adjust.com",
+        "denyallow": [
+          "app.adjust.com"
+        ]
+      },
+      {
+        "rule": "||appmetrica.yandex.com^$denyallow=redirect.appmetrica.yandex.com",
+        "base_rule": "||appmetrica.yandex.com^",
+        "domain": "appmetrica.yandex.com",
+        "denyallow": [
+          "redirect.appmetrica.yandex.com"
+        ]
+      },
+      {
+        "rule": "||appmetrica.yandex.net^$denyallow=redirect.appmetrica.yandex.net",
+        "base_rule": "||appmetrica.yandex.net^",
+        "domain": "appmetrica.yandex.net",
+        "denyallow": [
+          "redirect.appmetrica.yandex.net"
+        ]
+      },
+      {
+        "rule": "||clearbit.com^$denyallow=autocomplete.clearbit.com",
+        "base_rule": "||clearbit.com^",
+        "domain": "clearbit.com",
+        "denyallow": [
+          "autocomplete.clearbit.com"
+        ]
+      },
+      {
+        "rule": "||mailchimp.com^$denyallow=admin.mailchimp.com",
+        "base_rule": "||mailchimp.com^",
+        "domain": "mailchimp.com",
+        "denyallow": [
+          "admin.mailchimp.com"
+        ]
+      },
+      {
+        "rule": "||mmstat.com^$denyallow=log.mmstat.com",
+        "base_rule": "||mmstat.com^",
+        "domain": "mmstat.com",
+        "denyallow": [
+          "log.mmstat.com"
+        ]
+      },
+      {
+        "rule": "||newrelic.com^$denyallow=chart-embed.service.newrelic.com",
+        "base_rule": "||newrelic.com^",
+        "domain": "newrelic.com",
+        "denyallow": [
+          "chart-embed.service.newrelic.com"
+        ]
+      },
+      {
+        "rule": "||omtrdc.net^$denyallow=vodafonelimited.tt.omtrdc.net",
+        "base_rule": "||omtrdc.net^",
+        "domain": "omtrdc.net",
+        "denyallow": [
+          "vodafonelimited.tt.omtrdc.net"
+        ]
+      },
+      {
+        "rule": "||rlcdn.com^$denyallow=optout.rlcdn.com",
+        "base_rule": "||rlcdn.com^",
+        "domain": "rlcdn.com",
+        "denyallow": [
+          "optout.rlcdn.com"
+        ]
+      },
+      {
+        "rule": "||taboola.com^$denyallow=ads.taboola.com",
+        "base_rule": "||taboola.com^",
+        "domain": "taboola.com",
+        "denyallow": [
+          "ads.taboola.com"
+        ]
+      },
+      {
+        "rule": "||activity.windows.com^$denyallow=edge-enterprise.activity.windows.com|edge.activity.windows.com",
+        "base_rule": "||activity.windows.com^",
+        "domain": "activity.windows.com",
+        "denyallow": [
+          "edge-enterprise.activity.windows.com",
+          "edge.activity.windows.com"
+        ]
+      },
+      {
+        "rule": "||ads.tvb.com^$denyallow=api.ads.tvb.com|img.ads.tvb.com",
+        "base_rule": "||ads.tvb.com^",
+        "domain": "ads.tvb.com",
+        "denyallow": [
+          "api.ads.tvb.com",
+          "img.ads.tvb.com"
+        ]
+      },
+      {
+        "rule": "||bce.baidu.com^$denyallow=console.bce.baidu.com|login.bce.baidu.com",
+        "base_rule": "||bce.baidu.com^",
+        "domain": "bce.baidu.com",
+        "denyallow": [
+          "console.bce.baidu.com",
+          "login.bce.baidu.com"
+        ]
+      },
+      {
+        "rule": "||biz.weibo.com^$denyallow=future.biz.weibo.com",
+        "base_rule": "||biz.weibo.com^",
+        "domain": "biz.weibo.com",
+        "denyallow": [
+          "future.biz.weibo.com"
+        ]
+      },
+      {
+        "rule": "||bobo.com^$denyallow=passport.bobo.com",
+        "base_rule": "||bobo.com^",
+        "domain": "bobo.com",
+        "denyallow": [
+          "passport.bobo.com"
+        ]
+      },
+      {
+        "rule": "||bootcdn.net^$denyallow=cdn.bootcdn.net",
+        "base_rule": "||bootcdn.net^",
+        "domain": "bootcdn.net",
+        "denyallow": [
+          "cdn.bootcdn.net"
+        ]
+      },
+      {
+        "rule": "||e.kuaishou.com^$denyallow=tube.e.kuaishou.com",
+        "base_rule": "||e.kuaishou.com^",
+        "domain": "e.kuaishou.com",
+        "denyallow": [
+          "tube.e.kuaishou.com"
+        ]
+      },
+      {
+        "rule": "||huangye.miui.com^$denyallow=api.huangye.miui.com",
+        "base_rule": "||huangye.miui.com^",
+        "domain": "huangye.miui.com",
+        "denyallow": [
+          "api.huangye.miui.com"
+        ]
+      },
+      {
+        "rule": "||message.sonicwall.com^$denyallow=app.message.sonicwall.com",
+        "base_rule": "||message.sonicwall.com^",
+        "domain": "message.sonicwall.com",
+        "denyallow": [
+          "app.message.sonicwall.com"
+        ]
+      },
+      {
+        "rule": "||mob.com^$denyallow=sdkapi.sms.mob.com",
+        "base_rule": "||mob.com^",
+        "domain": "mob.com",
+        "denyallow": [
+          "sdkapi.sms.mob.com"
+        ]
+      },
+      {
+        "rule": "||msdk.qq.com^$denyallow=ap6.ssl.msdk.qq.com",
+        "base_rule": "||msdk.qq.com^",
+        "domain": "msdk.qq.com",
+        "denyallow": [
+          "ap6.ssl.msdk.qq.com"
+        ]
+      },
+      {
+        "rule": "||mvconf.f.360.cn^$denyallow=s.mvconf.f.360.cn",
+        "base_rule": "||mvconf.f.360.cn^",
+        "domain": "mvconf.f.360.cn",
+        "denyallow": [
+          "s.mvconf.f.360.cn"
+        ]
+      },
+      {
+        "rule": "||myhomescreen.tv^$denyallow=mhc-ajax-eu-s2.myhomescreen.tv|mhc-ajax-eu.myhomescreen.tv|mhc-xpana-eu-s2.myhomescreen.tv|mhc-xpana-eu.myhomescreen.tv",
+        "base_rule": "||myhomescreen.tv^",
+        "domain": "myhomescreen.tv",
+        "denyallow": [
+          "mhc-ajax-eu-s2.myhomescreen.tv",
+          "mhc-ajax-eu.myhomescreen.tv",
+          "mhc-xpana-eu-s2.myhomescreen.tv",
+          "mhc-xpana-eu.myhomescreen.tv"
+        ]
+      },
+      {
+        "rule": "||optnx.com^$denyallow=s.optnx.com",
+        "base_rule": "||optnx.com^",
+        "domain": "optnx.com",
+        "denyallow": [
+          "s.optnx.com"
+        ]
+      },
+      {
+        "rule": "||pavv.co.kr^$denyallow=infolink.pavv.co.kr",
+        "base_rule": "||pavv.co.kr^",
+        "domain": "pavv.co.kr",
+        "denyallow": [
+          "infolink.pavv.co.kr"
+        ]
+      },
+      {
+        "rule": "||porn300.com^$denyallow=pics.porn300.com",
+        "base_rule": "||porn300.com^",
+        "domain": "porn300.com",
+        "denyallow": [
+          "pics.porn300.com"
+        ]
+      },
+      {
+        "rule": "||porndroids.com^$denyallow=pics.porndroids.com",
+        "base_rule": "||porndroids.com^",
+        "domain": "porndroids.com",
+        "denyallow": [
+          "pics.porndroids.com"
+        ]
+      }
+    ],
+    "rule_comment": "Parent blocks that would cover an allowed subdomain are kept as block rules with $denyallow=<allowed domains>. This preserves blocking outside the allowed subtree without emitting a standalone @@ host allow rule. Rules wholly inside an allowed subtree are removed."
+  },
+  "reconciliation": {
+    "unique_hostnames": 1294106,
+    "unique_hostnames_allowed_by_host_allowlist": 45,
+    "unique_hostnames_expected_blocked": 1294048,
+    "unique_hostnames_not_covered_by_output": 0,
+    "names_not_covered_by_output": [],
+    "names_not_covered_by_output_details": [],
+    "candidates_not_blocked_by_original_compiler_validation": [
+      "net.ar",
+      "localhost",
+      "broadcasthost",
+      "local",
+      "ip6-localhost",
+      "ip6-loopback",
+      "ip6-localnet",
+      "ip6-mcastprefix",
+      "ip6-allnodes",
+      "ip6-allrouters",
+      "ip6-allhosts",
+      "dig",
+      "wpad"
     ],
     "lost_under_non_output_candidate_ancestor": [],
     "unexpected_output_rules": [],

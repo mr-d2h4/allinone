@@ -11,6 +11,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { domainToASCII, fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import * as agtree from '../corelibs-probe/node_modules/@adguard/agtree/dist/index.js';
 import { scriptlets as adguardScriptlets } from '../corelibs-probe/node_modules/@adguard/scriptlets/dist/index.js';
 
@@ -25,6 +26,8 @@ const ADG_OUT = path.join(HERE, 'adguard-windows.txt');
 const QUARANTINE_OUT = path.join(HERE, 'quarantine.txt');
 const REPORT = path.join(HERE, 'build_report.json');
 const PROVENANCE = path.join(HERE, 'provenance.tsv.gz');
+const HOST_ALLOWLIST_FILE = path.join(ROOT, 'automation', 'host-allowlist.active.txt');
+const HOST_BLOCKLIST_FILE = path.join(ROOT, 'automation', 'host-blocklist.active.txt');
 
 // Official uBO parser (gorhill/uBlock release 1.78.2 in the workflow).
 // agtree is not a substitute for the target uBO parser: it accepts syntax that
@@ -450,6 +453,68 @@ const cr = profiles.uboChromiumMv2.map;
 const ag = profiles.adguardWindows.map;
 
 // ---------------------------------------------------------------------------
+// Project complete pure-host rules out of the general filter outputs.
+// A pure host exception @@||domain^ (no path/wildcard/modifier) is a DNS-scope
+// allow: use it only for the host blacklist, never leave it in AdGuard general
+// filtering where it would allow much more than the DNS host it was scoped to.
+// Pure block rules ||domain^ (no modifier) are the other half of the complete
+// host blacklist and are consumed by the host-rules builder.
+// ---------------------------------------------------------------------------
+const PURE_HOST_DOMAIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+const compilerRequire = createRequire(import.meta.url);
+const tldts = compilerRequire(path.join(ARCHIVE, 'work/adguard_tooling/node_modules/@adguard/hostlist-compiler/node_modules/tldts'));
+function hostProjectionExclusion(domain) {
+  if (net.isIP(domain)) return 'ip-literal';
+  const parsed = tldts.parse(domain);
+  if (parsed.hostname === parsed.publicSuffix) return 'public-suffix-root-not-accepted-by-HLC-Validate';
+  return null;
+}
+const hostAllowDomains = new Map();
+const hostBlockDomains = new Map();
+const hostProjectionSkipped = [];
+const hostProjectionCounts = {
+  allow_removed_from_adguard: 0,
+  allow_removed_from_ubo: 0,
+  block_removed_from_adguard: 0,
+};
+for (const [mapName, map] of [['adguardWindows', ag], ['uboFirefox', ff], ['uboChromiumMv2', cr]]) {
+  for (const [rule, origin] of [...map]) {
+    let m = /^@@\|\|(.+)\^$/.exec(rule);
+    if (m && PURE_HOST_DOMAIN.test(m[1])) {
+      const domain = m[1].toLowerCase();
+      if (!hostAllowDomains.has(domain)) hostAllowDomains.set(domain, origin);
+      map.delete(rule);
+      if (mapName === 'adguardWindows') hostProjectionCounts.allow_removed_from_adguard++;
+      else hostProjectionCounts.allow_removed_from_ubo++;
+      continue;
+    }
+    if (mapName !== 'adguardWindows') continue;
+    m = /^\|\|(.+)\^$/.exec(rule);
+    if (m && PURE_HOST_DOMAIN.test(m[1])) {
+      const domain = m[1].toLowerCase();
+      const exclusion = hostProjectionExclusion(domain);
+      if (exclusion) {
+        hostProjectionSkipped.push({ rule, domain, reason: exclusion });
+        continue;
+      }
+      if (!hostBlockDomains.has(domain)) hostBlockDomains.set(domain, origin);
+      map.delete(rule);
+      hostProjectionCounts.block_removed_from_adguard++;
+    }
+  }
+}
+if (!hostAllowDomains.size || !hostBlockDomains.size) throw new Error('Host allow/block projection unexpectedly empty');
+fs.mkdirSync(path.dirname(HOST_ALLOWLIST_FILE), { recursive: true });
+fs.writeFileSync(HOST_ALLOWLIST_FILE, [...hostAllowDomains.keys()].sort().join('\n') + '\n', 'utf8');
+fs.writeFileSync(HOST_BLOCKLIST_FILE, [...hostBlockDomains.keys()].sort().join('\n') + '\n', 'utf8');
+for (const profile of Object.values(profiles)) stats.environments[profile.envName].unique_canonical_rules_before_host_projection = stats.environments[profile.envName].unique_canonical_rules;
+stats.environments.adguardWindows.unique_canonical_rules = ag.size;
+stats.environments.adguardWindows.removed_pure_host_allow_rules = hostProjectionCounts.allow_removed_from_adguard;
+stats.environments.adguardWindows.removed_pure_host_block_rules = hostProjectionCounts.block_removed_from_adguard;
+stats.environments.uboFirefox.unique_canonical_rules = ff.size;
+stats.environments.uboChromiumMv2.unique_canonical_rules = cr.size;
+
+// ---------------------------------------------------------------------------
 // Second pass: AdGuard scriptlet syntax parsed by agtree is not enough; the
 // token must exist in AdGuard's actual scriptlet registry. Move unresolved
 // AdGuard-side scriptlet rules out of the deliverable into quarantine.
@@ -722,6 +787,16 @@ const report = {
     ubo: 'Original uBO syntax; common element-hiding/extended cosmetic; uBO-only network modifiers; explicit cosmetic-switch exceptions paired to both engines.',
     adguard: 'Network/response rules and AdGuard-native content rules; common network rules; AdGuard HTML filtering and raw JS injection.',
     paired: 'Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to AdGuard and, only if the official uBO parser accepts the converted form, to uBO. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list.',
+  },
+  host_projection: {
+    policy: 'Pure host rules are projected out of general filtering. @@||domain^ allows (no path/wildcard/modifier) are exported only as the DNS-scope host allowlist; pure ||domain^ blocks (same restrictions) are exported as the complete host blacklist input. Neither pure host form remains in these general filter outputs.',
+    allowlist_file: 'automation/host-allowlist.active.txt',
+    blocklist_file: 'automation/host-blocklist.active.txt',
+    pure_host_allowlist_domains: hostAllowDomains.size,
+    pure_host_block_domains: hostBlockDomains.size,
+    pure_host_block_like_kept_in_adguard: hostProjectionSkipped,
+    removed_from_outputs: hostProjectionCounts,
+    notes: 'Domain names are lowercased in the exported files. Broad exceptions with $modifiers and path/URL-anchored exceptions are not part of this projection. Host validation exclusions (public suffix/local infrastructure names) are handled by the host-rules compiler.',
   },
   environments: stats.environments,
   classification: {
