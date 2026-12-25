@@ -188664,7 +188664,75 @@ rkf.online##+js(set-constant, Ya, {})
 rkf.online##+js(set-constant, Ya.share2, noopFunc)
 @@||arkadiumhosted.com/API/$generichide
 @@||gntm.connect.prosieben.de^$generichide
+tumblr.com#?#[style="background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);"]:-abp-contains(Join over 100 million people)
+pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-prop(naturalHeight=/^2[3-7][0-9]/)
+pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^7[0-5][0-9]/):matches-prop(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)
+pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^1[4-8][0-9]/):matches-prop(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)
+facet.wp.pl##.article div[class*=" "]:matches-prop("/__reactInternalInstance/._currentElement._owner._instance.props.type"="adv")
+www.o2.pl###root div[class]:matches-prop("/__reactFiber/.return.memoizedProps.placeholder"="true"):has(> div > img:first-child + div:last-child)
+tv.wp.pl###app div[class*=" "]:matches-prop("/__reactInternalInstance/.child.memoizedProps.slotNumber"="/\d+/")
+pudelek.pl##div[data-testid] div[class*=" "]:matches-prop("/__reactInternalInstance/.return.memoizedProps.slotNumber"="/\d+/")
+moneyv.wp.pl,money.pl###app div[class*=" "]:matches-prop("/__reactInternalInstance/.return.memoizedProps.slotNumber"="/\d+/")
+moneyv.wp.pl,money.pl###app > div[class^="sc-"] > div[class]:matches-prop("/__reactInternalInstance/.return.memoizedProps.advNumber"="/\d+/")
+wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-prop("__vue__./^\$vnode$/.key"=/^dynamic-slot-stream-/)
+ibelieve.com##.readable-text > p:has(strong:contains("/^(Teach Us to Pray|Now that you've prayed)/"))
+unsplash.com##.ripi6 > div:matches-prop(/__reactFiber/.return.return.memoizedProps.ad)
+androidauthority.com##main div[class]:has(> div[class]:matches-prop(/__reactFiber/.return.memoizedProps.type=med_rect_atf))
+androidauthority.com##main div[class]:has(> div[class]:only-child:matches-prop(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))
+wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=" "], [id]):matches-prop(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)
+wealth.com.tw###root > div[class] > div[class]:matches-prop(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)
+footballtransfers.com##article > h2:contains("/^The FootballTransfers app$/i") ~ p:contains("/Check out FootballTransfers' new app|The FootballTransfers app/i")
+plausible.io##main > div.container:has(> div.text-center:contains("We're building a lightweight, non-intrusive alternative to Google Analytics."))
+plausible.io##main > div.container:has(> div.text-center:contains("We're building a lightweight, non-intrusive alternative to Google Analytics.")) + div.container
+plausible.io##main > div.container:has(> div.text-center:contains("We're building a lightweight, non-intrusive alternative to Google Analytics.")) + div.container + hr
+outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-prop("/__reactProps/.children.props.children.props.adId")
+outlook.live.com##main > div[class] > div[style] > div[class][style*="position"]:matches-prop("/__reactProps/.children.props.adIndex")
 yandex.*#@#+js(aopr, Object.prototype.renderDirect):matches-path(/\/(?:weather\/|pogoda\/|hava\/)/)
+google.com##:xpath(".//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\"promo\"]")
+wired.com##:xpath(".//*[@data-js=\"leaderboard\"]")
+artsandculture.google.com##.AFnmuc::after
+bet.com##.header__nav::before:style(top: 0 !important; height: 80px !important; transform: none !important;)
+bet.com##.header_full .header__search__toggle::after:style(top: 0 !important; height: 50px !important; transform: none !important;)
+browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead::after
+cbslocal.com###floating-player-container::before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on::before
+cbsnews.com###amp-live-list--title::before:style(bottom: unset !important;)
+chrisniedenthal.com###basket-count, #header::before, body > .top-preload:style(position: absolute !important;)
+cnbc.com##.icon-search::before:style(font-size: 20px !important;)
+cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky::before:style(color: #fff !important;)
+cryptonews.com##.cn-app-header::after:style(box-shadow: none !important;)
+fifa.com##.fi-section-header::before:style(height: 100% !important; box-shadow: none !important;)
+fifa.com##.fi-section-header__wrap::after, .fi-section-header__wrap::before
+fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search::before:style(height: 140px !important; line-height: 140px !important;)
+foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child::before, .header-alt-layout__title
+foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title::before, .g-41.section-featured, .vid-scroll-bknd
+laweekly.com##.sticky-bar.masthead::after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)
+news-medical.net##.body-wrap::before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)
+palladiummag.com##body::before, body::after:style(position: absolute !important;)
+paypal.com##.pp-header::before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)
+pcmag.com##header#main-top-nav nav .main-nav.moving.right::after, header#main-top-nav nav .main-nav.moving.right::before
+pixnet.net###navigation-wapper::before, #new-navigation:style(position: absolute !important;)
+propublica.org##.article .masthead-wrapper.compact .masthead .logo::after:style(display: none !important;)
+seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator::before, .header-wrapper.d-sticky.has-scroll-indicator::after:style(height: 2px !important; background-color: #30a2cc !important;)
+stratfor.com##.fadeout::after:style(background: unset !important;)
+theoutline.com##.headline-card__line, .hr, .post__meta::after, .pullquote > span, .pullquote.pullquote--inline::after, .pullquote.pullquote--inline::before, .quote-card__line, a:style(background-image: none !important;)
+timeanddate.com###nav.sticky::before:style(position: absolute !important;)
+vidoza.net##body.body_user::before:style(box-shadow: none !important;)
+withgoogle.com##.h-c-header__nav-li-link.h-is-active::after:style(background: #fff !important;)
+interestingengineering.com##.category-bar::before
+newstatesman.com##.tns-modal-active::after, .tns-modal-wrapper
+youtube.com##ytd-popup-container paper-dialog:has-text("/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/")
+channelnewsasia.com##.c-header--default::before
+channelnewsasia.com##.is-region-02.header__outer::before
+droid-life.com##.site__priNav::before
+leadingauthorities.com##.header-wrp::after
+plays.tv##:xpath(".//*[@data-module-id=\"VOPFeedCTAMod\"]")
+poetryfoundation.org##.o-masthead-inner::before
+quora.com##:xpath(".//*[@class=\"fixed_footer_gradient\"]")
+quora.com##:xpath(".//*[@class=\"open_in_app_link\"]")
+quora.com##:xpath(".//*[@class=\"SignupFooter\"]")
+scribd.com##:xpath(".//*[@class=\"seo_banner_drop\"]")
+similarweb.com##.websiteHeader::before
+yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a::after
 !#if env_firefox
 united-domains.de##^script#real-cookie-banner-pro-vendor-real-cookie-banner-pro-banner-js
 th-world.com##^script:has-text(innerText)

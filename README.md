@@ -41,6 +41,6 @@
 3. 其余规则：只从 raw 表层扣掉已交付 host／TIF 行；`!#if` 按 Firefox uBO、Chromium MV2 uBO、AdGuard Windows 三环境求值；活跃 `!#include` 展开，新带入规则按候选参与分类。
 4. uBO 单文件：公共区 + `!#if env_firefox` + `!#if env_chromium`；AdGuard 文件已按 `adguard_app_windows` 扁平化。`elemhide/generichide/specifichide/jsinject` 网络例外双写，`$document` 留 AdGuard，uBO 站点放行由 uBO 自身设置处理。
 5. 隔离区只审计不加载：1,311 条 AdGuard scriptlet registry 未实现名称 + 14 条 uBO 不支持的 `:-abp-properties()` + 2 条 agtree 无效 uBO 过程式规则。`Dandelion Sprout's Website Stretcher.txt` 在 include 解析器硬排除。
-6. 验证边界：uBO 用官方 `AstFilterParser`（固定 1.78.2，源码取自 gorhill/uBlock）按 Firefox（可响应体过滤）与 Chromium MV2（不可响应体过滤）分别检查。解析器拒绝的单引擎规则移入隔离区；仅 Chromium 能力不足的规则移入 Firefox 条件块；成对规则若仅 uBO 侧被拒则在 uBO 删除、AdGuard 侧保留。不做 Firefox／Chrome 实机回归。旧 ABP 扩展选择器保留 `#?#`／`#@?#` 分隔符。AdGuard 验证语法和实际 scriptlet 名称。第三方 ABP 旧 snippet 不再追补。
+6. 验证边界：uBO 用官方 `AstFilterParser`（固定 1.78.2，源码取自 gorhill/uBlock）按 Firefox（可响应体过滤）与 Chromium MV2（不可响应体过滤）分别检查。对已拒绝的规则先尝试确定性语法修正并经同一解析器复验，成功则保留；无法安全自动修正的单引擎规则移入隔离区；仅 Chromium 能力不足的规则移入 Firefox 条件块；成对规则若仅 uBO 侧被拒则在 uBO 删除、AdGuard 侧保留。不做 Firefox／Chrome 实机回归。旧 ABP 扩展选择器保留 `#?#`／`#@?#` 分隔符。AdGuard 验证语法和实际 scriptlet 名称。第三方 ABP 旧 snippet 不再追补。具体修正见 `split-audit/UBO_PARSER_VALIDATION.md`。
 
 各目录 README 保留了此前某次构建的详细数字；流水线每天更新后，以 `build_report.json` 与 `verification_report.json` 的当次数据为准。

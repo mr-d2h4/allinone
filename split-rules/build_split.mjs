@@ -502,16 +502,85 @@ const crParser = makeUboParser(false);
 // A converter can turn valid original uBO syntax into invalid syntax (e.g. a
 // uBO `#@#+js(...):matches-path(...)` exception). Prefer the original only
 // when it is accepted by the official parser and the converted form is not.
+function quoteTextArguments(rule) {
+  let s = rule;
+  for (const name of [':contains(', ':has-text(']) {
+    let pos = 0;
+    while (true) {
+      const idx = s.indexOf(name, pos);
+      if (idx < 0) break;
+      const argStart = idx + name.length;
+      let depth = 1;
+      let i = argStart;
+      for (; i < s.length; i++) {
+        const c = s[i];
+        if (c === '\\') { i++; continue; }
+        if (c === '(') depth++;
+        else if (c === ')' && --depth === 0) break;
+      }
+      if (depth !== 0) break;
+      const arg = s.slice(argStart, i);
+      if (/^\s*["']/.test(arg) || !arg.trim()) { pos = i + 1; continue; }
+      const replacement = name + JSON.stringify(arg) + ')';
+      s = s.slice(0, idx) + replacement + s.slice(i + 1);
+      pos = idx + replacement.length;
+    }
+  }
+  return s;
+}
+function repairUboSyntax(rule) {
+  let s = rule;
+  const actions = [];
+  if (s.includes(':matches-property(')) {
+    s = s.replaceAll(':matches-property(', ':matches-prop(');
+    actions.push('matches-property→matches-prop');
+  }
+  if (s.includes(':abp-contains(')) {
+    s = s.replace(':abp-contains(', ':-abp-contains(');
+    if (!/#\?#|#@\?#/.test(s)) s = s.replace('##', '#?#');
+    actions.push(':abp-contains→:-abp-contains (+#?#)');
+  }
+  if (/(?<!:):(before|after)\b/.test(s)) {
+    s = s.replace(/(?<!:):(before|after)\b/g, '::$1');
+    actions.push(':before/:after→::before/::after');
+  }
+  if (s.includes(':xpath(')) {
+    const next = s.replace(/:xpath\(([^)]*)\)/g, (m, arg) => /^\s*["']/.test(arg) ? m : `:xpath(${JSON.stringify(arg)})`);
+    if (next !== s) { s = next; actions.push('quote :xpath argument'); }
+  }
+  if (s.includes(':contains(') || s.includes(':has-text(')) {
+    const next = quoteTextArguments(s);
+    if (next !== s) { s = next; actions.push('quote :contains/:has-text argument'); }
+  }
+  return actions.length ? { rule: s, actions } : null;
+}
 const uboParserRecovered = [];
+const uboAutoRepaired = [];
+const initialFF = ff.size;
+const initialCR = cr.size;
 for (const [profile, parser] of [[profiles.uboFirefox, ffParser], [profiles.uboChromiumMv2, crParser]]) {
   for (const [rule, origin] of [...profile.map]) {
     if (!uboParseFailure(parser, rule)) continue;
+    if (!uboPairedRules.has(rule)) {
+      const repaired = repairUboSyntax(rule);
+      if (repaired && repaired.rule !== rule && !uboParseFailure(parser, repaired.rule)) {
+        profile.map.delete(rule);
+        if (!profile.map.has(repaired.rule)) profile.map.set(repaired.rule, origin);
+        uboAutoRepaired.push({ profile: profile.envName, origin, actions: repaired.actions, from: rule, to: repaired.rule });
+        continue;
+      }
+    }
     const original = profile.rawByCanonical.get(rule);
     if (!original || original === rule || uboPairedRules.has(rule)) continue;
-    if (uboParseFailure(parser, original)) continue;
+    let restored = original;
+    if (uboParseFailure(parser, restored)) {
+      const repairedOriginal = repairUboSyntax(original);
+      if (!repairedOriginal || uboParseFailure(parser, repairedOriginal.rule)) continue;
+      restored = repairedOriginal.rule;
+    }
     profile.map.delete(rule);
-    if (!profile.map.has(original)) profile.map.set(original, origin);
-    uboParserRecovered.push({ profile: profile.envName, origin, from: rule, to: original });
+    if (!profile.map.has(restored)) profile.map.set(restored, origin);
+    uboParserRecovered.push({ profile: profile.envName, origin, from: rule, to: restored });
   }
 }
 
@@ -691,7 +760,8 @@ const report = {
     label: UBO_LABEL,
     options: { interactive: true, trustedSource: true, nativeCssHas: true },
     profile_capabilities: { firefox: { canFilterResponseBody: true }, chromium_mv2: { canFilterResponseBody: false } },
-    rules_before_filter: { firefox: beforeFF, chromium_mv2: beforeCR },
+    rules_initial: { firefox: initialFF, chromium_mv2: initialCR },
+    rules_after_auto_repair: { firefox: beforeFF, chromium_mv2: beforeCR },
     rules_after_filter: { firefox: ff.size, chromium_mv2: cr.size },
     failures_before_filter: { firefox: ffFailures.size, chromium_mv2: crFailures.size },
     error_counts: { firefox: uboErrorCounts(ffFailures), chromium_mv2: uboErrorCounts(crFailures) },
@@ -700,6 +770,9 @@ const report = {
     dropped_ubo_side_still_in_adguard: uboPairedDropped.length,
     moved_to_firefox_only: uboMovedToFirefoxOnly.length,
     moved_to_chromium_only: uboMovedToChromiumOnly.length,
+    auto_repaired_distinct_rules: new Set(uboAutoRepaired.map((x) => `${x.from}\u0000${x.to}`)).size,
+    auto_repaired_profile_records: uboAutoRepaired.length,
+    auto_repairs: uboAutoRepaired,
     recovered_original_syntax_count: uboParserRecovered.length,
     recovered_original_syntax: uboParserRecovered,
     rejected_rules: uboParserRejected,

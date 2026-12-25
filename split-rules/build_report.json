@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T14:03:35.203Z",
+  "built_at": "2026-12-25T14:16:42.681Z",
   "status": "fourth pass (official uBO parser validated)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -25,13 +25,13 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4192733,
+      "active_rule_lines": 4191976,
       "owned_rule_occurrences": 363229,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 173661,
-      "unique_canonical_rules": 189166,
+      "unique_canonical_rules": 189234,
       "unique_canonical_rules_before_ubo_parser_filter": 189568,
-      "removed_by_ubo_parser": 402,
+      "removed_by_ubo_parser": 334,
       "moved_to_chromium_only": 0
     },
     "uboChromiumMv2": {
@@ -43,13 +43,13 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4192667,
+      "active_rule_lines": 4191910,
       "owned_rule_occurrences": 363239,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 173642,
-      "unique_canonical_rules": 189018,
+      "unique_canonical_rules": 189086,
       "unique_canonical_rules_before_ubo_parser_filter": 189597,
-      "removed_by_ubo_parser": 579,
+      "removed_by_ubo_parser": 511,
       "moved_to_firefox_only": 177
     },
     "adguardWindows": {
@@ -61,27 +61,27 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4191119,
-      "owned_rule_occurrences": 3838558,
+      "active_rule_lines": 4190362,
+      "owned_rule_occurrences": 3837801,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 2022018,
-      "unique_canonical_rules": 1816145,
-      "unique_canonical_rules_before_runtime_filter": 1817456,
+      "duplicate_canonical_occurrences": 2021277,
+      "unique_canonical_rules": 1816129,
+      "unique_canonical_rules_before_runtime_filter": 1817440,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2020011,
+    "cache_size": 2019995,
     "skipped_comment": 0,
     "invalid": 2,
     "ok_owner_ubo": 192846,
-    "ok_owner_ag": 1827163,
+    "ok_owner_ag": 1827147,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800176
+      "rules": 1800160
     },
     {
       "key": "ubo|Common|ElementHidingRule",
@@ -134,12 +134,12 @@
   ],
   "quarantine": {
     "file": "quarantine.txt",
-    "unique_rule_texts": 1660,
+    "unique_rule_texts": 1592,
     "disposition": "Audit-only, do not load. Legacy ABP snippet names remain out of scope; added in round 4 are rules rejected by the official uBO parser for the relevant target profile. No further coverage chase.",
     "agtree_invalid": 2,
     "adguard_unresolved_scriptlet": 1311,
     "ubo_unsupported_abp_properties": 14,
-    "ubo_parser_rejected": 333,
+    "ubo_parser_rejected": 265,
     "by_reason": [
       [
         "adguard_unresolved_scriptlet",
@@ -147,7 +147,7 @@
       ],
       [
         "ubo_parser_rejected",
-        333
+        265
       ],
       [
         "ubo_unsupported_abp_properties",
@@ -617,34 +617,1266 @@
         "canFilterResponseBody": false
       }
     },
-    "rules_before_filter": {
+    "rules_initial": {
+      "firefox": 189568,
+      "chromium_mv2": 189597
+    },
+    "rules_after_auto_repair": {
       "firefox": 189568,
       "chromium_mv2": 189597
     },
     "rules_after_filter": {
-      "firefox": 189166,
-      "chromium_mv2": 189018
+      "firefox": 189234,
+      "chromium_mv2": 189086
     },
     "failures_before_filter": {
-      "firefox": 402,
-      "chromium_mv2": 579
+      "firefox": 334,
+      "chromium_mv2": 511
     },
     "error_counts": {
       "firefox": {
-        "AST_ERROR_0": 348,
+        "AST_ERROR_0": 280,
         "AST_ERROR_OPTION_UNKNOWN": 54
       },
       "chromium_mv2": {
-        "AST_ERROR_0": 348,
+        "AST_ERROR_0": 280,
         "AST_ERROR_OPTION_UNKNOWN": 54,
         "AST_ERROR_CAPABILITY": 177
       }
     },
-    "distinct_rejected_rules": 402,
-    "quarantined_non_paired": 347,
+    "distinct_rejected_rules": 334,
+    "quarantined_non_paired": 279,
     "dropped_ubo_side_still_in_adguard": 55,
     "moved_to_firefox_only": 177,
     "moved_to_chromium_only": 0,
+    "auto_repaired_distinct_rules": 68,
+    "auto_repaired_profile_records": 136,
+    "auto_repairs": [
+      {
+        "profile": "uboFirefox",
+        "origin": "9:32652",
+        "actions": [
+          ":abp-contains→:-abp-contains (+#?#)"
+        ],
+        "from": "tumblr.com##[style=\"background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);\"]:abp-contains(Join over 100 million people)",
+        "to": "tumblr.com#?#[style=\"background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);\"]:-abp-contains(Join over 100 million people)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:16568",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-property(naturalHeight=/^2[3-7][0-9]/)",
+        "to": "pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-prop(naturalHeight=/^2[3-7][0-9]/)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:16569",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^7[0-5][0-9]/):matches-property(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)",
+        "to": "pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^7[0-5][0-9]/):matches-prop(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:16570",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^1[4-8][0-9]/):matches-property(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)",
+        "to": "pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^1[4-8][0-9]/):matches-prop(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25014",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "facet.wp.pl##.article div[class*=\" \"]:matches-property(\"/__reactInternalInstance/._currentElement._owner._instance.props.type\"=\"adv\")",
+        "to": "facet.wp.pl##.article div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/._currentElement._owner._instance.props.type\"=\"adv\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25034",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "www.o2.pl###root div[class]:matches-property(\"/__reactFiber/.return.memoizedProps.placeholder\"=\"true\"):has(> div > img:first-child + div:last-child)",
+        "to": "www.o2.pl###root div[class]:matches-prop(\"/__reactFiber/.return.memoizedProps.placeholder\"=\"true\"):has(> div > img:first-child + div:last-child)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25233",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "tv.wp.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.child.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "to": "tv.wp.pl###app div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/.child.memoizedProps.slotNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25242",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pudelek.pl##div[data-testid] div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "to": "pudelek.pl##div[data-testid] div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25246",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "moneyv.wp.pl,money.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "to": "moneyv.wp.pl,money.pl###app div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25247",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "moneyv.wp.pl,money.pl###app > div[class^=\"sc-\"] > div[class]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.advNumber\"=\"/\\d+/\")",
+        "to": "moneyv.wp.pl,money.pl###app > div[class^=\"sc-\"] > div[class]:matches-prop(\"/__reactInternalInstance/.return.memoizedProps.advNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:25271",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-property(\"__vue__./^\\$vnode$/.key\"=/^dynamic-slot-stream-/)",
+        "to": "wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-prop(\"__vue__./^\\$vnode$/.key\"=/^dynamic-slot-stream-/)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:35670",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "ibelieve.com##.readable-text > p:has(strong:contains(/^(Teach Us to Pray|Now that you've prayed)/))",
+        "to": "ibelieve.com##.readable-text > p:has(strong:contains(\"/^(Teach Us to Pray|Now that you've prayed)/\"))"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:47818",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "unsplash.com##.ripi6 > div:matches-property(/__reactFiber/.return.return.memoizedProps.ad)",
+        "to": "unsplash.com##.ripi6 > div:matches-prop(/__reactFiber/.return.return.memoizedProps.ad)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:49665",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "androidauthority.com##main div[class]:has(> div[class]:matches-property(/__reactFiber/.return.memoizedProps.type=med_rect_atf))",
+        "to": "androidauthority.com##main div[class]:has(> div[class]:matches-prop(/__reactFiber/.return.memoizedProps.type=med_rect_atf))"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "11:49666",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "androidauthority.com##main div[class]:has(> div[class]:only-child:matches-property(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))",
+        "to": "androidauthority.com##main div[class]:has(> div[class]:only-child:matches-prop(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "21:85667",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=\" \"], [id]):matches-property(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)",
+        "to": "wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=\" \"], [id]):matches-prop(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "21:85670",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "wealth.com.tw###root > div[class] > div[class]:matches-property(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)",
+        "to": "wealth.com.tw###root > div[class] > div[class]:matches-prop(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "24:41816",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "footballtransfers.com##article > h2:contains(/^The FootballTransfers app$/i) ~ p:contains(/Check out FootballTransfers' new app|The FootballTransfers app/i)",
+        "to": "footballtransfers.com##article > h2:contains(\"/^The FootballTransfers app$/i\") ~ p:contains(\"/Check out FootballTransfers' new app|The FootballTransfers app/i\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "24:46483",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.))",
+        "to": "plausible.io##main > div.container:has(> div.text-center:contains(\"We're building a lightweight, non-intrusive alternative to Google Analytics.\"))"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "24:46484",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container",
+        "to": "plausible.io##main > div.container:has(> div.text-center:contains(\"We're building a lightweight, non-intrusive alternative to Google Analytics.\")) + div.container"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "24:46485",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container + hr",
+        "to": "plausible.io##main > div.container:has(> div.text-center:contains(\"We're building a lightweight, non-intrusive alternative to Google Analytics.\")) + div.container + hr"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "24:66308",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-property(\"/__reactProps/.children.props.children.props.adId\")",
+        "to": "outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-prop(\"/__reactProps/.children.props.children.props.adId\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "24:66310",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "outlook.live.com##main > div[class] > div[style] > div[class][style*=\"position\"]:matches-property(\"/__reactProps/.children.props.adIndex\")",
+        "to": "outlook.live.com##main > div[class] > div[style] > div[class][style*=\"position\"]:matches-prop(\"/__reactProps/.children.props.adIndex\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-021:15:286",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "google.com##:xpath(.//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\"promo\"])",
+        "to": "google.com##:xpath(\".//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\\\"promo\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-021:15:708",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "wired.com##:xpath(.//*[@data-js=\"leaderboard\"])",
+        "to": "wired.com##:xpath(\".//*[@data-js=\\\"leaderboard\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:788",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "artsandculture.google.com##.AFnmuc:after",
+        "to": "artsandculture.google.com##.AFnmuc::after"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:1193",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "bet.com##.header__nav:before:style(top: 0 !important; height: 80px !important; transform: none !important;)",
+        "to": "bet.com##.header__nav::before:style(top: 0 !important; height: 80px !important; transform: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:1194",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "bet.com##.header_full .header__search__toggle:after:style(top: 0 !important; height: 50px !important; transform: none !important;)",
+        "to": "bet.com##.header_full .header__search__toggle::after:style(top: 0 !important; height: 50px !important; transform: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:1530",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead:after",
+        "to": "browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead::after"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:1763",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cbslocal.com###floating-player-container:before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on:before",
+        "to": "cbslocal.com###floating-player-container::before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:1773",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cbsnews.com###amp-live-list--title:before:style(bottom: unset !important;)",
+        "to": "cbsnews.com###amp-live-list--title::before:style(bottom: unset !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:1914",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "chrisniedenthal.com###basket-count, #header:before, body > .top-preload:style(position: absolute !important;)",
+        "to": "chrisniedenthal.com###basket-count, #header::before, body > .top-preload:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:2039",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cnbc.com##.icon-search:before:style(font-size: 20px !important;)",
+        "to": "cnbc.com##.icon-search::before:style(font-size: 20px !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:2041",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky:before:style(color: #fff !important;)",
+        "to": "cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky::before:style(color: #fff !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:2324",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cryptonews.com##.cn-app-header:after:style(box-shadow: none !important;)",
+        "to": "cryptonews.com##.cn-app-header::after:style(box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:3307",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "fifa.com##.fi-section-header:before:style(height: 100% !important; box-shadow: none !important;)",
+        "to": "fifa.com##.fi-section-header::before:style(height: 100% !important; box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:3311",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "fifa.com##.fi-section-header__wrap:after, .fi-section-header__wrap:before",
+        "to": "fifa.com##.fi-section-header__wrap::after, .fi-section-header__wrap::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:3341",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search:before:style(height: 140px !important; line-height: 140px !important;)",
+        "to": "fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search::before:style(height: 140px !important; line-height: 140px !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:3448",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child:before, .header-alt-layout__title",
+        "to": "foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child::before, .header-alt-layout__title"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:3557",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title:before, .g-41.section-featured, .vid-scroll-bknd",
+        "to": "foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title::before, .g-41.section-featured, .vid-scroll-bknd"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:5032",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "laweekly.com##.sticky-bar.masthead:after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)",
+        "to": "laweekly.com##.sticky-bar.masthead::after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:5936",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "news-medical.net##.body-wrap:before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)",
+        "to": "news-medical.net##.body-wrap::before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:6296",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "palladiummag.com##body:before, body:after:style(position: absolute !important;)",
+        "to": "palladiummag.com##body::before, body::after:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:6353",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "paypal.com##.pp-header:before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)",
+        "to": "paypal.com##.pp-header::before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:6373",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "pcmag.com##header#main-top-nav nav .main-nav.moving.right:after, header#main-top-nav nav .main-nav.moving.right:before",
+        "to": "pcmag.com##header#main-top-nav nav .main-nav.moving.right::after, header#main-top-nav nav .main-nav.moving.right::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:6474",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "pixnet.net###navigation-wapper:before, #new-navigation:style(position: absolute !important;)",
+        "to": "pixnet.net###navigation-wapper::before, #new-navigation:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:6663",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "propublica.org##.article .masthead-wrapper.compact .masthead .logo:after:style(display: none !important;)",
+        "to": "propublica.org##.article .masthead-wrapper.compact .masthead .logo::after:style(display: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:7208",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator:before, .header-wrapper.d-sticky.has-scroll-indicator:after:style(height: 2px !important; background-color: #30a2cc !important;)",
+        "to": "seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator::before, .header-wrapper.d-sticky.has-scroll-indicator::after:style(height: 2px !important; background-color: #30a2cc !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:7726",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "stratfor.com##.fadeout:after:style(background: unset !important;)",
+        "to": "stratfor.com##.fadeout::after:style(background: unset !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:8267",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "theoutline.com##.headline-card__line, .hr, .post__meta:after, .pullquote > span, .pullquote.pullquote--inline:after, .pullquote.pullquote--inline:before, .quote-card__line, a:style(background-image: none !important;)",
+        "to": "theoutline.com##.headline-card__line, .hr, .post__meta::after, .pullquote > span, .pullquote.pullquote--inline::after, .pullquote.pullquote--inline::before, .quote-card__line, a:style(background-image: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:8412",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "timeanddate.com###nav.sticky:before:style(position: absolute !important;)",
+        "to": "timeanddate.com###nav.sticky::before:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:8856",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "vidoza.net##body.body_user:before:style(box-shadow: none !important;)",
+        "to": "vidoza.net##body.body_user::before:style(box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-023:17:9217",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "withgoogle.com##.h-c-header__nav-li-link.h-is-active:after:style(background: #fff !important;)",
+        "to": "withgoogle.com##.h-c-header__nav-li-link.h-is-active::after:style(background: #fff !important;)"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-025:19:525",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "interestingengineering.com##.category-bar:before",
+        "to": "interestingengineering.com##.category-bar::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-025:19:662",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "newstatesman.com##.tns-modal-active:after, .tns-modal-wrapper",
+        "to": "newstatesman.com##.tns-modal-active::after, .tns-modal-wrapper"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-025:19:1048",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "youtube.com##ytd-popup-container paper-dialog:has-text(/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/)",
+        "to": "youtube.com##ytd-popup-container paper-dialog:has-text(\"/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:187",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "channelnewsasia.com##.c-header--default:before",
+        "to": "channelnewsasia.com##.c-header--default::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:189",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "channelnewsasia.com##.is-region-02.header__outer:before",
+        "to": "channelnewsasia.com##.is-region-02.header__outer::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:323",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "droid-life.com##.site__priNav:before",
+        "to": "droid-life.com##.site__priNav::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:567",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "leadingauthorities.com##.header-wrp:after",
+        "to": "leadingauthorities.com##.header-wrp::after"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:795",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "plays.tv##:xpath(.//*[@data-module-id=\"VOPFeedCTAMod\"])",
+        "to": "plays.tv##:xpath(\".//*[@data-module-id=\\\"VOPFeedCTAMod\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:798",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "poetryfoundation.org##.o-masthead-inner:before",
+        "to": "poetryfoundation.org##.o-masthead-inner::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:839",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "quora.com##:xpath(.//*[@class=\"fixed_footer_gradient\"])",
+        "to": "quora.com##:xpath(\".//*[@class=\\\"fixed_footer_gradient\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:840",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "quora.com##:xpath(.//*[@class=\"open_in_app_link\"])",
+        "to": "quora.com##:xpath(\".//*[@class=\\\"open_in_app_link\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:841",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "quora.com##:xpath(.//*[@class=\"SignupFooter\"])",
+        "to": "quora.com##:xpath(\".//*[@class=\\\"SignupFooter\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:911",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "scribd.com##:xpath(.//*[@class=\"seo_banner_drop\"])",
+        "to": "scribd.com##:xpath(\".//*[@class=\\\"seo_banner_drop\\\"]\")"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:930",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "similarweb.com##.websiteHeader:before",
+        "to": "similarweb.com##.websiteHeader::before"
+      },
+      {
+        "profile": "uboFirefox",
+        "origin": "103:>TGT-028:22:1205",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a:after",
+        "to": "yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a::after"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "9:32652",
+        "actions": [
+          ":abp-contains→:-abp-contains (+#?#)"
+        ],
+        "from": "tumblr.com##[style=\"background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);\"]:abp-contains(Join over 100 million people)",
+        "to": "tumblr.com#?#[style=\"background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);\"]:-abp-contains(Join over 100 million people)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:16568",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-property(naturalHeight=/^2[3-7][0-9]/)",
+        "to": "pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-prop(naturalHeight=/^2[3-7][0-9]/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:16569",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^7[0-5][0-9]/):matches-property(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)",
+        "to": "pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^7[0-5][0-9]/):matches-prop(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:16570",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^1[4-8][0-9]/):matches-property(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)",
+        "to": "pussyspace.com,pussyspace.net##img:matches-prop(naturalWidth=/^1[4-8][0-9]/):matches-prop(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25014",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "facet.wp.pl##.article div[class*=\" \"]:matches-property(\"/__reactInternalInstance/._currentElement._owner._instance.props.type\"=\"adv\")",
+        "to": "facet.wp.pl##.article div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/._currentElement._owner._instance.props.type\"=\"adv\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25034",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "www.o2.pl###root div[class]:matches-property(\"/__reactFiber/.return.memoizedProps.placeholder\"=\"true\"):has(> div > img:first-child + div:last-child)",
+        "to": "www.o2.pl###root div[class]:matches-prop(\"/__reactFiber/.return.memoizedProps.placeholder\"=\"true\"):has(> div > img:first-child + div:last-child)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25233",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "tv.wp.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.child.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "to": "tv.wp.pl###app div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/.child.memoizedProps.slotNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25242",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "pudelek.pl##div[data-testid] div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "to": "pudelek.pl##div[data-testid] div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25246",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "moneyv.wp.pl,money.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
+        "to": "moneyv.wp.pl,money.pl###app div[class*=\" \"]:matches-prop(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25247",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "moneyv.wp.pl,money.pl###app > div[class^=\"sc-\"] > div[class]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.advNumber\"=\"/\\d+/\")",
+        "to": "moneyv.wp.pl,money.pl###app > div[class^=\"sc-\"] > div[class]:matches-prop(\"/__reactInternalInstance/.return.memoizedProps.advNumber\"=\"/\\d+/\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:25271",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-property(\"__vue__./^\\$vnode$/.key\"=/^dynamic-slot-stream-/)",
+        "to": "wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-prop(\"__vue__./^\\$vnode$/.key\"=/^dynamic-slot-stream-/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:35670",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "ibelieve.com##.readable-text > p:has(strong:contains(/^(Teach Us to Pray|Now that you've prayed)/))",
+        "to": "ibelieve.com##.readable-text > p:has(strong:contains(\"/^(Teach Us to Pray|Now that you've prayed)/\"))"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:47818",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "unsplash.com##.ripi6 > div:matches-property(/__reactFiber/.return.return.memoizedProps.ad)",
+        "to": "unsplash.com##.ripi6 > div:matches-prop(/__reactFiber/.return.return.memoizedProps.ad)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:49665",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "androidauthority.com##main div[class]:has(> div[class]:matches-property(/__reactFiber/.return.memoizedProps.type=med_rect_atf))",
+        "to": "androidauthority.com##main div[class]:has(> div[class]:matches-prop(/__reactFiber/.return.memoizedProps.type=med_rect_atf))"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "11:49666",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "androidauthority.com##main div[class]:has(> div[class]:only-child:matches-property(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))",
+        "to": "androidauthority.com##main div[class]:has(> div[class]:only-child:matches-prop(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "21:85667",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=\" \"], [id]):matches-property(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)",
+        "to": "wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=\" \"], [id]):matches-prop(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "21:85670",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "wealth.com.tw###root > div[class] > div[class]:matches-property(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)",
+        "to": "wealth.com.tw###root > div[class] > div[class]:matches-prop(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "24:41816",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "footballtransfers.com##article > h2:contains(/^The FootballTransfers app$/i) ~ p:contains(/Check out FootballTransfers' new app|The FootballTransfers app/i)",
+        "to": "footballtransfers.com##article > h2:contains(\"/^The FootballTransfers app$/i\") ~ p:contains(\"/Check out FootballTransfers' new app|The FootballTransfers app/i\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "24:46483",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.))",
+        "to": "plausible.io##main > div.container:has(> div.text-center:contains(\"We're building a lightweight, non-intrusive alternative to Google Analytics.\"))"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "24:46484",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container",
+        "to": "plausible.io##main > div.container:has(> div.text-center:contains(\"We're building a lightweight, non-intrusive alternative to Google Analytics.\")) + div.container"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "24:46485",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container + hr",
+        "to": "plausible.io##main > div.container:has(> div.text-center:contains(\"We're building a lightweight, non-intrusive alternative to Google Analytics.\")) + div.container + hr"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "24:66308",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-property(\"/__reactProps/.children.props.children.props.adId\")",
+        "to": "outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-prop(\"/__reactProps/.children.props.children.props.adId\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "24:66310",
+        "actions": [
+          "matches-property→matches-prop"
+        ],
+        "from": "outlook.live.com##main > div[class] > div[style] > div[class][style*=\"position\"]:matches-property(\"/__reactProps/.children.props.adIndex\")",
+        "to": "outlook.live.com##main > div[class] > div[style] > div[class][style*=\"position\"]:matches-prop(\"/__reactProps/.children.props.adIndex\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-021:15:286",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "google.com##:xpath(.//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\"promo\"])",
+        "to": "google.com##:xpath(\".//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\\\"promo\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-021:15:708",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "wired.com##:xpath(.//*[@data-js=\"leaderboard\"])",
+        "to": "wired.com##:xpath(\".//*[@data-js=\\\"leaderboard\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:788",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "artsandculture.google.com##.AFnmuc:after",
+        "to": "artsandculture.google.com##.AFnmuc::after"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:1193",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "bet.com##.header__nav:before:style(top: 0 !important; height: 80px !important; transform: none !important;)",
+        "to": "bet.com##.header__nav::before:style(top: 0 !important; height: 80px !important; transform: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:1194",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "bet.com##.header_full .header__search__toggle:after:style(top: 0 !important; height: 50px !important; transform: none !important;)",
+        "to": "bet.com##.header_full .header__search__toggle::after:style(top: 0 !important; height: 50px !important; transform: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:1530",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead:after",
+        "to": "browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead::after"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:1763",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cbslocal.com###floating-player-container:before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on:before",
+        "to": "cbslocal.com###floating-player-container::before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:1773",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cbsnews.com###amp-live-list--title:before:style(bottom: unset !important;)",
+        "to": "cbsnews.com###amp-live-list--title::before:style(bottom: unset !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:1914",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "chrisniedenthal.com###basket-count, #header:before, body > .top-preload:style(position: absolute !important;)",
+        "to": "chrisniedenthal.com###basket-count, #header::before, body > .top-preload:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:2039",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cnbc.com##.icon-search:before:style(font-size: 20px !important;)",
+        "to": "cnbc.com##.icon-search::before:style(font-size: 20px !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:2041",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky:before:style(color: #fff !important;)",
+        "to": "cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky::before:style(color: #fff !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:2324",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "cryptonews.com##.cn-app-header:after:style(box-shadow: none !important;)",
+        "to": "cryptonews.com##.cn-app-header::after:style(box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:3307",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "fifa.com##.fi-section-header:before:style(height: 100% !important; box-shadow: none !important;)",
+        "to": "fifa.com##.fi-section-header::before:style(height: 100% !important; box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:3311",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "fifa.com##.fi-section-header__wrap:after, .fi-section-header__wrap:before",
+        "to": "fifa.com##.fi-section-header__wrap::after, .fi-section-header__wrap::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:3341",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search:before:style(height: 140px !important; line-height: 140px !important;)",
+        "to": "fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search::before:style(height: 140px !important; line-height: 140px !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:3448",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child:before, .header-alt-layout__title",
+        "to": "foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child::before, .header-alt-layout__title"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:3557",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title:before, .g-41.section-featured, .vid-scroll-bknd",
+        "to": "foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title::before, .g-41.section-featured, .vid-scroll-bknd"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:5032",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "laweekly.com##.sticky-bar.masthead:after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)",
+        "to": "laweekly.com##.sticky-bar.masthead::after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:5936",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "news-medical.net##.body-wrap:before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)",
+        "to": "news-medical.net##.body-wrap::before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:6296",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "palladiummag.com##body:before, body:after:style(position: absolute !important;)",
+        "to": "palladiummag.com##body::before, body::after:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:6353",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "paypal.com##.pp-header:before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)",
+        "to": "paypal.com##.pp-header::before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:6373",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "pcmag.com##header#main-top-nav nav .main-nav.moving.right:after, header#main-top-nav nav .main-nav.moving.right:before",
+        "to": "pcmag.com##header#main-top-nav nav .main-nav.moving.right::after, header#main-top-nav nav .main-nav.moving.right::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:6474",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "pixnet.net###navigation-wapper:before, #new-navigation:style(position: absolute !important;)",
+        "to": "pixnet.net###navigation-wapper::before, #new-navigation:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:6663",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "propublica.org##.article .masthead-wrapper.compact .masthead .logo:after:style(display: none !important;)",
+        "to": "propublica.org##.article .masthead-wrapper.compact .masthead .logo::after:style(display: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:7208",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator:before, .header-wrapper.d-sticky.has-scroll-indicator:after:style(height: 2px !important; background-color: #30a2cc !important;)",
+        "to": "seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator::before, .header-wrapper.d-sticky.has-scroll-indicator::after:style(height: 2px !important; background-color: #30a2cc !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:7726",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "stratfor.com##.fadeout:after:style(background: unset !important;)",
+        "to": "stratfor.com##.fadeout::after:style(background: unset !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:8267",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "theoutline.com##.headline-card__line, .hr, .post__meta:after, .pullquote > span, .pullquote.pullquote--inline:after, .pullquote.pullquote--inline:before, .quote-card__line, a:style(background-image: none !important;)",
+        "to": "theoutline.com##.headline-card__line, .hr, .post__meta::after, .pullquote > span, .pullquote.pullquote--inline::after, .pullquote.pullquote--inline::before, .quote-card__line, a:style(background-image: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:8412",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "timeanddate.com###nav.sticky:before:style(position: absolute !important;)",
+        "to": "timeanddate.com###nav.sticky::before:style(position: absolute !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:8856",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "vidoza.net##body.body_user:before:style(box-shadow: none !important;)",
+        "to": "vidoza.net##body.body_user::before:style(box-shadow: none !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-023:17:9217",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "withgoogle.com##.h-c-header__nav-li-link.h-is-active:after:style(background: #fff !important;)",
+        "to": "withgoogle.com##.h-c-header__nav-li-link.h-is-active::after:style(background: #fff !important;)"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-025:19:525",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "interestingengineering.com##.category-bar:before",
+        "to": "interestingengineering.com##.category-bar::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-025:19:662",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "newstatesman.com##.tns-modal-active:after, .tns-modal-wrapper",
+        "to": "newstatesman.com##.tns-modal-active::after, .tns-modal-wrapper"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-025:19:1048",
+        "actions": [
+          "quote :contains/:has-text argument"
+        ],
+        "from": "youtube.com##ytd-popup-container paper-dialog:has-text(/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/)",
+        "to": "youtube.com##ytd-popup-container paper-dialog:has-text(\"/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:187",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "channelnewsasia.com##.c-header--default:before",
+        "to": "channelnewsasia.com##.c-header--default::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:189",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "channelnewsasia.com##.is-region-02.header__outer:before",
+        "to": "channelnewsasia.com##.is-region-02.header__outer::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:323",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "droid-life.com##.site__priNav:before",
+        "to": "droid-life.com##.site__priNav::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:567",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "leadingauthorities.com##.header-wrp:after",
+        "to": "leadingauthorities.com##.header-wrp::after"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:795",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "plays.tv##:xpath(.//*[@data-module-id=\"VOPFeedCTAMod\"])",
+        "to": "plays.tv##:xpath(\".//*[@data-module-id=\\\"VOPFeedCTAMod\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:798",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "poetryfoundation.org##.o-masthead-inner:before",
+        "to": "poetryfoundation.org##.o-masthead-inner::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:839",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "quora.com##:xpath(.//*[@class=\"fixed_footer_gradient\"])",
+        "to": "quora.com##:xpath(\".//*[@class=\\\"fixed_footer_gradient\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:840",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "quora.com##:xpath(.//*[@class=\"open_in_app_link\"])",
+        "to": "quora.com##:xpath(\".//*[@class=\\\"open_in_app_link\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:841",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "quora.com##:xpath(.//*[@class=\"SignupFooter\"])",
+        "to": "quora.com##:xpath(\".//*[@class=\\\"SignupFooter\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:911",
+        "actions": [
+          "quote :xpath argument"
+        ],
+        "from": "scribd.com##:xpath(.//*[@class=\"seo_banner_drop\"])",
+        "to": "scribd.com##:xpath(\".//*[@class=\\\"seo_banner_drop\\\"]\")"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:930",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "similarweb.com##.websiteHeader:before",
+        "to": "similarweb.com##.websiteHeader::before"
+      },
+      {
+        "profile": "uboChromiumMv2",
+        "origin": "103:>TGT-028:22:1205",
+        "actions": [
+          ":before/:after→::before/::after"
+        ],
+        "from": "yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a:after",
+        "to": "yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a::after"
+      }
+    ],
     "recovered_original_syntax_count": 2,
     "recovered_original_syntax": [
       {
@@ -723,7 +1955,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102306",
+        "origin": "7:102309",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)",
         "paired": false,
         "errors": {
@@ -733,7 +1965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102307",
+        "origin": "7:102310",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)",
         "paired": false,
         "errors": {
@@ -743,7 +1975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102308",
+        "origin": "7:102311",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)",
         "paired": false,
         "errors": {
@@ -753,7 +1985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102309",
+        "origin": "7:102312",
         "raw": "pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)",
         "paired": false,
         "errors": {
@@ -763,7 +1995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102310",
+        "origin": "7:102313",
         "raw": "pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)",
         "paired": false,
         "errors": {
@@ -773,52 +2005,12 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102311",
+        "origin": "7:102314",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)",
         "paired": false,
         "errors": {
           "firefox": "AST_ERROR_0: -abp-properties is not supported",
           "chromium_mv2": "AST_ERROR_0: -abp-properties is not supported"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "9:32652",
-        "raw": "tumblr.com##[style=\"background-color: rgb(124, 92, 255); color: rgb(255, 255, 255);\"]:abp-contains(Join over 100 million people)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:16568",
-        "raw": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^(3[0-2][0-9]|2[89][0-9])/):matches-property(naturalHeight=/^2[3-7][0-9]/)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:16569",
-        "raw": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^7[0-5][0-9]/):matches-property(naturalHeight=/^([7-9][0-9]|1[0-2][0-9])/)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:16570",
-        "raw": "pussyspace.com,pussyspace.net##img:matches-property(naturalWidth=/^1[4-8][0-9]/):matches-property(naturalHeight=/^(5[89][0-9]|6[0-2][0-9])/)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
         }
       },
       {
@@ -1073,26 +2265,6 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:25014",
-        "raw": "facet.wp.pl##.article div[class*=\" \"]:matches-property(\"/__reactInternalInstance/._currentElement._owner._instance.props.type\"=\"adv\")",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:25034",
-        "raw": "www.o2.pl###root div[class]:matches-property(\"/__reactFiber/.return.memoizedProps.placeholder\"=\"true\"):has(> div > img:first-child + div:last-child)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "11:25099",
         "raw": "dom.wp.pl,facet.wp.pl,film.wp.pl,finanse.wp.pl,gry.wp.pl,gwiazdy.wp.pl,kobieta.wp.pl,ksiazki.wp.pl,kuchnia.wp.pl,moto.wp.pl,opinie.wp.pl,tech.wp.pl,teleshow.wp.pl,turystyka.wp.pl,wawalove.wp.pl,wiadomosci.wp.pl,wroclaw.wp.pl##td[data-reactid] > div[class] > div[class] > div[class*=\" \"] > div[class] > span:contains(/^TWOJE OKAZJE$/):upward()",
         "paired": false,
@@ -1103,58 +2275,8 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:25233",
-        "raw": "tv.wp.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.child.memoizedProps.slotNumber\"=\"/\\d+/\")",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:25242",
-        "raw": "pudelek.pl##div[data-testid] div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "11:25245",
         "raw": "money.pl##img[src=\"/static/mny-placeholder.png\"]:upward()",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:25246",
-        "raw": "moneyv.wp.pl,money.pl###app div[class*=\" \"]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.slotNumber\"=\"/\\d+/\")",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:25247",
-        "raw": "moneyv.wp.pl,money.pl###app > div[class^=\"sc-\"] > div[class]:matches-property(\"/__reactInternalInstance/.return.memoizedProps.advNumber\"=\"/\\d+/\")",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:25271",
-        "raw": "wykop.pl##.main-content .content > [class] ~ *:not([class]):matches-property(\"__vue__./^\\$vnode$/.key\"=/^dynamic-slot-stream-/)",
         "paired": false,
         "errors": {
           "firefox": "AST_ERROR_0",
@@ -1293,16 +2415,6 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:35670",
-        "raw": "ibelieve.com##.readable-text > p:has(strong:contains(/^(Teach Us to Pray|Now that you've prayed)/))",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "11:35779",
         "raw": "limetorrents.lol###rightbar > div:not([class]) > div.head:contains(Advertisement):upward()",
         "paired": false,
@@ -1335,16 +2447,6 @@
         "engine": "ubo",
         "origin": "11:47816",
         "raw": "silverspoon.site##table[style=\"width:100%; height:1200px\"] > tbody > tr:first-child > td > div[data-ad-slot]:upward()",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:47818",
-        "raw": "unsplash.com##.ripi6 > div:matches-property(/__reactFiber/.return.return.memoizedProps.ad)",
         "paired": false,
         "errors": {
           "firefox": "AST_ERROR_0",
@@ -3363,26 +4465,6 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:49665",
-        "raw": "androidauthority.com##main div[class]:has(> div[class]:matches-property(/__reactFiber/.return.memoizedProps.type=med_rect_atf))",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "11:49666",
-        "raw": "androidauthority.com##main div[class]:has(> div[class]:only-child:matches-property(/__reactFiber/.return.memoizedProps.type=leaderboard_atf))",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "11:49791",
         "raw": "clickhole.com,lifehacker.com,splinternews.com,avclub.com,deadspin.com,gizmodo.com,jalopnik.com,jezebel.com,kotaku.com,qz.com,theinventory.com,theonion.com,theroot.com,thetakeout.com##section div[class] div[class] > .ad-container:upward()",
         "paired": false,
@@ -4103,26 +5185,6 @@
       },
       {
         "engine": "ubo",
-        "origin": "21:85667",
-        "raw": "wealth.com.tw###root > div[class] > div[class] div[class] > div[class]:not([class*=\" \"], [id]):matches-property(/__reactFiber/.return.pendingProps.gtmCode=/^GTM-/)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "21:85670",
-        "raw": "wealth.com.tw###root > div[class] > div[class]:matches-property(/__reactFiber/.return.elementType.displayName=/HeaderAdvertisement/)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "21:88872",
         "raw": "zhangxinxu.com#?#:-abp-properties(display: block;*width: 336px;)",
         "paired": false,
@@ -4133,68 +5195,8 @@
       },
       {
         "engine": "ubo",
-        "origin": "24:41816",
-        "raw": "footballtransfers.com##article > h2:contains(/^The FootballTransfers app$/i) ~ p:contains(/Check out FootballTransfers' new app|The FootballTransfers app/i)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "24:46483",
-        "raw": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.))",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "24:46484",
-        "raw": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "24:46485",
-        "raw": "plausible.io##main > div.container:has(> div.text-center:contains(We're building a lightweight, non-intrusive alternative to Google Analytics.)) + div.container + hr",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "24:52293",
         "raw": "lemon8-app.com##:is(aside, footer) > div[class$=\"-reflow\"]:is(:has(> p:contains(Open)), :has(> .qrcode > img[alt=\"Scan to get the app\"]))",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "24:66308",
-        "raw": "outlook.live.com###MailList.customScrollBar[tabindex] div:not([class]) > div[class]:matches-property(\"/__reactProps/.children.props.children.props.adId\")",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "24:66310",
-        "raw": "outlook.live.com##main > div[class] > div[style] > div[class][style*=\"position\"]:matches-property(\"/__reactProps/.children.props.adIndex\")",
         "paired": false,
         "errors": {
           "firefox": "AST_ERROR_0",
@@ -4223,456 +5225,6 @@
       },
       {
         "engine": "ubo",
-        "origin": "103:>TGT-021:15:286",
-        "raw": "google.com##:xpath(.//*[@id='gbw']/div/div/div[2]//div[3][@aria-label=\"promo\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-021:15:708",
-        "raw": "wired.com##:xpath(.//*[@data-js=\"leaderboard\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:788",
-        "raw": "artsandculture.google.com##.AFnmuc:after",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:1193",
-        "raw": "bet.com##.header__nav:before:style(top: 0 !important; height: 80px !important; transform: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:1194",
-        "raw": "bet.com##.header_full .header__search__toggle:after:style(top: 0 !important; height: 50px !important; transform: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:1530",
-        "raw": "browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.sticky-bar.masthead:after",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:1763",
-        "raw": "cbslocal.com###floating-player-container:before, .adhesive-placement-placeholder, .desktop-display-type #featured-media .video-wrapper.adhesive-on:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:1773",
-        "raw": "cbsnews.com###amp-live-list--title:before:style(bottom: unset !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:1914",
-        "raw": "chrisniedenthal.com###basket-count, #header:before, body > .top-preload:style(position: absolute !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:2039",
-        "raw": "cnbc.com##.icon-search:before:style(font-size: 20px !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:2041",
-        "raw": "cnbc.com##.nav-menu-articleButtonText, .nav-menu-desktopHamburgerArticleSticky, .nav-menu-desktopHamburgerArticleSticky:before:style(color: #fff !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:2324",
-        "raw": "cryptonews.com##.cn-app-header:after:style(box-shadow: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:3307",
-        "raw": "fifa.com##.fi-section-header:before:style(height: 100% !important; box-shadow: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:3311",
-        "raw": "fifa.com##.fi-section-header__wrap:after, .fi-section-header__wrap:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:3341",
-        "raw": "fir3net.com##.tm-navbar-fixed .tm-headerbar-small .uk-navbar-content, .uk-hidden-small.uk-navbar-brand, .tm-navbar-fixed .tm-headerbar-small .uk-navbar-nav>li>a, .uk-search, .uk-search:before:style(height: 140px !important; line-height: 140px !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:3448",
-        "raw": "foreignpolicy.com###logo, #menu, #mobile-nav-trigger, #site-wrapper > .scrolled, .-emph.-user.-top.navlink, .hamburger-button, .header-alt-layout .header-subnav .header-menu-item:first-child:before, .header-alt-layout__title",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:3557",
-        "raw": "foxnews.com###elections-iframe-banner, .c-item.c-item-first.c-item-last, .featured.featured-video .control, .featured.featured-video.sticky-video .contain .info .title:before, .g-41.section-featured, .vid-scroll-bknd",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:5032",
-        "raw": "laweekly.com##.sticky-bar.masthead:after:style(position: relative !important; top: 0 !important; height: 0 !important; width: 0 !important; background: transparent !important; z-index: 1 !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:5936",
-        "raw": "news-medical.net##.body-wrap:before, .menu-container.container.main-menu:style(position: absolute !important; top: 0 !important; box-shadow: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:6296",
-        "raw": "palladiummag.com##body:before, body:after:style(position: absolute !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:6353",
-        "raw": "paypal.com##.pp-header:before:style(background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 100%) !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:6373",
-        "raw": "pcmag.com##header#main-top-nav nav .main-nav.moving.right:after, header#main-top-nav nav .main-nav.moving.right:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:6474",
-        "raw": "pixnet.net###navigation-wapper:before, #new-navigation:style(position: absolute !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:6663",
-        "raw": "propublica.org##.article .masthead-wrapper.compact .masthead .logo:after:style(display: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:7208",
-        "raw": "seriouseats.com##.header-wrapper.d-sticky.has-scroll-indicator:before, .header-wrapper.d-sticky.has-scroll-indicator:after:style(height: 2px !important; background-color: #30a2cc !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:7726",
-        "raw": "stratfor.com##.fadeout:after:style(background: unset !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:8267",
-        "raw": "theoutline.com##.headline-card__line, .hr, .post__meta:after, .pullquote > span, .pullquote.pullquote--inline:after, .pullquote.pullquote--inline:before, .quote-card__line, a:style(background-image: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:8412",
-        "raw": "timeanddate.com###nav.sticky:before:style(position: absolute !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:8856",
-        "raw": "vidoza.net##body.body_user:before:style(box-shadow: none !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-023:17:9217",
-        "raw": "withgoogle.com##.h-c-header__nav-li-link.h-is-active:after:style(background: #fff !important;)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-025:19:525",
-        "raw": "interestingengineering.com##.category-bar:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-025:19:662",
-        "raw": "newstatesman.com##.tns-modal-active:after, .tns-modal-wrapper",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-025:19:1048",
-        "raw": "youtube.com##ytd-popup-container paper-dialog:has-text(/Changes to YouTube’s Terms of Service|Check out your new Library|Get access to exclusive perks|Get YouTube without the ads|How is your experience|How is YouTube today|Join now|Our Terms of Service have been updated|Rate your ads|Try it free|Try the YouTube Kids app|What is your biggest complaint|Which problems are you experiencing|You're signed out of YouTube|YouTube TV/)",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:187",
-        "raw": "channelnewsasia.com##.c-header--default:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:189",
-        "raw": "channelnewsasia.com##.is-region-02.header__outer:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:323",
-        "raw": "droid-life.com##.site__priNav:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:567",
-        "raw": "leadingauthorities.com##.header-wrp:after",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:795",
-        "raw": "plays.tv##:xpath(.//*[@data-module-id=\"VOPFeedCTAMod\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:798",
-        "raw": "poetryfoundation.org##.o-masthead-inner:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:839",
-        "raw": "quora.com##:xpath(.//*[@class=\"fixed_footer_gradient\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:840",
-        "raw": "quora.com##:xpath(.//*[@class=\"open_in_app_link\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:841",
-        "raw": "quora.com##:xpath(.//*[@class=\"SignupFooter\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:911",
-        "raw": "scribd.com##:xpath(.//*[@class=\"seo_banner_drop\"])",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0: \")\" is expected",
-          "chromium_mv2": "AST_ERROR_0: \")\" is expected"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:930",
-        "raw": "similarweb.com##.websiteHeader:before",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
-        "origin": "103:>TGT-028:22:1205",
-        "raw": "yourcentralvalley.com##.site-header__navigation .menu-item-has-children > a:after",
-        "paired": false,
-        "errors": {
-          "firefox": "AST_ERROR_0",
-          "chromium_mv2": "AST_ERROR_0"
-        }
-      },
-      {
-        "engine": "ubo",
         "origin": "118:8238",
         "raw": "@@||kleinanzeigen.de/s-anzeige$important,elemhide,jsinject",
         "paired": true,
@@ -4685,7 +5237,7 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 188662,
+    "common_rules": 188730,
     "firefox_only_rules": 504,
     "chromium_only_rules": 356,
     "conditional_blocks": [
@@ -4696,25 +5248,25 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13468528,
-      "sha256": "aa9236dc924a8174e3b7f1254b6ae709b85d862154d793484caad060bd20935f",
-      "lines": 189531,
-      "rule_lines": 189522,
+      "bytes": 13476487,
+      "sha256": "17cba5472680151e8638675989b0d2b296b520043ad8a0af683b7efb745dbb8e",
+      "lines": 189599,
+      "rule_lines": 189590,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 51645589,
-      "sha256": "aa9ce36767c2e6adae1386b5dd94806b604f7e8b0dc49aee6187f95e4718121c",
-      "lines": 1816150,
-      "rule_lines": 1816145,
+      "bytes": 51645082,
+      "sha256": "482895dd078844dbff80e98cb7635d7313f2a33f06163283c0d666ff65df3c3f",
+      "lines": 1816134,
+      "rule_lines": 1816129,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23545349,
+    "bytes": 23545719,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },
