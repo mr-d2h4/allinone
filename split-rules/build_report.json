@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T14:16:42.681Z",
+  "built_at": "2026-12-25T14:20:16.261Z",
   "status": "fourth pass (official uBO parser validated)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -25,12 +25,12 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4191976,
-      "owned_rule_occurrences": 363229,
+      "active_rule_lines": 4192000,
+      "owned_rule_occurrences": 363233,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173661,
-      "unique_canonical_rules": 189234,
-      "unique_canonical_rules_before_ubo_parser_filter": 189568,
+      "duplicate_canonical_occurrences": 173657,
+      "unique_canonical_rules": 189242,
+      "unique_canonical_rules_before_ubo_parser_filter": 189576,
       "removed_by_ubo_parser": 334,
       "moved_to_chromium_only": 0
     },
@@ -43,12 +43,12 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4191910,
-      "owned_rule_occurrences": 363239,
+      "active_rule_lines": 4191934,
+      "owned_rule_occurrences": 363243,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173642,
-      "unique_canonical_rules": 189086,
-      "unique_canonical_rules_before_ubo_parser_filter": 189597,
+      "duplicate_canonical_occurrences": 173638,
+      "unique_canonical_rules": 189094,
+      "unique_canonical_rules_before_ubo_parser_filter": 189605,
       "removed_by_ubo_parser": 511,
       "moved_to_firefox_only": 177
     },
@@ -61,31 +61,31 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4190362,
-      "owned_rule_occurrences": 3837801,
+      "active_rule_lines": 4190386,
+      "owned_rule_occurrences": 3837821,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 2021277,
-      "unique_canonical_rules": 1816129,
-      "unique_canonical_rules_before_runtime_filter": 1817440,
+      "duplicate_canonical_occurrences": 2021296,
+      "unique_canonical_rules": 1816130,
+      "unique_canonical_rules_before_runtime_filter": 1817441,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2019995,
+    "cache_size": 2020004,
     "skipped_comment": 0,
     "invalid": 2,
-    "ok_owner_ubo": 192846,
-    "ok_owner_ag": 1827147,
+    "ok_owner_ubo": 192854,
+    "ok_owner_ag": 1827148,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800160
+      "rules": 1800161
     },
     {
       "key": "ubo|Common|ElementHidingRule",
-      "rules": 150564
+      "rules": 150572
     },
     {
       "key": "ubo|UblockOrigin|ScriptletInjectionRule",
@@ -618,16 +618,16 @@
       }
     },
     "rules_initial": {
-      "firefox": 189568,
-      "chromium_mv2": 189597
+      "firefox": 189576,
+      "chromium_mv2": 189605
     },
     "rules_after_auto_repair": {
-      "firefox": 189568,
-      "chromium_mv2": 189597
+      "firefox": 189576,
+      "chromium_mv2": 189605
     },
     "rules_after_filter": {
-      "firefox": 189234,
-      "chromium_mv2": 189086
+      "firefox": 189242,
+      "chromium_mv2": 189094
     },
     "failures_before_filter": {
       "firefox": 334,
@@ -1955,7 +1955,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102309",
+        "origin": "7:102311",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)",
         "paired": false,
         "errors": {
@@ -1965,7 +1965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102310",
+        "origin": "7:102312",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)",
         "paired": false,
         "errors": {
@@ -1975,7 +1975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102311",
+        "origin": "7:102313",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)",
         "paired": false,
         "errors": {
@@ -1985,7 +1985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102312",
+        "origin": "7:102314",
         "raw": "pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)",
         "paired": false,
         "errors": {
@@ -1995,7 +1995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102313",
+        "origin": "7:102315",
         "raw": "pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)",
         "paired": false,
         "errors": {
@@ -2005,7 +2005,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102314",
+        "origin": "7:102316",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)",
         "paired": false,
         "errors": {
@@ -5237,7 +5237,7 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 188730,
+    "common_rules": 188738,
     "firefox_only_rules": 504,
     "chromium_only_rules": 356,
     "conditional_blocks": [
@@ -5248,25 +5248,25 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13476487,
-      "sha256": "17cba5472680151e8638675989b0d2b296b520043ad8a0af683b7efb745dbb8e",
-      "lines": 189599,
-      "rule_lines": 189590,
+      "bytes": 13478632,
+      "sha256": "7a3543ad330b1e5e77059de8a68d1f8ec423415e6244b55fbb656ea378c441a6",
+      "lines": 189607,
+      "rule_lines": 189598,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 51645082,
-      "sha256": "482895dd078844dbff80e98cb7635d7313f2a33f06163283c0d666ff65df3c3f",
-      "lines": 1816134,
-      "rule_lines": 1816129,
+      "bytes": 51645104,
+      "sha256": "e147f5b41f31f5316eeb2d57d0f3e9281e940c7e85a4e08d1099215d792fda20",
+      "lines": 1816135,
+      "rule_lines": 1816130,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23545719,
+    "bytes": 23546650,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },

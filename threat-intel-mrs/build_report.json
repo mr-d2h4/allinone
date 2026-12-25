@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T14:14:00.686Z",
+  "built_at": "2026-12-25T14:18:21.166Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-25T22:14:00.653398500+08:00\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-25T22:14:00.653398500+08:00\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-25T22:14:00.653398500+08:00\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-25T22:14:00.662810100+08:00\" level=info msg=\"Initial configuration complete, total time: 9ms\"",
-      "configuration file C:\\Users\\wuhui\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-LSF4EB\\config.yaml test is successful"
+      "time=\"2026-12-25T14:18:21.144999800Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-25T14:18:21.144999800Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-25T14:18:21.144999800Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-25T14:18:21.148537500Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-TZ5MnB\\config.yaml test is successful"
     ]
   }
 }

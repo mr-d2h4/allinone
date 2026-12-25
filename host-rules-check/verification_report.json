@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T14:13:51.692Z",
+  "checked_at": "2026-12-25T14:18:15.697Z",
   "engine": {
     "package": "@adguard/tsurlfilter",
     "version": "7.0.1",
@@ -9,7 +9,7 @@
   "input": {
     "file": "host-rules.adp.txt",
     "bytes": 848510,
-    "sha256": "3764c171fc5f567d5d518567ef226da1c8c48c9c9678a84854535219dbef17bb",
+    "sha256": "5fdee3b86f6d0fa0f8682cd7b0988d8d2e07c050c81db392181fc9d3f78d261c",
     "header_lines": 6,
     "rule_lines": 39786,
     "rules_all_lowercase_hostnames": true,
