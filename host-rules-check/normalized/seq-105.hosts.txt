@@ -1,0 +1,4 @@
+com.snowplowanalytics.iglu
+beaconimages.netflix.net
+pixel.app.returnpath.net
+t.yesware.com

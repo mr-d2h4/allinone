@@ -1,0 +1,263 @@
+{
+  "built_at": "2026-12-25T12:52:39.704Z",
+  "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
+  "source_seqs": [
+    18,
+    37,
+    90,
+    91,
+    94
+  ],
+  "sources": [
+    {
+      "seq": 18,
+      "file": "seq-018.txt",
+      "lines_in_file": 14578,
+      "rule_lines": 14571,
+      "simple_tilde_rules": 14571,
+      "plain_domain_targets": 14540,
+      "plain_ip_targets": 30,
+      "excluded_non_simple": 0,
+      "excluded_not_domain_or_ip": 1,
+      "unique_domains": 14540,
+      "unique_ips": 30
+    },
+    {
+      "seq": 37,
+      "file": "seq-037.txt",
+      "lines_in_file": 938,
+      "rule_lines": 929,
+      "simple_tilde_rules": 919,
+      "plain_domain_targets": 919,
+      "plain_ip_targets": 0,
+      "excluded_non_simple": 10,
+      "excluded_not_domain_or_ip": 0,
+      "unique_domains": 919,
+      "unique_ips": 0
+    },
+    {
+      "seq": 90,
+      "file": "seq-090.txt",
+      "lines_in_file": 870094,
+      "rule_lines": 870079,
+      "simple_tilde_rules": 870079,
+      "plain_domain_targets": 870079,
+      "plain_ip_targets": 0,
+      "excluded_non_simple": 0,
+      "excluded_not_domain_or_ip": 0,
+      "unique_domains": 870079,
+      "unique_ips": 0
+    },
+    {
+      "seq": 91,
+      "file": "seq-091.txt",
+      "lines_in_file": 37424,
+      "rule_lines": 37423,
+      "simple_tilde_rules": 37423,
+      "plain_domain_targets": 0,
+      "plain_ip_targets": 37423,
+      "excluded_non_simple": 0,
+      "excluded_not_domain_or_ip": 0,
+      "unique_domains": 0,
+      "unique_ips": 37423
+    },
+    {
+      "seq": 94,
+      "file": "seq-094.txt",
+      "lines_in_file": 21443,
+      "rule_lines": 21436,
+      "simple_tilde_rules": 21436,
+      "plain_domain_targets": 2917,
+      "plain_ip_targets": 18519,
+      "excluded_non_simple": 0,
+      "excluded_not_domain_or_ip": 0,
+      "unique_domains": 2917,
+      "unique_ips": 18519
+    }
+  ],
+  "normalization": {
+    "domains_lowercased_and_idna_ascii": true,
+    "unicode_targets_converted_to_ascii": 0,
+    "bracketed_ipv6_targets_unwrapped": 2,
+    "hostname_grammar": "ASCII domain-like labels: a-z 0-9 _ -, labels may not start/end hyphen, at most 253 chars; underscores retained because present in malicious feeds and accepted by mihomo domain MRS"
+  },
+  "excluded": {
+    "count": 11,
+    "non_simple_or_allow": 10,
+    "not_domain_or_ip": 1,
+    "non_simple_examples": [
+      {
+        "seq": 37,
+        "line": 928,
+        "text": "||avito.avito.avito.",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 929,
+        "text": ".com-id*.info^",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 930,
+        "text": ".com-id*.com^",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 931,
+        "text": "||yandex.avito.sber*",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 932,
+        "text": "||yandex.avito.www.",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 933,
+        "text": "||yandex.pay.avito.",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 934,
+        "text": ".avito.www.booking.",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 935,
+        "text": "||booklng.com-*",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 936,
+        "text": "||avito.avito.www.avito.",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      },
+      {
+        "seq": 37,
+        "line": 937,
+        "text": "||booking.com-id*",
+        "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
+      }
+    ],
+    "not_domain_or_ip_examples": [
+      {
+        "seq": 18,
+        "line": 11412,
+        "text": "reduce-repair-.start.page",
+        "normalized": "reduce-repair-.start.page",
+        "reason": "not a domain-like ASCII hostname after IDNA/lowercasing"
+      }
+    ]
+  },
+  "merge": {
+    "domain_occurrences": 888455,
+    "unique_domains": 883913,
+    "duplicate_domain_occurrences_removed": 4542,
+    "ip_occurrences": 55972,
+    "unique_ips": 51154,
+    "duplicate_ip_occurrences_removed": 4818,
+    "ipv4": 51152,
+    "ipv6": 2
+  },
+  "mihomo_alpha": {
+    "channel": "GitHub rolling release Prerelease-Alpha (never the stable release)",
+    "release_tag": "Prerelease-Alpha",
+    "release_updated_at": "2026-12-25T02:07:09Z",
+    "version_txt": "alpha-500a0d7",
+    "asset": "mihomo-windows-amd64-alpha-500a0d7.zip",
+    "asset_updated_at": "2026-12-25T02:06:53Z",
+    "asset_size": 24828990,
+    "asset_sha256": "89e7b8bbdc8ab55048ff58760c1e103bf4de6b237c353bb83b27fd75bd41f77f",
+    "executable_sha256": "ab71546f8b81cefcc6ed6582e14e9479ea18882a223eac91b9d3bc3891c2b0fc",
+    "version_output": "Mihomo Meta alpha-500a0d7 windows amd64 with go1.26.12 Fri Dec 25 01:55:50 UTC 2026\nUse tags: with_gvisor",
+    "resolved_from": "https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha"
+  },
+  "outputs": {
+    "domains_txt": {
+      "file": "threat-intel-domains.txt",
+      "bytes": 15986082,
+      "sha256": "88355feb1f7331bc8fc62914eec0552c2111155a05ba9656a2d8f3ddfa31e5ab",
+      "lines": 883913
+    },
+    "ips_txt": {
+      "file": "threat-intel-ips.txt",
+      "bytes": 731059,
+      "sha256": "a7f83642681cce3de63e899939d0e3c0689ef3eb19507da8517c8c57e0569ce8",
+      "lines": 51154
+    },
+    "domains_mrs": {
+      "file": "threat-intel-domains.mrs",
+      "bytes": 5759132,
+      "sha256": "051248a0f6c490394200641f608bd3beb1e80303d6242b467fffe21b3bbf491f",
+      "zstd_magic": true,
+      "mrs_magic": true,
+      "behavior_byte": 0,
+      "expected_behavior_byte": 0,
+      "unpacked_bytes": 9912924,
+      "entry_count": 883913
+    },
+    "ips_mrs": {
+      "file": "threat-intel-ips.mrs",
+      "bytes": 118118,
+      "sha256": "aa909d6c9c0377feb93ff455672e47c41e2a23056e2cc8af99b96b2d319a3d20",
+      "zstd_magic": true,
+      "mrs_magic": true,
+      "behavior_byte": 1,
+      "expected_behavior_byte": 1,
+      "unpacked_bytes": 1421502,
+      "entry_count": 51154
+    }
+  },
+  "mihomo_commands": {
+    "domain": [
+      "mihomo.exe",
+      "convert-ruleset",
+      "domain",
+      "text",
+      "<domains.txt>",
+      "<domains.mrs>"
+    ],
+    "ipcidr": [
+      "mihomo.exe",
+      "convert-ruleset",
+      "ipcidr",
+      "text",
+      "<staged plain IPs with /32 or /128>",
+      "<ips.mrs>"
+    ],
+    "ipcidr_note": "mihomo convert-ruleset ipcidr text rejects bare IPs, so the delivered pure-IP text was staged as single-host CIDRs solely for compilation."
+  },
+  "converter_results": {
+    "domain": {
+      "behavior": "domain",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "ipcidr": {
+      "behavior": "ipcidr",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "mihomo_load_test": {
+    "exit_code": 0,
+    "successful": true,
+    "output": [
+      "time=\"2026-12-25T20:52:39.653815700+08:00\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-25T20:52:39.653815700+08:00\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-25T20:52:39.653815700+08:00\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-25T20:52:39.673738200+08:00\" level=info msg=\"Initial configuration complete, total time: 19ms\"",
+      "configuration file C:\\Users\\wuhui\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-cDVBwp\\config.yaml test is successful"
+    ]
+  }
+}

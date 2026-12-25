@@ -1,0 +1,630 @@
+{
+  "built_at": "2026-12-25T12:55:12.663Z",
+  "status": "third pass (final split)",
+  "agtree_version": "5.0.1",
+  "adguard_scriptlets_version": "3.0.1",
+  "scope": "Remaining rules from 86 raw snapshots: top-level host and TIF-class threat rules already delivered are excluded; active !#if branches are evaluated for each target and active !#include targets are recursively expanded (same-snapshot include archive). Newly included rules are candidates and are not removed by appearance.",
+  "include_policy": {
+    "blocked_targets": [
+      "Dandelion Sprout's Website Stretcher.txt"
+    ],
+    "note": "Hard block at the include resolver, independent of the surrounding !#if branch. The current snapshot only contains this include under adguard_app_mac, which is false for all three target profiles, so it was not active; the block prevents it from ever entering a future build through a changed condition."
+  },
+  "owner_policy": {
+    "ubo": "Original uBO syntax; common element-hiding/extended cosmetic; uBO-only network modifiers; explicit cosmetic-switch exceptions paired to both engines.",
+    "adguard": "Network/response rules and AdGuard-native content rules; common network rules; AdGuard HTML filtering and raw JS injection.",
+    "paired": "Network exceptions carrying elemhide/generichide/specifichide/jsinject modifiers are emitted to both sides. $document rules stay in AdGuard; page allowlisting in uBO is handled by uBO trusted-site settings, not emitted into the split list."
+  },
+  "environments": {
+    "uboFirefox": {
+      "name": "uBO / Firefox",
+      "unknown_condition_tokens": [
+        "ext_safari"
+      ],
+      "conditions_seen": 1441,
+      "includes_expanded": 53,
+      "blocked_include_targets_skipped": 0,
+      "include_targets_loaded": 49,
+      "active_rule_lines": 4194336,
+      "owned_rule_occurrences": 363221,
+      "skipped_consumed_top_level": 988972,
+      "duplicate_canonical_occurrences": 173656,
+      "unique_canonical_rules": 189565
+    },
+    "uboChromiumMv2": {
+      "name": "uBO / Chromium MV2",
+      "unknown_condition_tokens": [
+        "ext_safari"
+      ],
+      "conditions_seen": 1441,
+      "includes_expanded": 53,
+      "blocked_include_targets_skipped": 0,
+      "include_targets_loaded": 49,
+      "active_rule_lines": 4194270,
+      "owned_rule_occurrences": 363231,
+      "skipped_consumed_top_level": 988972,
+      "duplicate_canonical_occurrences": 173637,
+      "unique_canonical_rules": 189594
+    },
+    "adguardWindows": {
+      "name": "AdGuard for Windows",
+      "unknown_condition_tokens": [
+        "ext_safari"
+      ],
+      "conditions_seen": 1441,
+      "includes_expanded": 51,
+      "blocked_include_targets_skipped": 0,
+      "include_targets_loaded": 46,
+      "active_rule_lines": 4192722,
+      "owned_rule_occurrences": 3840169,
+      "skipped_consumed_top_level": 988972,
+      "duplicate_canonical_occurrences": 2023647,
+      "unique_canonical_rules": 1816127,
+      "unique_canonical_rules_before_runtime_filter": 1817438,
+      "removed_unresolved_scriptlet_rules": 1311
+    }
+  },
+  "classification": {
+    "cache_size": 2019990,
+    "skipped_comment": 0,
+    "invalid": 2,
+    "ok_owner_ubo": 192843,
+    "ok_owner_ag": 1827145,
+    "paired_rule_texts": 3470
+  },
+  "route_breakdown": [
+    {
+      "key": "ag|Common|NetworkRule",
+      "rules": 1800161
+    },
+    {
+      "key": "ubo|Common|ElementHidingRule",
+      "rules": 150564
+    },
+    {
+      "key": "ubo|UblockOrigin|ScriptletInjectionRule",
+      "rules": 24908
+    },
+    {
+      "key": "ubo|UblockOrigin|CssInjectionRule",
+      "rules": 15657
+    },
+    {
+      "key": "ag|AdGuard|ScriptletInjectionRule",
+      "rules": 12137
+    },
+    {
+      "key": "ag|AdGuard|CssInjectionRule",
+      "rules": 11603
+    },
+    {
+      "key": "ag|AdblockPlus|ScriptletInjectionRule",
+      "rules": 2262
+    },
+    {
+      "key": "ubo|Common|NetworkRule",
+      "rules": 1158
+    },
+    {
+      "key": "ag|AdGuard|JsInjectionRule",
+      "rules": 490
+    },
+    {
+      "key": "ubo|UblockOrigin|HtmlFilteringRule",
+      "rules": 451
+    },
+    {
+      "key": "ag|AdGuard|HtmlFilteringRule",
+      "rules": 426
+    },
+    {
+      "key": "ubo|UblockOrigin|ElementHidingRule",
+      "rules": 105
+    },
+    {
+      "key": "ag|AdblockPlus|CssInjectionRule",
+      "rules": 66
+    }
+  ],
+  "quarantine": {
+    "file": "quarantine.txt",
+    "unique_rule_texts": 1313,
+    "disposition": "Out of scope after round 3: legacy ABP snippet names and 2 agtree-invalid uBO-processual rules remain audit-only. Do not load quarantine.txt. No further coverage chase.",
+    "agtree_invalid": 2,
+    "adguard_unresolved_scriptlet": 1311,
+    "by_reason": [
+      [
+        "adguard_unresolved_scriptlet",
+        1311
+      ],
+      [
+        "invalid_agtree",
+        2
+      ]
+    ],
+    "unresolved_scriptlet_names": [
+      {
+        "name": "abp-hide-if-matches-xpath",
+        "rules": 464
+      },
+      {
+        "name": "abp-replace-fetch-response",
+        "rules": 209
+      },
+      {
+        "name": "abp-json-override",
+        "rules": 159
+      },
+      {
+        "name": "abp-prevent-element-src-loading",
+        "rules": 75
+      },
+      {
+        "name": "abp-replace-argument",
+        "rules": 67
+      },
+      {
+        "name": "abp-replace-outbound-value",
+        "rules": 64
+      },
+      {
+        "name": "abp-hide-if-contains",
+        "rules": 50
+      },
+      {
+        "name": "abp-hide-if-contains-visible-text",
+        "rules": 41
+      },
+      {
+        "name": "abp-prevent-window-open",
+        "rules": 30
+      },
+      {
+        "name": "abp-timer-override",
+        "rules": 28
+      },
+      {
+        "name": "abp-event-override",
+        "rules": 27
+      },
+      {
+        "name": "abp-simulate-mouse-event",
+        "rules": 18
+      },
+      {
+        "name": "abp-blob-override",
+        "rules": 13
+      },
+      {
+        "name": "abp-race",
+        "rules": 12
+      },
+      {
+        "name": "abp-abort-on-iframe-property-read",
+        "rules": 11
+      },
+      {
+        "name": "abp-replace-xhr-response",
+        "rules": 10
+      },
+      {
+        "name": "abp-hide-if-contains-and-matches-style",
+        "rules": 6
+      },
+      {
+        "name": "abp-hide-if-canvas-contains",
+        "rules": 6
+      },
+      {
+        "name": "abp-skip-video",
+        "rules": 5
+      },
+      {
+        "name": "abp-tmp-empty-gam-response",
+        "rules": 3
+      },
+      {
+        "name": "abp-hide-if-shadow-contains",
+        "rules": 3
+      },
+      {
+        "name": "abp-hide-if-has-and-matches-style",
+        "rules": 3
+      },
+      {
+        "name": "abp-array-override",
+        "rules": 2
+      },
+      {
+        "name": "abp-abort-on-iframe-property-write",
+        "rules": 1
+      },
+      {
+        "name": "abp-tmp-cover-ads",
+        "rules": 1
+      },
+      {
+        "name": "abp-map-override",
+        "rules": 1
+      },
+      {
+        "name": "abp-use-blob",
+        "rules": 1
+      },
+      {
+        "name": "ubo-trusted-replace-argument",
+        "rules": 1
+      }
+    ],
+    "samples": [
+      {
+        "raw": "youtube.com,~m.youtube.com##:not(:matches-path(/watch)):not(:matches-path(/embed)) #movie_player video:remove()",
+        "origin": "104:354",
+        "reason": "invalid_agtree",
+        "error": "uBO modifier ':matches-path(...)' cannot be used more than once"
+      },
+      {
+        "raw": "youtube.com,~m.youtube.com##:not(:matches-path(/watch)):not(:matches-path(/embed)) ytd-miniplayer:remove()",
+        "origin": "104:355",
+        "reason": "invalid_agtree",
+        "error": "uBO modifier ':matches-path(...)' cannot be used more than once"
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:18",
+        "raw": "topcinema.*#%#//scriptlet('abp-hide-if-matches-xpath', './/div[(@style=\"position: fixed; inset: 0px; z-index: 2147483647; pointer-events: auto;\") or (@class and starts-with(@style, \"pointer-events: none; position: absolute; top: 0px; left: 0px; width:\"))]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:40",
+        "raw": "ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com#%#//scriptlet('abp-hide-if-contains', '广告', '.c-container', '.f13 > .m')",
+        "missing_names": [
+          "abp-hide-if-contains"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:40",
+        "raw": "ipv6.baidu.com,www.baidu.com,www1.baidu.com,xueshu.baidu.com#%#//scriptlet('abp-hide-if-contains', '广告', '#content_right>[class]', 'span[data-tuiguang]')",
+        "missing_names": [
+          "abp-hide-if-contains"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:42",
+        "raw": "baidu.com#%#//scriptlet('abp-hide-if-contains', '广告', '#content_right>div', '.ec-tuiguang')",
+        "missing_names": [
+          "abp-hide-if-contains"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:43",
+        "raw": "baidu.com#%#//scriptlet('abp-hide-if-contains', '广告', '#content_left>div', '.ec-tuiguang')",
+        "missing_names": [
+          "abp-hide-if-contains"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:47",
+        "raw": "cn.bing.com#%#//scriptlet('abp-hide-if-contains', '360', '#b_results>li', '.b_adProvider')",
+        "missing_names": [
+          "abp-hide-if-contains"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:52",
+        "raw": "169bbs.com#%#//scriptlet('abp-hide-if-matches-xpath', './/img[@style]/parent::a[contains(@href,\"ads\")]/ancestor::div[1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:54",
+        "raw": "ping0.cc#%#//scriptlet('abp-hide-if-matches-xpath', './/span[@class=\"tipad\"]/following::img/parent::a[@rel][@target=\"_blank\"]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:57",
+        "raw": "tr1098.top#%#//scriptlet('abp-hide-if-matches-xpath', '//a[contains(@href,\"/traffic/go?\")]/ancestor::div[contains(@class,\"banner-slot\")][1] | //div[@id=\"ads-tubiao\"]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:57",
+        "raw": "tr1098.top#%#//scriptlet('abp-hide-if-matches-xpath', '//section[contains(@class,\"footer-partners\")]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:86",
+        "raw": "iprima.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//p[@class=\"appendix\"][text()=\"Reklama\"]/parent::section[contains(@class,\"position\")][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:197",
+        "raw": "seznamzpravy.cz#%#//scriptlet('abp-hide-if-contains-visible-text', '/Rek̃lama/', 'div[class*=\"g_bd\"]')",
+        "missing_names": [
+          "abp-hide-if-contains-visible-text"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:290",
+        "raw": "horoskopy.cz,seznamzpravy.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//iframe[@src][@id]/parent::div[@class]/ancestor-or-self::div[@class][1][not(starts-with(@class,\"twitter\"))]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:291",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', './/div[@class][@style]/ancestor-or-self::div[@*=\"RENDERED\" or @*=\"INITIALIZED\" or @*=\"mol-advert\"]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:292",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[@data-advert=\"sticky-container\"]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:293",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//span[text()]/ancestor::a[contains(@href,\"ad-info\")][@target]/ancestor-or-self::article[not(@role)]/parent::div[1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:294",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[@*=\"mol-advert-content\"]/ancestor::div[@class][contains(@style,\"max-width:\")]/parent::div[1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:295",
+        "raw": "novinky.cz#%#//scriptlet('abp-replace-xhr-response', '/\\{[^}]*\"adFormat\"[^}]*\\}/g', '{}', 'requestId')",
+        "missing_names": [
+          "abp-replace-xhr-response"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:295",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//article[@*[starts-with(name(), \"data-\")] = \"advert-item\"]/parent::div[1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:297",
+        "raw": "seznamzpravy.cz,sport.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[@class]/div[@*=\"mol-advert\"]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:298",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//iframe[@sandbox][contains(@style, \"width: 100%\")]/ancestor::div[@*[starts-with(name(), \"data-\") and contains(name(), \"advert\")]]/parent::div[1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:299",
+        "raw": "novinky.cz#%#//scriptlet('abp-abort-on-iframe-property-write', 'postMessage')",
+        "missing_names": [
+          "abp-abort-on-iframe-property-write"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:299",
+        "raw": "novinky.cz#%#//scriptlet('abp-abort-on-iframe-property-read', 'addEventListener')",
+        "missing_names": [
+          "abp-abort-on-iframe-property-read"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:301",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[./article/a/div[./img] and ./article/div/a[@rel=\"nofollow noopener\"]/span]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:302",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//a[contains(@href, \"/ad-info\")]/ancestor::div[a[contains(@class,\"mol-advert__ad-info-link\")]][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:303",
+        "raw": "novinky.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//*[@id=\"szn-clanky\"]//div[starts-with(@id,\"sznssp-\")]/../../../..')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:305",
+        "raw": "prozeny.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[@data-advert=\"sticky-container\"]//div[@*[starts-with(name(), \"data-\")]]/ancestor-or-self::div[@data-advert=\"sticky-container\"]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:305",
+        "raw": "prozeny.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[contains(@class,\"tpl-royalty\")]/div/div[@*[starts-with(name(), \"data-\")]]/div[@class][div[contains(@class,\"ogm-advert-static\")]]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:306",
+        "raw": "super.cz#%#//scriptlet('abp-json-override', 'ads', 'emptyArray')",
+        "missing_names": [
+          "abp-json-override"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:307",
+        "raw": "super.cz#%#//scriptlet('abp-replace-fetch-response', '/[^]+/', '<?xml version=\"1.0\" encoding=\"UTF-8\"?><VAST version=\"4.0\"></VAST>', 'ssp.seznam.cz')",
+        "missing_names": [
+          "abp-replace-fetch-response"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:347",
+        "raw": "www.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//a[contains(@href,\"ad-buttonem\")]/ancestor::div[@data-draggable-target-id][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:348",
+        "raw": "www.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//a[@href][@target=\"_blank\"][contains(@class,\"atm-link\")][text()]/ancestor-or-self::div[contains(@class,\"mol-json-ssp-advert\")]/ancestor-or-self::div[contains(@class,\"mol-content-card\")][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:349",
+        "raw": "www.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[@class=\"mol-json-carousel-advert__carousel\"]/ancestor-or-self::div[contains(@class,\"mol-content-card\")][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:350",
+        "raw": "www.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', '//div[contains(@class,\"overflow-hidden\")]/preceding::a[text()][@target=\"_blank\"][@rel=\"noopener\"]/ancestor::div[contains(@style,\"flex\") and contains (@style,\"1800px\")][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:351",
+        "raw": "search.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', './/div/h3[contains(@class,\"bd037d\")]/a[@data-dot-data]/ancestor::div[@data-e-b-n]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:352",
+        "raw": "search.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', './/picture[@class]/img[contains(@src,\"https://d25-a.sdn.cz\")]/ancestor::div[contains(@style,\"margin-left:\")]/ancestor::div[@data-dot-data]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:353",
+        "raw": "search.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', './/picture[@class]/img[contains(@src,\"https://d25-a.sdn.cz\")]/ancestor::div[contains(@class,\"SuperCarousel\")]/ancestor::div[@data-e-b-n]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      },
+      {
+        "reason": "adguard_unresolved_scriptlet",
+        "origin": "5:354",
+        "raw": "search.seznam.cz#%#//scriptlet('abp-hide-if-matches-xpath', './/picture[@class]/img[contains(@src,\"https://d25-a.sdn.cz\")]/ancestor::div[@data-e-b-n][@data-n-id]/parent::div[@class][1]')",
+        "missing_names": [
+          "abp-hide-if-matches-xpath"
+        ]
+      }
+    ]
+  },
+  "second_pass": {
+    "runtime": "@adguard/scriptlets 3.0.1 getScriptletFunction()",
+    "removed_from_adguard": 1311,
+    "distinct_unresolved_names": 28,
+    "reason": "agtree accepted the #%#//scriptlet(...) syntax but the generated scriptlet name is absent from the real AdGuard scriptlet runtime; rules are quarantined rather than emitted as usable."
+  },
+  "third_pass": {
+    "decision": "Do not chase the quarantined legacy ABP snippet rules; keep them audit-only. uBO validation relies on agtree; AdGuard runtime-name check stays clean for emitted rules.",
+    "rule_outputs_changed_from_second_pass": false
+  },
+  "conversion_errors": [],
+  "ubo_split": {
+    "common_rules": 189238,
+    "firefox_only_rules": 327,
+    "chromium_only_rules": 356,
+    "conditional_blocks": [
+      "!#if env_firefox",
+      "!#if env_chromium"
+    ]
+  },
+  "outputs": {
+    "ubo": {
+      "file": "ubo.txt",
+      "bytes": 13508149,
+      "sha256": "64e1388b73f059723eb78c192ce194ba04602aebccac999f247d257379972730",
+      "lines": 189930,
+      "rule_lines": 189921,
+      "header_lines": 5,
+      "condition_lines": 4
+    },
+    "adguard_windows": {
+      "file": "adguard-windows.txt",
+      "bytes": 51643203,
+      "sha256": "3fd2e2493f7276957e76c6ee19caf2994a1f5676432e5fcd45854b9d6733410d",
+      "lines": 1816132,
+      "rule_lines": 1816127,
+      "header_lines": 5
+    }
+  },
+  "provenance": {
+    "file": "provenance.tsv.gz",
+    "bytes": 23559040,
+    "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
+    "note": "first occurrence only"
+  },
+  "caveats": [
+    "Third pass: the 1,313-quarantine bucket is out of scope and audit-only; the two rule files are unchanged from the second pass. uBO is accepted by agtree; AdGuard emitted scriptlet names resolve in runtime.",
+    "Only the 86 raw top-level host and TIF threat rule occurrences are excluded; include-added rules are retained as new candidates.",
+    "Rule ownership is intentionally coarse: original syntax + common cosmetic / uBO-only network modifiers. Some conversions and semantic equivalence were not exhaustively validated.",
+    "$document is not mirrored to uBO by design: $document blocking belongs to AdGuard network filtering, while page-level allowlisting in uBO uses its simpler trusted-site mechanism. This is a management boundary, not a missing split rule; AdGuard page exceptions do not auto-disable uBO cosmetics unless the site is allowed in uBO too.",
+    "uBO source file carries one Firefox-only conditional block for all FF-only rules, mainly ##^ HTML filtering."
+  ]
+}

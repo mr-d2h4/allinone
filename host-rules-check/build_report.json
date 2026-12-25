@@ -1,0 +1,1115 @@
+{
+  "generated_at": "2026-12-25T12:52:17.121Z",
+  "tool": "@adguard/hostlist-compiler",
+  "version": "3.0.0",
+  "output": {
+    "header_lines": 6,
+    "rule_lines": 39786,
+    "distinct_rules": 39786,
+    "duplicates_in_output": 0,
+    "uppercase_rules": 0,
+    "invalid_rule_lines": 0,
+    "invalid_rule_examples": [],
+    "bytes": 848510,
+    "sha256": "56264509e69a42302c9e2a99561834db277476b39a20ac1dfba64f5b1cf9ad5f",
+    "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
+  },
+  "raw_snapshots_scanned": 86,
+  "raw_sources_with_host_rules": 16,
+  "inputs_passed_to_compiler": 16,
+  "input_scope": "hosts mapping lines and single bare hostname lines only; hostnames lowercased before compilation",
+  "normalization": {
+    "hostname_occurrences_lowercased": 54,
+    "distinct_hostnames_lowercased": 54,
+    "lowercased_hostname_examples": [
+      "tour.sweetdiscreet.com",
+      "itc.insighttrailco.com",
+      "auspolice.com",
+      "brapolice.com",
+      "compolice.com",
+      "compolice.net",
+      "cyppolice.com",
+      "egypolice.com",
+      "ethpolice.com",
+      "geopolice.com"
+    ],
+    "bare_hostname_category_comments_removed": 15561,
+    "note": "Lowercasing is required for generated host-level network rules to match lowercase URL hostnames. The bare-hostname category comments are not part of the hostname."
+  },
+  "sources": [
+    {
+      "seq": 3,
+      "raw_file": "seq-003.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 14,
+      "normalized_lines": 14,
+      "normalized_file": "host-rules-check\\normalized\\seq-003.hosts.txt"
+    },
+    {
+      "seq": 7,
+      "raw_file": "seq-007.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-007.hosts.txt"
+    },
+    {
+      "seq": 11,
+      "raw_file": "seq-011.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-011.hosts.txt"
+    },
+    {
+      "seq": 14,
+      "raw_file": "seq-014.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 352,
+      "normalized_lines": 352,
+      "normalized_file": "host-rules-check\\normalized\\seq-014.hosts.txt"
+    },
+    {
+      "seq": 15,
+      "raw_file": "seq-015.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 15209,
+      "normalized_lines": 15209,
+      "normalized_file": "host-rules-check\\normalized\\seq-015.hosts.txt"
+    },
+    {
+      "seq": 21,
+      "raw_file": "seq-021.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 78,
+      "normalized_lines": 78,
+      "normalized_file": "host-rules-check\\normalized\\seq-021.hosts.txt"
+    },
+    {
+      "seq": 22,
+      "raw_file": "seq-022.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 15303,
+      "normalized_lines": 15303,
+      "normalized_file": "host-rules-check\\normalized\\seq-022.hosts.txt"
+    },
+    {
+      "seq": 25,
+      "raw_file": "seq-025.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-025.hosts.txt"
+    },
+    {
+      "seq": 26,
+      "raw_file": "seq-026.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-026.hosts.txt"
+    },
+    {
+      "seq": 70,
+      "raw_file": "seq-070.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 27,
+      "normalized_lines": 27,
+      "normalized_file": "host-rules-check\\normalized\\seq-070.hosts.txt"
+    },
+    {
+      "seq": 71,
+      "raw_file": "seq-071.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 76,
+      "normalized_lines": 76,
+      "normalized_file": "host-rules-check\\normalized\\seq-071.hosts.txt"
+    },
+    {
+      "seq": 95,
+      "raw_file": "seq-095.txt",
+      "hosts_mapping_lines": 347,
+      "hosts_hostname_occurrences": 347,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 347,
+      "normalized_file": "host-rules-check\\normalized\\seq-095.hosts.txt"
+    },
+    {
+      "seq": 105,
+      "raw_file": "seq-105.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 4,
+      "normalized_lines": 4,
+      "normalized_file": "host-rules-check\\normalized\\seq-105.hosts.txt"
+    },
+    {
+      "seq": 106,
+      "raw_file": "seq-106.txt",
+      "hosts_mapping_lines": 13129,
+      "hosts_hostname_occurrences": 13130,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 13129,
+      "normalized_file": "host-rules-check\\normalized\\seq-106.hosts.txt"
+    },
+    {
+      "seq": 111,
+      "raw_file": "seq-111.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-111.hosts.txt"
+    },
+    {
+      "seq": 112,
+      "raw_file": "seq-112.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-112.hosts.txt"
+    }
+  ],
+  "all_sources": [
+    {
+      "seq": 1,
+      "raw_file": "seq-001.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 2,
+      "raw_file": "seq-002.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 3,
+      "raw_file": "seq-003.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 14,
+      "normalized_lines": 14,
+      "normalized_file": "host-rules-check\\normalized\\seq-003.hosts.txt"
+    },
+    {
+      "seq": 5,
+      "raw_file": "seq-005.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 6,
+      "raw_file": "seq-006.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 7,
+      "raw_file": "seq-007.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-007.hosts.txt"
+    },
+    {
+      "seq": 8,
+      "raw_file": "seq-008.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 9,
+      "raw_file": "seq-009.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 10,
+      "raw_file": "seq-010.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 11,
+      "raw_file": "seq-011.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-011.hosts.txt"
+    },
+    {
+      "seq": 12,
+      "raw_file": "seq-012.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 13,
+      "raw_file": "seq-013.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 14,
+      "raw_file": "seq-014.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 352,
+      "normalized_lines": 352,
+      "normalized_file": "host-rules-check\\normalized\\seq-014.hosts.txt"
+    },
+    {
+      "seq": 15,
+      "raw_file": "seq-015.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 15209,
+      "normalized_lines": 15209,
+      "normalized_file": "host-rules-check\\normalized\\seq-015.hosts.txt"
+    },
+    {
+      "seq": 18,
+      "raw_file": "seq-018.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 21,
+      "raw_file": "seq-021.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 78,
+      "normalized_lines": 78,
+      "normalized_file": "host-rules-check\\normalized\\seq-021.hosts.txt"
+    },
+    {
+      "seq": 22,
+      "raw_file": "seq-022.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 15303,
+      "normalized_lines": 15303,
+      "normalized_file": "host-rules-check\\normalized\\seq-022.hosts.txt"
+    },
+    {
+      "seq": 23,
+      "raw_file": "seq-023.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 24,
+      "raw_file": "seq-024.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 25,
+      "raw_file": "seq-025.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-025.hosts.txt"
+    },
+    {
+      "seq": 26,
+      "raw_file": "seq-026.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-026.hosts.txt"
+    },
+    {
+      "seq": 27,
+      "raw_file": "seq-027.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 28,
+      "raw_file": "seq-028.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 30,
+      "raw_file": "seq-030.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 31,
+      "raw_file": "seq-031.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 34,
+      "raw_file": "seq-034.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 35,
+      "raw_file": "seq-035.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 37,
+      "raw_file": "seq-037.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 41,
+      "raw_file": "seq-041.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 45,
+      "raw_file": "seq-045.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 46,
+      "raw_file": "seq-046.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 47,
+      "raw_file": "seq-047.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 48,
+      "raw_file": "seq-048.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 51,
+      "raw_file": "seq-051.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 58,
+      "raw_file": "seq-058.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 59,
+      "raw_file": "seq-059.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 61,
+      "raw_file": "seq-061.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 63,
+      "raw_file": "seq-063.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 64,
+      "raw_file": "seq-064.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 65,
+      "raw_file": "seq-065.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 66,
+      "raw_file": "seq-066.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 67,
+      "raw_file": "seq-067.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 68,
+      "raw_file": "seq-068.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 70,
+      "raw_file": "seq-070.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 27,
+      "normalized_lines": 27,
+      "normalized_file": "host-rules-check\\normalized\\seq-070.hosts.txt"
+    },
+    {
+      "seq": 71,
+      "raw_file": "seq-071.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 76,
+      "normalized_lines": 76,
+      "normalized_file": "host-rules-check\\normalized\\seq-071.hosts.txt"
+    },
+    {
+      "seq": 74,
+      "raw_file": "seq-074.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 75,
+      "raw_file": "seq-075.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 76,
+      "raw_file": "seq-076.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 78,
+      "raw_file": "seq-078.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 79,
+      "raw_file": "seq-079.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 80,
+      "raw_file": "seq-080.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 81,
+      "raw_file": "seq-081.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 83,
+      "raw_file": "seq-083.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 84,
+      "raw_file": "seq-084.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 85,
+      "raw_file": "seq-085.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 86,
+      "raw_file": "seq-086.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 87,
+      "raw_file": "seq-087.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 88,
+      "raw_file": "seq-088.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 89,
+      "raw_file": "seq-089.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 90,
+      "raw_file": "seq-090.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 91,
+      "raw_file": "seq-091.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 92,
+      "raw_file": "seq-092.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 93,
+      "raw_file": "seq-093.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 94,
+      "raw_file": "seq-094.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 95,
+      "raw_file": "seq-095.txt",
+      "hosts_mapping_lines": 347,
+      "hosts_hostname_occurrences": 347,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 347,
+      "normalized_file": "host-rules-check\\normalized\\seq-095.hosts.txt"
+    },
+    {
+      "seq": 96,
+      "raw_file": "seq-096.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 97,
+      "raw_file": "seq-097.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 98,
+      "raw_file": "seq-098.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 99,
+      "raw_file": "seq-099.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 100,
+      "raw_file": "seq-100.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 101,
+      "raw_file": "seq-101.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 102,
+      "raw_file": "seq-102.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 103,
+      "raw_file": "seq-103.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 104,
+      "raw_file": "seq-104.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 105,
+      "raw_file": "seq-105.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 4,
+      "normalized_lines": 4,
+      "normalized_file": "host-rules-check\\normalized\\seq-105.hosts.txt"
+    },
+    {
+      "seq": 106,
+      "raw_file": "seq-106.txt",
+      "hosts_mapping_lines": 13129,
+      "hosts_hostname_occurrences": 13130,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 13129,
+      "normalized_file": "host-rules-check\\normalized\\seq-106.hosts.txt"
+    },
+    {
+      "seq": 107,
+      "raw_file": "seq-107.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 108,
+      "raw_file": "seq-108.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 109,
+      "raw_file": "seq-109.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 110,
+      "raw_file": "seq-110.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 111,
+      "raw_file": "seq-111.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-111.hosts.txt"
+    },
+    {
+      "seq": 112,
+      "raw_file": "seq-112.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 1,
+      "normalized_lines": 1,
+      "normalized_file": "host-rules-check\\normalized\\seq-112.hosts.txt"
+    },
+    {
+      "seq": 113,
+      "raw_file": "seq-113.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 114,
+      "raw_file": "seq-114.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 118,
+      "raw_file": "seq-118.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    },
+    {
+      "seq": 119,
+      "raw_file": "seq-119.handover-derived.txt",
+      "hosts_mapping_lines": 0,
+      "hosts_hostname_occurrences": 0,
+      "bare_hostname_lines": 0,
+      "normalized_lines": 0
+    }
+  ],
+  "totals": {
+    "hosts_mapping_lines": 13476,
+    "hosts_hostname_occurrences": 13477,
+    "bare_hostname_lines": 31069,
+    "host_rule_line_occurrences": 44545,
+    "hostname_occurrences": 44546,
+    "unique_hostnames": 44202,
+    "normalized_input_lines": 44545
+  },
+  "compiler_summary": [
+    "i Original length is 14",
+    "i Original length is 1",
+    "i Original length is 1",
+    "i Original length is 352",
+    "i Original length is 15209",
+    "i Original length is 78",
+    "i Original length is 15303",
+    "i Original length is 1",
+    "i Original length is 1",
+    "i Original length is 27",
+    "i Original length is 76",
+    "i Original length is 347",
+    "i Original length is 4",
+    "i Original length is 13129",
+    "i Original length is 1",
+    "i Original length is 1",
+    "i Lines trimmed.",
+    "i Removed 48 comments",
+    "i The list was compressed from 44545 to 39799",
+    "i Deduplication removed 0 rules",
+    "i Final newline inserted",
+    "i Final length of the list is 39793"
+  ],
+  "reconciliation": {
+    "unique_hostnames": 44202,
+    "unique_hostnames_present_as_exact_rules": 39786,
+    "unique_hostnames_covered_by_an_output_ancestor": 4403,
+    "unique_hostnames_not_covered_by_output": 13,
+    "examples_covered_by_ancestor": [
+      "ads.superawesome.tv",
+      "appmetrica.webvisor.com",
+      "bronrt.stsdk.vivo.com.cn",
+      "brort.stsdk.vivo.com.cn",
+      "brpnrt.stsdk.vivo.com.cn",
+      "hit.gemius.pl",
+      "logger.virgul.com",
+      "startup.mobile.webvisor.com",
+      "2011.goaserv.com",
+      "adk-static.affinity.net",
+      "admin.exoclick.com",
+      "advertisers.revenuehits.com",
+      "api.aqua-adserver.com",
+      "avvocati.goaserv.com",
+      "baijialebishengfazhichangjiangma.goaserv.com"
+    ],
+    "names_not_covered_by_output": [
+      "net.ar",
+      "localhost",
+      "broadcasthost",
+      "local",
+      "ip6-localhost",
+      "ip6-loopback",
+      "ip6-localnet",
+      "ip6-mcastprefix",
+      "ip6-allnodes",
+      "ip6-allrouters",
+      "ip6-allhosts",
+      "dig",
+      "wpad"
+    ],
+    "names_not_covered_by_output_details": [
+      {
+        "hostname": "net.ar",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 15,
+            "line": 13363,
+            "kind": "bare"
+          }
+        ]
+      },
+      {
+        "hostname": "localhost",
+        "occurrences": 2,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 72,
+            "kind": "hosts"
+          },
+          {
+            "seq": 106,
+            "line": 75,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "broadcasthost",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 74,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "local",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 76,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-localhost",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 77,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-loopback",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 77,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-localnet",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 78,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-mcastprefix",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 79,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-allnodes",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 80,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-allrouters",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 81,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "ip6-allhosts",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 82,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "dig",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 1913,
+            "kind": "hosts"
+          }
+        ]
+      },
+      {
+        "hostname": "wpad",
+        "occurrences": 1,
+        "sources": [
+          {
+            "seq": 106,
+            "line": 3309,
+            "kind": "hosts"
+          }
+        ]
+      }
+    ],
+    "lost_under_non_output_candidate_ancestor": [],
+    "unexpected_output_rules": [],
+    "note": "A hosts mapping is exact-host only, whereas ||domain^ also covers subdomains. The official Compress step therefore folds descendant entries under a retained ancestor."
+  }
+}

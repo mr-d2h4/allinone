@@ -1,0 +1,733 @@
+! Title: Web Annoyances Ultralist - Ad Placeholder Filters
+! Checksum: 3Zj-1XWg7dKTGXBX9iTCTA
+! Last modified: 2026-12-07 06:02 UTC
+! Version: 202612070602
+! Last modified: 2026-12-07 06:02 UTC
+! Expires: 2 Days (Update Frequency)
+! Description: Web Annoyances Ultralist Sublist for empty advertising placeholders.
+! Homepage: https://github.com/LanikSJ/webannoyances
+! Forum: https://forums.lanik.us
+! Issues: https://github.com/LanikSJ/webannoyances/issues
+! License: https://creativecommons.org/licenses/by-sa/4.0
+! Copyright: © 2016-2024 by yourduskquibbles and LanikSJ
+! Works Best With: uBlock Origin or AdGuard
+! Start Web Annoyances Ultralist - Ad Placeholder Filters
+100percentfedup.com##.tpd-box-ad-d
+11alive.com,12news.com,12newsnow.com,13newsnow.com,13wmaz.com,760kfmb.com,9news.com,abc10.com,cbs19.tv,cbs8.com,firstcoastnews.com,fox15abilene.com,kagstv.com,kare11.com,kcentv.com,kens5.com,kfmbfm.com,kgw.com,khou.com,kiiitv.com,king5.com,krem.com,ksdk.com,ktvb.com,kvue.com,myatltv.com,myfoxzone.com,newscentermaine.com,thecwsandiego.com,thv11.com,tucsonnewsnow.com,wbir.com,wcnc.com,wfaa.com,wfmynews2.com,wgrz.com,whas11.com,wkyc.com,wltx.com,wnep.com,wtsp.com,wusa9.com,wwltv.com,wzzm13.com##.ad, .desktop-header__ad
+123movieslegal.com##.bottom-0.fixed, .top-0.fixed
+13wham.com,abc22now.com,abc3340.com,abc45.com,abc6onyourside.com,abc7amarillo.com,abcnews4.com,abcstlouis.com,azteca48.com,bakersfieldnow.com,cbs12.com,cbs2iowa.com,cbs4local.com,cbs6albany.com,cbsaustin.com,chattanoogacw.com,cnycentral.com,cw14online.com,cw15kxvo.com,cw18milwaukee.com,cw23tv.com,cw34.com,cw35.com,cw58.tv,cw7michigan.com,cwalbany.com,cwbaltimore.com,cwcentralpa.com,cwcincinnati.com,cwcolumbus.com,cwlasvegas.com,cwokc.com,cwrochester.com,cwtreasurevalley.com,fox11online.com,fox17.com,fox23maine.com,fox28media.com,fox38corpuschristi.com,fox42kptm.com,fox45now.com,fox47.com,fox4beaumont.com,fox56.com,foxbaltimore.com,foxchattanooga.com,foxillinois.com,foxkansas.com,foxlexington.com,foxnebraska.com,foxreno.com,foxrichmond.com,foxrochester.com,foxsanantonio.com,idahonews.com,katu.com,katv.com,kbsi23.com,kcby.com,kdsm17.com,keprtv.com,kfdm.com,kfoxtv.com,khqa.com,kimatv.com,klewtv.com,kmph.com,kmyu.tv,komonews.com,kpic.com,krcgtv.com,krcrtv.com,ktul.com,ktvl.com,ktvo.com,ktxs.com,kunptv.com,kunwtv.com,kutv.com,kval.com,local12.com,local21news.com,my15wtcn.com,my40.tv,my48.tv,mycbs4.com,myfox28columbus.com,mynbc15.com,mynews4.com,myrdctv.com,mytv30web.com,mytvbuffalo.com,mytvdayton.com,mytvrichmond.com,mytvwichita.com,mytvz.com,mywdka.com,nbc16.com,nbc24.com,nbc25news.com,nbcmontana.com,nebraska.tv,news3lv.com,news4sanantonio.com,newschannel20.com,newschannel9.com,okcfox.com,raleighcw.com,siouxlandnews.com,southernoregoncw.com,star64.tv,telemundoaustin.com,thecw46.com,thecwtc.com,turnto10.com,univisionseattle.com,upnorthlive.com,utv44.com,valleycentral.com,wabm68.com,wach.com,wchstv.com,wcti12.com,wcyb.com,weartv.com,wfgxtv.com,wfxl.com,wgme.com,wgxa.tv,wjactv.com,wjla.com,wlos.com,wpde.com,wpgh53.com,wsbt.com,wset.com,wsmh.com,wtov9.com,wtto21.com,wtwc40.com,wutv29.com,wvah.com,wwmt.com##.Display_displayAd__FdpK, .index_Block300__10Aj.index_displayAd__2OZ-, .index_adBeforeContent__j4lF, .index_displayAd__2OZ-, .index_taboola__3WAE
+1688.com###beginnnerBottomPromoteContain
+1843magazine.com##.dfp-tag-wrapper
+19fortyfive.com##.qc-cmp2-container
+247sports.com##.article-list__list-item--ad, .GamblingPartnerAd
+4029tv.com,kcci.com,kcra.com,ketv.com,kmbc.com,koat.com,koco.com,ksbw.com,mynbc5.com,wapt.com,wbaltv.com,wcvb.com,wdsu.com,wesh.com,wgal.com,wisn.com,wjcl.com,wlky.com,wlwt.com,wmtw.com,wmur.com,wpbf.com,wtae.com,wvtm13.com,wxii12.com,wyff4.com##.ad-rectangle
+6abc.com,abc11.com,abc13.com,abc30.com,abc7.com,abc7chicago.com,abc7news.com,abc7ny.com##.ad
+6stream.xyz,bilasport.net###bmc-wbtn
+7news.com.au##.ad-leaderboard-billboard-one, .ad-no-notice.hide-print
+8newsnow.com,abc27.com,abc4.com,arklatexhomepage.com,bigcountryhomepage.com,binghamtonhomepage.com,brproud.com,carolinascw.com,cbs17.com,cbs42.com,cbs4indy.com,cenlanow.com,centexproud.com,centralillinoisproud.com,ciproud.com,cnyhomepage.com,conchovalleyhomepage.com,counton2.com,cw23.com,cw33.com,cw39.com,cwarkansas.com,daytonscw.com,dothanfirst.com,easttexasmatters.com,everythinglubbock.com,fourstateshomepage.com,fox13now.com,fox16.com,fox17online.com,fox21news.com,fox23albany.com,fox2now.com,fox40.com,fox43.com,fox44news.com,fox46.com,fox4kc.com,fox59.com,fox5sandiego.com,fox61.com,fox6now.com,fox8.com,foxprovidence.com,gulfcoastcw.com,informnny.com,kark.com,kbvotv.com,kdvr.com,keloland.com,kfor.com,kget.com,khon2.com,klfy.com,koin.com,krdb.com,kron4.com,krqe.com,ksn.com,ksnt.com,ktla.com,ktsm.com,kveo.com,kwbq.com,kxan.com,kxnet.com,lasvegasnow.com,localdvm.com,localmemphis.com,localsyr.com,myarklamiss.com,mychamplainvalley.com,myfox8.com,myhighplains.com,mypanhandle.com,mystateline.com,mytwintiers.com,mywabashvalley.com,nbc4i.com,news10.com,nwahomepage.com,ourquadcities.com,ozarksfirst.com,pahomepage.com,phl17.com,rochesterfirst.com,rocketcitynow.com,siouxlandproud.com,texomashomepage.com,tristatehomepage.com,upmatters.com,virginiafirst.com,wane.com,wate.com,wavy.com,wboy.com,wbtw.com,wcia.com,wdtn.com,wearecentralpa.com,wearegreenbay.com,weareiowa.com,westernslopenow.com,wfla.com,wfxrtv.com,wgno.com,wgntv.com,whlt.com,wiproud.com,wishtv.com,wivb.com,wjbf.com,wjhl.com,wjtv.com,wkbn.com,wkrg.com,wkrn.com,wlaj.com,wlns.com,wnct.com,wndytv.com,woodtv.com,wowktv.com,wpri.com,wrbl.com,wric.com,wsav.com,wsavcw.com,wsfltv.com,wspa.com,wtnh.com,wtrf.com,wvnstv.com,wwlp.com,wytv.com,yourbasin.com,yourbigsky.com,yourcentralvalley.com,yourerie.com,yourphx.com##.station-promo
+97x.com,arcadesushi.com,comicsalliance.com,diffuser.fm,guyspeed.com,loudwire.com,noisecreep.com,popcrush.com,screencrush.com,tasteofcountry.com,theboombox.com,theboot.com,thefw.com,ultimateclassicrock.com,wbckfm.com,xxlmag.com###widget_third_party_content-4
+9gag.com###jsid-featured-sidebar-tail
+aarp.org##.aarpe-ad-wrapper, .section.parbase.textimage hr, .section.referenceContent
+abc15.com,abcactionnews.com,fox47news.com,kivitv.com,kjrh.com,kshb.com,nbc26.com,news5cleveland.com,newschannel5.com,thedenverchannel.com,theindychannel.com,tmj4.com,turnto23.com,tv20detroit.com,wcpo.com,wkbw.com,wmar2news.com,wptv.com,wxyz.com##.sal--wrapper
+abcnews.go.com##.ad-300, .ad-slot, [class^="StoryPage__ad"]
+abqjournal.com###story-bottom-ad
+accmag.com,amusingplanet.com,apkmos.com,appleinsider.com,auctiva.com,bluedotdaily.com,bnonews.com,expressnewsline.com,fortressofsolitude.co.za,freedomoutpost.com,geeky-gadgets.com,gopusa.com,investmentwatchblog.com,lawfareblog.com,lifeaspire.com,maketecheasier.com,mapio.net,meh.com,modernreaders.com,newspunch.com,palmerreport.com,politicususa.com,spectator.org,thehackernews.com,trekmovie.com,wikihow.com,wolfstreet.com,yna.co.kr,yonhapnews.co.kr##.adsbygoogle
+accuweather.com###app-store-links, #offers, .panel-ad-mr
+ack.net,adelnews.com,advocatepress.com,aledotimesrecord.com,alicetx.com,amarillo.com,amestrib.com,amtrib.com,apalachtimes.com,ardmoreite.com,augustachronicle.com,auroraadvertiser.net,barnesville-enterprise.com,barnstablepatriot.com,bastropenterprise.com,bcdemocratonline.com,beauregarddailynews.net,blueridgenow.com,blufftontoday.com,boonevilledemocrat.com,boonvilledailynews.com,brownwoodtx.com,buckscountycouriertimes.com,burlingtoncountytimes.com,butlercountytimesgazette.com,cambridgechron.com,cantondailyledger.com,cantonrep.com,capecodtimes.com,carmitimes.com,carthagepress.com,charlestonexpress.com,cheboygannews.com,chillicothenews.com,chillicothetimesbulletin.com,chipleypaper.com,chronicle-express.com,cjonline.com,columbiadailyherald.com,columbiatribune.com,courier-tribune.com,crestviewbulletin.com,crookstontimes.com,daily-jeff.com,dailycomet.com,dailycommercial.com,dansvilleonline.com,devilslakejournal.com,dispatch.com,dodgeglobe.com,donaldsonvillechief.com,doverpost.com,eastpeoriatimescourier.com,echo-pilot.com,edinburgreview.com,ellwoodcityledger.com,enterprisenews.com,eveningtribune.com,examiner-enterprise.com,examiner.net,fayobserver.com,fosters.com,fowlertribune.com,gadsdentimes.com,gainesville.com,galesburg.com,galvanews.com,gastongazette.com,gctelegram.com,geneseorepublic.com,goerie.com,goupstate.com,grandlakenews.com,granitefallsnews.com,greenwooddemocrat.com,gridleyherald.com,hamburgreporter.com,hannibal.net,havenews.com,hdnews.net,helena-arkansas.com,heralddemocrat.com,heraldnews.com,heraldtribune.com,hillsdale.net,hockessincommunitynews.com,hollandsentinel.com,hopestar.com,houmatoday.com,hsvvoice.com,hutchnews.com,indeonline.com,jacksonnewspapers.com,jacksonville.com,jdnews.com,journaldemocrat.com,journalstandard.com,kinston.com,kiowacountysignal.com,kirksvilledailyexpress.com,lajuntatribunedemocrat.com,lakenewsonline.com,leavenworthtimes.com,leesvilledailyleader.com,lenconnect.com,lincolncourier.com,linkbostonhomes.com,linncountyleader.com,lonokenews.net,lubbockonline.com,mcdonoughvoice.com,mcphersonsentinel.com,metrowestdailynews.com,mexicoledger.com,miamiok.com,middletowntranscript.com,midlothianmirror.com,milfordbeacon.com,milforddailynews.com,moberlymonitor.com,monroecopost.com,monroenews.com,montenews.com,morningsun.net,mortontimesnews.com,moscowvillager.com,mpnnow.com,mtshastanews.com,mytownneo.com,ncnewspress.com,neagle.com,neoshodailynews.com,nevadaiowajournal.com,newbernsj.com,newcomerstown-news.com,newportindependent.com,newportri.com,news-journalonline.com,news-star.com,newschief.com,newsherald.com,newsrepublican.com,newstribune.info,northneighbornews.com,norwichbulletin.com,nwfdailynews.com,oakridger.com,ocala.com,ohio.com,olneydailymail.com,onlineathens.com,oriongazette.com,ottawaherald.com,palmbeachpost.com,paris-express.com,patriotledger.com,pawhuskajournalcapital.com,pbcommercial.com,pekintimes.com,picayune-times.com,pjstar.com,poconorecord.com,pontiacdailyleader.com,postsouth.com,pratttribune.com,pressargus.com,pressmentor.com,progress-index.com,prosperpressnews.com,providencejournal.com,pulaskinews.net,record-courier.com,recordnet.com,recordonline.com,recordstar.com,redwoodfallsgazette.com,registerguard.com,reviewatlas.com,ridgecrestca.com,rrstar.com,runnelscountyregister.com,salina.com,savannahnow.com,scsuntimes.com,seacoastonline.com,sekvoice.com,sentinel-standard.com,shelbystar.com,siftingsherald.com,siskiyoudaily.com,sj-r.com,sjnewsonline.com,sleepyeyenews.com,sooeveningnews.com,southcoasttoday.com,srpressgazette.com,starcourier.com,starfl.com,starnewsonline.com,statesman.com,staugustine.com,steubencourier.com,stjamesnews.com,sturgisjournal.com,stuttgartdailyleader.com,sussexcountian.com,swtimes.com,taftmidwaydriller.com,tauntongazette.com,telegram.com,teutopolispress.com,the-daily-record.com,the-dispatch.com,the-leader.com,the-review.com,thecabin.net,thecarbondalenews.com,thedailyreporter.com,thedestinlog.com,thehawkeye.com,theintell.com,thekansan.com,theledger.com,theperrychief.com,therecordherald.com,therolladailynews.com,thesuburbanite.com,thesuntimes.com,thetimesnews.com,thisweeknews.com,times-gazette.com,timesonline.com,timesreporter.com,timestelegram.com,topsailadvertiser.com,tuscaloosanews.com,uticaod.com,vanalstyneleader.com,vanburencountydem.com,vvdailypress.com,waltonsun.com,washingtontimesreporter.com,waxahachietx.com,wayneindependent.com,waynepost.com,waynesvilledailyguide.com,weeklycitizen.com,wellingtondailynews.com,whitehalljournal.com,wickedlocal.com,woodfordtimes.com,yourglenrosetx.com,yourstephenvilletx.com,yourvalleyvoice.com##.gnt_em_anc.gnt_em
+acs.org##.ad_main, .ad_right
+addictivetips.com##.ggnoads
+adn.com##.dfp-item
+advisoryhq.com##.mks_ads_widget, .mks_adswidget_ul
+advocate.com##.adWindow.container, .block-heremedia-ads, .clearfix.bean-subheader-promo.entity-bean.entity
+adweek.com##.gpt-wrapper.ad-div-a0-wrapper, .gpt-wrapper.ad-div-t0-wrapper
+aeon.co##.donate__card, .footer-banner, .friends-article-banner, .support-bar, [class*="AeonForFriendsSidebarCard__Wrapper-"], [class*="DriveBannerFooter__BannerWrapper-"], [class*="DriveBannerHeader__BannerWrapper-"], [class*="SupportBannerFooter__BannerWrapper-"], [class*="SupportBannerHeader__BannerWrapper-"], [class*="SupportBar__Wrapper-"]
+aerospace-technology.com,airport-technology.com,army-technology.com,chemicals-technology.com,clinicaltrialsarena.com,cosmetics-technology.com,designbuild-network.com,drinks-insight-network.com,foodprocessing-technology.com,homelandsecurity-technology.com,hospitalmanagement.net,hotelmanagement-network.com,hydrocarbons-technology.com,medicaldevice-network.com,mining-technology.com,naval-technology.com,offshore-technology.com,packaging-gateway.com,power-technology.com,railway-technology.com,renewable-technology.com,retail-insight-network.com,roadtraffic-technology.com,ship-technology.com,verdictfoodservice.com,water-technology.net##.top-leaderboard.leaderboard
+afar.com###leaderboard-head, .advertising-slot
+ahctv.com,animalplanet.com,destinationamerica.com,discovery.com,discoverylife.com,investigationdiscovery.com,sciencechannel.com,tlc.com,watch.cookingchanneltv.com,watch.diynetwork.com,watch.foodnetwork.com,watch.hgtv.com,watch.motortrend.com,watch.travelchannel.com###app-banner-container, .bannerFlexHeader__wrapper
+airdrieecho.com,brantfordexpositor.ca,calgaryherald.com,calgarysun.com,canoe.com,chathamdailynews.ca,chathamthisweek.com,clintonnewsrecord.com,cochranetimes.com,cochranetimespost.ca,coldlakesun.com,communitypress.ca,countymarket.ca,countyweeklynews.ca,devondispatch.ca,draytonvalleywesternreview.com,edmontonjournal.com,edmontonsun.com,elliotlakestandard.ca,fairviewpost.com,fortmcmurraytoday.com,fortsaskatchewanrecord.com,gananoquereporter.com,goderichsignalstar.com,greybrucethisweek.ca,hannaherald.com,intelligencer.ca,kenoraminerandnews.com,kincardinenews.com,kingstonthisweek.com,lakeshoreadvance.com,leaderpost.com,leducrep.com,lfpress.com,lucknowsentinel.com,mayerthorpefreelancer.com,melfortjournal.com,midnorthmonitor.com,mitchelladvocate.com,montrealgazette.com,nantonnews.com,nationalpost.com,norfolkandtillsonburgnews.com,northernnews.ca,nugget.ca,ontariofarmer.com,ottawacitizen.com,ottawasun.com,owensoundsuntimes.com,parisstaronline.com,peacecountrysun.com,pembrokeobserver.com,pinchercreekecho.com,prrecordgazette.com,recorder.ca,sarniathisweek.com,saultstar.com,saultthisweek.com,seaforthhuronexpositor.com,sherwoodparknews.com,shorelinebeacon.com,simcoereformer.ca,sprucegroveexaminer.com,standard-freeholder.com,stonyplainreporter.com,stratfordbeaconherald.com,strathroyagedispatch.com,stthomastimesjournal.com,thebeaumontnews.ca,thechronicle-online.com,thecragandcanyon.ca,thegraphicleader.com,thelondoner.ca,thepost.on.ca,theprovince.com,thestarphoenix.com,thesudburystar.com,thewhig.com,timminspress.com,timminstimes.com,todaysfarmer.ca,torontosun.com,trentonian.ca,vancouversun.com,vermilionstandard.com,vulcanadvocate.com,wallaceburgcourierpress.com,wetaskiwintimes.com,whitecourtstar.com,wiartonecho.com,windsorstar.com,winnipegsun.com,woodstocksentinelreview.com##.ad__container, .ad__section-border, .l-top-content
+airforcetimes.com,armytimes.com,c4isrnet.com,federaltimes.com,fifthdomain.com,marinecorpstimes.com,militarytimes.com,navytimes.com##.pb-ad-container
+airspacemag.com###InArticle_300x50_320x50_300x250, .cbv-ad, .external-associated-products, .sticky-block .sticky-content::before
+ajc.com,daytondailynews.com,journal-news.com,springfieldnewssun.com##.cmgo_app_download_box
+akademia.centrumxp.pl##.new-section--white.new-section--lg-margin.new-section, a[href*="OnexGroup"], a[href*="partnercenter.microsoft.com/pl-pl/pcv/solution-providers/"], a[href*="sklep.centrumxp.pl"]
+al.com,cleveland.com,gulflive.com,lehighvalleylive.com,mardigras.com,masslive.com,mlive.com,newyorkupstate.com,nj.com,nola.com,oregonlive.com,pennlive.com,silive.com,syracuse.com##.ad, .below-toprail, .section__nav--header-list
+alamogordonews.com,app.com,argusleader.com,azcentral.com,battlecreekenquirer.com,baxterbulletin.com,bucyrustelegraphforum.com,burlingtonfreepress.com,caller.com,chillicothegazette.com,cincinnati.com,citizen-times.com,clarionledger.com,coloradoan.com,commercialappeal.com,coshoctontribune.com,courier-journal.com,courierpostonline.com,courierpress.com,currentargus.com,daily-times.com,dailyrecord.com,dailyworld.com,delawareonline.com,delmarvanow.com,demingheadlight.com,democratandchronicle.com,desertsun.com,desmoinesregister.com,detroitnews.com,dnj.com,elpasotimes.com,eveningsun.com,fdlreporter.com,floridatoday.com,freep.com,gosanangelo.com,greatfallstribune.com,greenbaypressgazette.com,greenvilleonline.com,guampdn.com,hattiesburgamerican.com,htrnews.com,independentmail.com,indystar.com,ithacajournal.com,jacksonsun.com,jconline.com,jsonline.com,kitsapsun.com,knoxnews.com,lancastereaglegazette.com,lansingstatejournal.com,lcsun-news.com,ldnews.com,livingstondaily.com,lohud.com,mansfieldnewsjournal.com,marionstar.com,marshfieldnewsherald.com,montgomeryadvertiser.com,mycentraljersey.com,naplesnews.com,newarkadvocate.com,news-leader.com,news-press.com,newsleader.com,northjersey.com,packersnews.com,pal-item.com,palmbeachpost.com,pnj.com,portclintonnewsherald.com,postcrescent.com,poughkeepsiejournal.com,press-citizen.com,pressconnects.com,providencejournal.com,publicopiniononline.com,redding.com,reporternews.com,rgj.com,scsun-news.com,sctimes.com,sheboyganpress.com,shreveporttimes.com,stargazette.com,statesmanjournal.com,stevenspointjournal.com,tallahassee.com,tcpalm.com,tennessean.com,theadvertiser.com,thecalifornian.com,thedailyjournal.com,thegleaner.com,theleafchronicle.com,thenews-messenger.com,thenewsstar.com,thenorthwestern.com,thespectrum.com,thestarpress.com,thetimesherald.com,thetowntalk.com,timesrecordnews.com,usatoday.com,vcstar.com,visaliatimesdelta.com,wausaudailyherald.com,wisconsinrapidstribune.com,ydr.com,zanesvilletimesrecorder.com##[aria-label="advertisement"]
+aljazeera.com##.ad1.adArea
+all-that-is-interesting.com,allthatsinteresting.com##.pbh_inline
+all-that-is-interesting.com,allthatsinteresting.com,businessinsider.com,delish.com,gamerevolution.com,medicalnewstoday.com,newstatesman.com,ocweekly.com,sciencenews.org,screendaily.com,startswithyou.com,wmagazine.com,xda-developers.com##.leaderboard
+allmodern.com,birchlane.com,jossandmain.com,wayfair.com###wf_smart_app_banner
+allrecipes.com##.ad-mag-homeBtm, .ad-mag-homeBtm__footer, .ad-mobile-only, .ad-recipe-page-footer-container, .ad-recipe-page-middle-container, .ad-search-grid, .offer-container, .recipe-ad-wrapper, .reserve-ad-space, .review-ad-space
+allrecipes.com,evite.com,huffingtonpost.*,huffpost.com,pokemongohub.net,theamericanmirror.com,thestar.com,washingtoncitypaper.com,weeklystandard.com##.advertisement
+allure.com,bonappetit.com,epicurious.com,glamour.com,gq.com,teenvogue.com,them.us##.persistent-bottom
+amazon.*###rhf-shoveler [data-cel-widget*="desktop-rhf_SponsoredProductsRemoteRHFTYP"], .adFeedback
+americanmilitarynews.com###AMN_leaderboard_MID:upward(2)
+amgreatness.com###ag-lead
+anandtech.com###header_ad, #side_ad
+androidcentral.com##.adunit, .adunit-wrap, .article-shop-bar
+answers.com##.sticky_banner.ads_dfpslot.module
+aol.co.uk,aol.com##.aol-app-deeplink, .has-banner-ad, .l-rightrail-modules__section-curtain, .m-ad, .mpid-7, .show-ymal.you-might-like
+ap.org##.ad-block
+apartmentratings.com##.APAWMobileAdhesionAd, .CakePusher--is-pending.CakePusher.flex, .fill--white.leaderboard-cake
+apartmenttherapy.com##.PostDesktopStickyFooter
+apkmos.com##.td-adspot-title
+apnews.com##.Component-adTitle-0-2-13:upward(1)
+apnews.com##.Leaderboard, [class*="Component-dfp-"]
+arbejderen.dk##.support-popup-data
+arcamax.com##.ad-med-desk
+archdaily.com##.kth-toast
+arkansasonline.com,defensesystems.com,kristeligt-dagblad.dk,litmus.com,thechive.com,townhall.com##.ad
+arlnow.com###article-top-728x90-ad-wrapper, .dfp-ad, .river-600x300-ads
+arstechnica.com###ad_crown_top
+artofmanliness.com###gpt-ad-top
+askubuntu.com,serverfault.com,stackexchange.com,stackoverflow.com,superuser.com###dfp-mlb, #dfp-tlb, #herobox, .js-dismissable-hero, ._open.app-banner
+atchisonglobenow.com,auburnpub.com,azdailysun.com,bakercityherald.com,baycitytribune.com,beatricedailysun.com,billingsgazette.com,bismarcktribune.com,bozemandailychronicle.com,chippewa.com,columbustelegram.com,cumberlink.com,dailyjournalonline.com,dailylocal.com,dailysentinel.com,dailystarjournal.com,democratherald.com,djournal.com,elkodaily.com,fremonttribune.com,gazette.com,gazettetimes.com,gazettextra.com,gladstonedispatch.com,globegazette.com,greenacressells.com,hanfordsentinel.com,helenair.com,herald-review.com,herald-zeitung.com,hiawathaworldonline.com,hoosiertimes.com,independentri.com,insidenova.com,jg-tc.com,journalstar.com,journaltimes.com,lacrossetribune.com,lancasteronline.com,lompocrecord.com,loudountimes.com,lufkindailynews.com,madison.com,magicvalley.com,missoulian.com,mtstandard.com,muscatinejournal.com,mycouriertribune.com,napavalleyregister.com,newspressnow.com,nola.com,nwitimes.com,pantagraph.com,postandcourier.com,postbulletin.com,poststar.com,qconline.com,qctimes.com,rapidcityjournal.com,ravallirepublic.com,republic-online.com,santamariatimes.com,saratogian.com,seguingazette.com,siouxcityjournal.com,stltoday.com,tdn.com,theparisnews.com,thesouthern.com,thetandd.com,theworldlink.com,trib.com,tucson.com,wcfcourier.com,wdrb.com,winchesterstar.com,winonadailynews.com,wiscnews.com,wvgazettemail.com,wvnews.com##.subscriber-ad, .ad-col.container-breakout
+autoevolution.com##div[class^="ad"]
+autolist.com##header .ad:upward(1)
+avclub.com,clickhole.com,deadspin.com,earther.com,gizmodo.com,jalopnik.com,jezebel.com,kotaku.com,lifehacker.com,splinternews.com,theinventory.com,theonion.com,theroot.com,thetakeout.com##.ad-non-sticky, .contained-ad-container, .js_movable_ad_slot, .pe_newlayout .mezzanine
+avgthreatlabs.com###banner
+avid.com##.special_offers_banner
+avsforum.com##.Leaderboard-bottom, .box-ad.ad, .sponsors-footer.wrapper
+awesomeopensource.com##.projects_list_ad_slot_2
+awfulannouncing.com##.top-ad-section
+axios.com##.apexAd, .shortFormNativeAd, div[class^="StreamCapAd"], [class*="Recirc__AdWrapper-sc"], [class*="StoryImageVideoAd"], [class*="TopStories__AdWrapper-"]
+axios.com##.grid-layout [id*="gtm-ad"][data-vars-sub-category="short_form_native-pos1"]:upward(2)
+axios.com##[id*="gtm-ad-"][data-vars-sub-category="stream_cap"]:upward(1)
+azcapitoltimes.com###check-also-box
+babesource.com##.aside-banners
+babycenter.com###ad_slice, #globalHeaderAd, #leaderAdOuter, #mobileRegFloaterContainer, .mediumRectangleAdContainer, .skyscraperAdContainer
+babycentre.co.uk###mobileAd1
+baltimoresun.com,capitalgazette.com,chicagotribune.com,citypaper.com,courant.com,dailypress.com,mcall.com,nydailynews.com,orlandosentinel.com,pilotonline.com,sun-sentinel.com###leaderboard1, .met-footer-toast, .paymeter-promo, .screamer-wrapper-new, [data-pb-name="DFP Ad"]
+bangordailynews.com###bpcads-top-leaderboard, .adSpot
+barrons.com###wrapper-AD_L
+bartamanpatrika.com###mybot-adcover, .bp-adContainer, app-ads
+baseball-reference.com,basketball-reference.com,fbref.com,hockey-reference.com,pro-football-reference.com,sports-reference.com##.adblock
+beaumontenterprise.com,chron.com,ctpost.com,darientimes.com,fairfieldcitizenonline.com,greenwichtime.com,lmtonline.com,michigansthumb.com,middletownpress.com,milfordmirror.com,mrt.com,myjournalcourier.com,myplainview.com,mysanantonio.com,ncadvertiser.com,newmilfordspectrum.com,newstimes.com,nhregister.com,ourmidland.com,registercitizen.com,seattlepi.com,sfchronicle.com,sfgate.com,sheltonherald.com,stamfordadvocate.com,thehour.com,theintelligencer.com,theridgefieldpress.com,thetelegraph.com,timesunion.com,trumbulltimes.com,westport-news.com,wiltonbulletin.com,yourconroenews.com##.adBanner, .belowMastheadWrapper, div[data-slug="Advertisement"]:not(:empty)::after, div[data-slug="Advertisement"]:not(:empty)::before, [data-ad-unit-name="taboola-below-article-has-loaded"]
+beaumontenterprise.com,chron.com,ctpost.com,darientimes.com,fairfieldcitizenonline.com,greenwichtime.com,lmtonline.com,michigansthumb.com,middletownpress.com,milfordmirror.com,mrt.com,myjournalcourier.com,myplainview.com,mysanantonio.com,ncadvertiser.com,newmilfordspectrum.com,newstimes.com,nhregister.com,ourmidland.com,registercitizen.com,seattlepi.com,sfchronicle.com,sfgate.com,sheltonherald.com,stamfordadvocate.com,thehour.com,theintelligencer.com,theridgefieldpress.com,thetelegraph.com,timesunion.com,trumbulltimes.com,westport-news.com,wiltonbulletin.com,yourconroenews.com##.article--aside > .sticky .adModule.adModule--outer:upward(1)
+beaumontenterprise.com,chron.com,ctpost.com,darientimes.com,fairfieldcitizenonline.com,greenwichtime.com,lmtonline.com,michigansthumb.com,middletownpress.com,milfordmirror.com,mrt.com,myjournalcourier.com,myplainview.com,mysanantonio.com,ncadvertiser.com,newmilfordspectrum.com,newstimes.com,nhregister.com,ourmidland.com,registercitizen.com,seattlepi.com,sfchronicle.com,sfgate.com,sheltonherald.com,stamfordadvocate.com,thehour.com,theintelligencer.com,theridgefieldpress.com,thetelegraph.com,timesunion.com,trumbulltimes.com,westport-news.com,wiltonbulletin.com,yourconroenews.com##.s2nPlayer, div[id^="taboola-mid-content-thumbnails"]:style(margin: 0 !important;)
+beaumontenterprise.com,chron.com,ctpost.com,darientimes.com,fairfieldcitizenonline.com,greenwichtime.com,lmtonline.com,michigansthumb.com,middletownpress.com,milfordmirror.com,mrt.com,myjournalcourier.com,myplainview.com,mysanantonio.com,ncadvertiser.com,newmilfordspectrum.com,newstimes.com,nhregister.com,ourmidland.com,registercitizen.com,seattlepi.com,sfchronicle.com,sfgate.com,sheltonherald.com,stamfordadvocate.com,thehour.com,theintelligencer.com,theridgefieldpress.com,thetelegraph.com,timesunion.com,trumbulltimes.com,westport-news.com,wiltonbulletin.com,yourconroenews.com##div[data-slug="Advertisement"]:not(:empty):style(padding: 0 !important;)
+beaumontenterprise.com,chron.com,ctpost.com,darientimes.com,fairfieldcitizenonline.com,greenwichtime.com,lmtonline.com,michigansthumb.com,middletownpress.com,milfordmirror.com,mrt.com,myjournalcourier.com,myplainview.com,mysanantonio.com,ncadvertiser.com,newmilfordspectrum.com,newstimes.com,nhregister.com,ourmidland.com,registercitizen.com,seattlepi.com,sfchronicle.com,sfgate.com,sheltonherald.com,stamfordadvocate.com,thehour.com,theintelligencer.com,theridgefieldpress.com,thetelegraph.com,timesunion.com,trumbulltimes.com,westport-news.com,wiltonbulletin.com,yourconroenews.com##div[data-slug="Advertisement"]:not(:empty):style(top: unset !important; color: transparent !important;)
+bellingcat.com##.footer__mailing
+bellinghamherald.com,bnd.com,bradenton.com,centredaily.com,charlotteobserver.com,elnuevoherald.com,fresnobee.com,heraldonline.com,heraldsun.com,idahostatesman.com,islandpacket.com,kansas.com,kansascity.com,kentucky.com,ledger-enquirer.com,macon.com,mcclatchydc.com,mercedsunstar.com,miamiherald.com,modbee.com,myrtlebeachonline.com,newsobserver.com,sacbee.com,sanluisobispo.com,star-telegram.com,sunherald.com,thenewstribune.com,theolympian.com,thestate.com,tri-cityherald.com###ConnatixVideoAd
+bellinghamherald.com,bnd.com,bradenton.com,centredaily.com,charlotteobserver.com,elnuevoherald.com,fresnobee.com,heraldonline.com,heraldsun.com,idahostatesman.com,islandpacket.com,kansas.com,kansascity.com,kentucky.com,ledger-enquirer.com,macon.com,mcclatchydc.com,mercedsunstar.com,miamiherald.com,modbee.com,myrtlebeachonline.com,newsobserver.com,sacbee.com,sanluisobispo.com,star-telegram.com,sunherald.com,thenewstribune.com,theolympian.com,thestate.com,tri-cityherald.com##.zone.grid.combo .ad-widget:upward(2)
+berksmontnews.com,bostonherald.com,chicoer.com,dailybreeze.com,dailybulletin.com,dailydemocrat.com,dailyfreeman.com,dailylocal.com,dailynews.com,dailytribune.com,delcotimes.com,denverpost.com,eastbaytimes.com,excelsiorcalifornia.com,macombdaily.com,marinij.com,mercurynews.com,montereyherald.com,morningjournal.com,news-herald.com,ocregister.com,oneidadispatch.com,orovillemr.com,paradisepost.com,pasadenastarnews.com,pe.com,phoenixvillenews.com,pottsmerc.com,presstelegram.com,record-bee.com,redbluffdailynews.com,redlandsdailyfacts.com,santacruzsentinel.com,saratogian.com,sbsun.com,sgvtribune.com,siliconvalley.com,themorningsun.com,theoaklandpress.com,thereporter.com,thereporteronline.com,times-standard.com,timesherald.com,timesheraldonline.com,trentonian.com,troyrecord.com,twincities.com,ukiahdailyjournal.com,whittierdailynews.com###mobile-adhesion, .dfp-ad
+bfstrms.xyz,buffstream.to###fcnbox, #nwmlay
+bicycleretailer.com###brain-leader-slot
+bigbrotherjunkies.com##div.code-block:has-text(/Advertisement/)
+bigleaguepolitics.com###dsk-box-ad-c, .klicked-privacy-banner, .tpd-box-ad-a, .tpd-box-ad-b, .tpd-box-ad-c, .z-lockerdome-inline
+bilasport.net###vi-sticky-ad, .donate
+birminghammail.co.uk,bristolpost.co.uk,business-live.co.uk,chroniclelive.co.uk,coventrytelegraph.net,dailypost.co.uk,dailyrecord.co.uk,dailystar.co.uk,derbytelegraph.co.uk,devonlive.com,examinerlive.co.uk,gazettelive.co.uk,glasgowlive.co.uk,hulldailymail.co.uk,lancs.live,leicestermercury.co.uk,liverpoolecho.co.uk,manchestereveningnews.co.uk,mirror.co.uk,mylondon.news,nottinghampost.com,plymouthherald.co.uk,walesonline.co.uk###cmp-container-id, #comments-standalone-mpu, .qc-cmp2-container, .shopwindow-advertorial, .top-slot.gpt
+birthmoviesdeath.com##.Ad--header.Ad
+bleacherreport.com##.ad, .installApp, .notification, .relatedContent, .smart_banner
+blendswap.com###nag-region, #adBlockerContainer, #paywall-banner, .article_interaction, .in-article-ad-dummy, .mobile-box-ad-dummy
+blog.feedspot.com###bloggersoutreach, .mkt-container
+bloomberg.com###fortress-paywall-container-root, #fortress-preblocked-container-root, #paywall-banner, .sticky-container .page-ad, .terminal-tout-container, .zipr-recirc
+bloomberg.com,energyvoice.com,inc.com,newscientist.com,usgamer.net##.leaderboard-container
+bloomberglinea.com##.undefined.arcad-feature
+bnnbloomberg.ca##.scoreboard-wrapper
+boardingarea.com##.div-gpt-ad-adhesion-leaderboard-wrap
+bonappetit.com##.ba-recirc-riser.expanded.riser, .header-ad-area
+bongino.com##.ai-attributes:upward(1)
+bonginoreport.com##body.home .parler-banner:upward(2)
+bookriot.com##.alt-content.showing.random-content-pro-wrapper, .inside-content-ad-container
+boredpanda.com##.open-list-block-footer, .single-top-ad
+bostonglobe.com##.ad-container, .bg-footer__top-wrapper, .inline-ad, .recircButton__button, div[id^="ad_position_ad_clinarticle"]
+bostonmagazine.com##.gtp-ad, .list-post.ntv-hp
+bostonreview.net###block-br-hhog-module-br-hhog-ad-rectangle, .header-support, .promobottom-support, .promotilestandalone, .rectanglead
+breakingdefense.com###div-id-for-storycontent-2-640x175
+brecks.com##.greyofferbar
+breitbart.com###BBStoreLead, #BBStoreW, #bb-store-ldr, #cin_header, #cin_poll, #cin_ps_in_article, #cin_sidebar, #cin_slideup_w
+browardpalmbeach.com,dallasobserver.com,houstonpress.com,miaminewtimes.com,phoenixnewtimes.com,westword.com##.ads, .other
+buffalonews.com##.adStyling.centerInner
+businessinsider.com##.ad-subnav-container, .ad-title, .right-ad
+businessinsider.com,insider.com,thisisinsider.com##.targeted-recommended
+businessinsider.com.au##.adspot-300x250-pos1-container, .adspot-300x600-pos2-container
+buzzfeed.com###mod-ad-msu-2, .ad-ex-wide-container
+buzzfeednews.com##.ad-bfnews-sidebar, .newsblock-promo-popup
+c-span.org##.cspan-ad-still-wrapper
+calltothepen.com##.header-billboard
+canadianbusiness.com###sticky_multiad_mob
+caranddriver.com##.active.hide-nm.w300-nm
+catapult.co##.story-ad-container
+cbs46.com###WNAd104-Sticky
+cbslocal.com###app-promo-wrapper, #p0-ad-content
+cbsnews.com###module-right-rail-fd-mobile-app-promo, .ad-leader-plus-top, .ad-leader-top, .component--view-link-promo, .content__cta, .smart-banner-cbsn, div.ad-wrapper
+cbssports.com###skybox-top-wrapper
+ccleaner.com###GTM__link--CCBR-browser-ad
+celebritynetworth.com###skyline
+centrumxp.pl##.badge-partner, a[href*="https://www.microsoft.com/pl-PL/solution-providers/partnerdetails/"], a[href*="onexgroup"], a[href*="onexstore"], a[href="http://www.microsoft-azure.pl/"], a[href="http://www.qa.centrumxp.pl/"], a[href="https://www.youtube.com/user/CentrumXPpl"], div.wrap:nth-of-type(2)
+centrumxp.pl##.main-banner--images.main-banner:style(visibility: hidden !important; height: 0 !important; width: 0 !important; margin: 85px !important;)
+channelnewsasia.com##.c-advertisement--leaderboard, .c-advertisement--rectangle-float
+charlestoncitypaper.com##.FooterboardMobileParent
+chase.com##.ad-offers-banner-container, .account-summary-ad, .cxo-ovd-summary-ad
+cheatsheet.com##.ad-300-250, .has-ad, .leader-board
+cheese.com##.leaderBoard, .skyscraper
+chemicals-technology.com##.sponsored-logo
+chicagobusiness.com,crainscleveland.com,crainsdetroit.com,crainsnewyork.com##.ad-entity-container
+chowhound.com###nav-ad, .ch_hp_custom_promo
+chromeunboxed.com##.topSpace
+cinemablend.com##.ad-wrap, .ads_slot
+circa.com##.ArticlePage-ad, .GoogleDfpAd, div[id^="advertisement-"]
+citylab.com##.l-sponsored
+cnbc.com###ForYouBreaker-makeit, .group div[class="lazyload-placeholder"], .news-widget, .wildcard.embed-container, .TopBanner-container[data-test="adHomepageTopBanner-0"], .TopBanner-container[data-test="adTopBanner-0"], [data-module="mps-slot"]
+cnbc.com##[class^="PageBuilder-styles-select-containerFluidWidths--"]:has(#SelectDisclosure-affiliate)
+cnbc.com##[class^="PageBuilder-styles-select-containerFluidWidths--"]:has(#SelectRegularArticle-selectPopularOffers-1)
+cnet.com###leaderTopWrap, .ad-nav-ad, .fixed.sticky-leader, .leadWrap
+coindesk.com##.widget_coindesk_freestar_atf_ad_unit_widget, .widget_coindesk_freestar_btf_ad_unit_widget
+columbiabasinherald.com##.no-print.row.ad
+comicbook.com###omni-skybox-plus-top, .adhesion-block, .modernInContent, .oas_desktop_banner
+complex.com##.suitcase-ad
+consequenceofsound.net,globalnews.ca##.leaderboard-wrapper
+conservativetribune.com##.ad-notice-small, .before-article-ad, .persistent-footer.sponsor, .persistent-header, .related.article-extras, .trending.article-extras
+contactmusic.com##.adLabel
+cookinglight.com###ad-300x250_LL_m_1
+cookinglight.com,si.com##.adhesion-ad
+coosavalleynews.com##.top_banner
+copenhagensuborbitals.com###donatebar
+cosmopolitan.com,harpersbazaar.com,roadandtrack.com,townandcountrymag.com##.breaker-ad
+cosmosmagazine.com###announcements
+crackstreams.*,thecrackstreams.*###ni-overlay, #roomenterad
+crn.com###sponsored-post-ad-for-articles
+crooksandliars.com##.clab-inline, .pane-cl-ad-blocks-5, .pane-cl-ad-blocks-6
+ctvnews.ca##.mobileBoxAd
+cubbiescrib.com###Adfactory_mobile_inline_300x250__mobile, #pinned-ad
+curbed.com##.m-ad
+dailycaller.com##.ad, [class*="index__adWrapper--"]
+dailycaller.com,fark.com,poynter.org##.ad_container
+dailyfx.com##.text-center:has-text(/Advertisement/)
+dailykos.com##.mobile-story-ad
+dailymail.co.uk###smartBanner, .mol-ads-label-container, .mpu_puff_wrapper.item
+dailymail.co.uk##.pufftext > .sponsored:upward(3)
+dailyprogress.com,dothaneagle.com,fredericksburg.com,godanriver.com,greensboro.com,heraldcourier.com,hickoryrecord.com,journalnow.com,kearneyhub.com,martinsvillebulletin.com,mcdowellnews.com,morganton.com,newsadvance.com,nonpareilonline.com,nptelegraph.com,oanow.com,omaha.com,pressofatlanticcity.com,richmond.com,roanoke.com,scnow.com,starexponent.com,starherald.com,statesville.com,theeagle.com,theindependent.com,tulsaworld.com,unionleader.com,wacotrib.com,yorknewstimes.com###fixed-leaderboard-top, .tnt-ads
+dailysnark.com,intellihub.com##.td-a-rec
+dailytelegraph.com.au##.tgc-footer_apps, .tgc-footer_disclaimer, .widget_newscorpau_ads.widget
+dailywire.com##.ad-toggle
+dallasnews.com##[class*="dmnc_features-ads"]
+datalounge.com##.advert-leader-inline, div[id^="div-insticator-ad"], div[id^="insticator-embed"]
+dawn.com##.widget-sponsoredcontent
+dcist.com##.adv_box
+deadline.com##.below-header-ad, .sticky-leaderboard-ad
+deathandtaxesmag.com##.ad-holder
+defenseone.com,govexec.com,nextgov.com,route-fifty.com,routefifty.com##.ad, .advert-placeholder, .d1-top-ad, .ng-topad
+delish.com##.ad-gpt-breaker
+deviantart.com##div.mc-ad-chrome
+dictionary.com,thesaurus.com###marketingBanner-right-button, .marketing-message, .otd-item__bottom, .wide-ad-leaderboard
+digg.com###site-promo-banner > .content, .ad-container--featured_videos, .ad-container--originals-inline, .ad-container--originals-top, .ads-story-leaderboard-atf
+dividend.com###div-investor-survey, #header-survey-ad, .mitread--adunit__fpax
+doublegames.*##.top_content_adds
+draftkings.com##.welcome-slide-enter-done.sportsbook-welcome-modal__wrapper, [class*="app-download-banner"], [class*="-page__app-download-banner"]
+drweil.com###leaderboard_sticky
+eastbourneherald.co.uk,portsmouth.co.uk,wakefieldexpress.co.uk##.dailymotion-cpe.dailymotion-cpe-ads:upward(2)
+eater.com##.adblock-whitelist-messaging__article-wrapper
+economist.com##.advert, .fe-blogs__sidebar-ad-wrapper
+electronichouse.com##.topads-jumbo
+elektrobike-online.com##.partner.row-full
+engadget.com###right-ads-rail, .spotim-recirculation
+eonline.com##.rail__mps-ad
+epicurious.com##.expanded.riser
+espn.*###mod_ad-box, .ad-320, .ad-center, .ad-pencil-container, .floatright.related.inline-1.mod-inline, .header-ad
+espn.*,fastcocreate.com,fastcompany.com,si.com,southernliving.com,sportingnews.com,theatlantic.com##.ad-wrapper
+esquire.*##.shop-products
+esquire.*,goodhousekeeping.com,marieclaire.com,popularmechanics.com##.ad-gpt-breaker-container
+etonline.com###footer-ad, #header-ad
+eurogamer.net###leaderboard
+euronews.com##.advertising
+evite.com###mobile_top_ad
+ew.com##.ad-section-container, .articles-recirculation, nav.main .stacked-header__cm-ad.desktop-only
+express.co.uk###cmp-container-id, .taboola-above-article
+extremetech.com###bannerad
+fandom.com##div.mcf-card-article__link:has(.mcf-card-article__subtitle:has-text(/Fandom/))
+fandom.com##div.mcf-card-sponsored-content
+fangraphs.com###BlogSideBar1_panAd1, #BlogSideBar1_panAd2, #top_da, .fg-ads-mobile
+fantasypros.com###top-banner, .ad-300, .leaderboard-wrap
+fastcocreate.com,fastcompany.com##.dianomiScriptContainer.dianomi_context, .post__article-top-ad-wrapper
+fatherly.com##.article__leaderboard, .article__rail-ad, .mobile-ad-nav, .module__ad
+federalnewsnetwork.com##.widget-promo-link.Widget
+fedscoop.com##.sticky-ad-slot--homepage--wrapper
+fieldandstream.com##.empire-below_content__desktop__articles-prefill-container, .empire-content__desktop__articles-prefill-container, .empire-header__desktop__article-prefill-container
+filmcomment.com,flyingmag.com,investors.com,popsci.com##.ads
+finance.yahoo.com##.caas-da
+finance.yahoo.com##a[rel="nofollow noopener noreferrer"][href*="impressions=true"]:upward(3)
+financialpost.com,nationalpost.com###postmedia_layouts_ad-bot, #postmedia_layouts_ad-mid, .ad-holder, .adsizewrapper, .adunit, .widget_postmedia_layouts_ad
+fivethirtyeight.com###masterad
+fixya.com###locked-footer-ad-wrapper
+flocombat.com##.dfp-item, .ng-star-inserted.ad-fadeIn
+flyertalk.com##.adblock-section
+foodbeast.com##.fdbst-ad-placement
+foodnetwork.com###dfp_bigbox_2, #dfp_bigbox_recipe_top
+football.fantasysports.yahoo.com##[class="Tst-adlocation-LREC"]
+footwearnews.com###leaderboard-no-padding
+forbes.com##.fbs-ad--top-wrapper, .sticky-fbs-ad-container, .top-ad-container, div.amp-ad-container, fbs-ad
+foreignaffairs.com###dfp-ad-outofpage-wrapper, #kicker-2
+foreignpolicy.com##.FP-mobile-ad, .home-ad-region-1
+fortune.com###Leaderboard0, .header__adWrapper--hK8Xq
+fox10phoenix.com,fox13news.com,fox29.com,fox5atlanta.com,fox5dc.com,fox5ny.com,fox9.com,foxla.com,ktvu.com,wogx.com##.ad.gpt, .vendor-unit
+foxbusiness.com##.pre-content
+foxnews.com###toapp
+france24.com##.o-ad-container
+freebeacon.com##div[id^="rb-"]
+frieze.com###block-ds-extras-article-sidebar, .frieze-ads-banner_article, .frieze-ads-mpu
+frontpagemag.com###block-bean-sidebar-ad-1
+ft.com##.o-ads
+funnyordie.com##.mrec-container, .section-leaderboard
+gadgethacks.com##aside.whtaph-rightbox.whtaph-300:has(div[id^="purch"])
+gadgethacks.com##li:has(div[id^="purch"])
+gainesvilletimes.com,themonroetimes.com###articleBody85860Ad, .home-top__ad, .in-text-ad
+gallup.com##.section-speedbump
+gamepress.gg###block-appmobilemenu, #block-footerad
+gamerevolution.com##.widget_evolve_ad_gpt_widget
+gazette.com##.adZone
+geekwire.com###ad-300x600_top, #ad-leaderboard, .newsfeed_aduni
+genius.com##android-banner
+getpocket.com##.syndication-ad
+gizchina.com###protag-header_2
+glamour.com##.cns-ads-stage
+globalnews.ca##.l-headerAd__container, .story-ad
+goldbelly.com###talkable-offer
+google.com###ad, #ad-label
+google.com##:xpath(.//*[@id='gbw']/div/div/div[2]//div[3][@aria-label="promo"])
+gothamist.com##.c-main-header__ad-unit
+govtribe.com,grubstreet.com,newatlas.com,nymag.com,thecut.com,vulture.com,webmd.com##.ad
+gq.com##.article-inline-ad, [class*="ConsumerMarketingUnitThemedWrapper"]
+gq.com.au##.Header-module-adFullWidth-3GB64--
+grammy.com##.block--dfp-ad--desktop
+greenrushdaily.com##.dfp_ad_pos
+guns.com##.ad-wrap
+haaretz.com##[data-google-interstitial="false"] > :has([href*="/promotions-page"])
+haaretz.com##[data-test="topStrip"]
+harpers.org###OFIE, .rightDivPad.fRight, .stripMiddle
+harpersbazaar.com,roadandtrack.com,runnersworld.com,townandcountrymag.com##.leaderboard-ad
+hazlitt.net###block-dfp-global-leaderboard
+healthline.com###mmr1__slot
+healthline.com##.css-1cg0byz, .css-20w1gi
+heavy.com###Mobile_InArticle_300x250_Bottom_2, #Mobile_InArticle_300x250_Bottom_3, #after-post, .heavy_ad, .wpcom-protected-iframe
+hedgeaccordingly.com##.worldplus-ad-clearfix
+hindawi.com##.advWrapper
+hindustantimes.com##.advertisement-250, .advertisement-middle, [id*="adslot"]
+history.com##.m-header-ad
+hockey-reference.com##.adblock
+hollywoodreporter.com##.ad-container, .dfp-ad--amp, .rail-ad
+hopesandfears.com##.adblock-message
+hotelnewsnow.com##.ArticleBannerAd
+hothardware.com##.ad-leaderboard
+hotnewhiphop.com##.full-width-ad-wrapper
+houzz.com##.hz-large-asset-banner, .side__ad
+howtheyplay.com###stickyfooterad
+howtogeek.com###div-thetop1
+hrblock.com###offers
+humanevents.com###mvp-leader-wrap
+hupu.com##.hupu-m-fixed.m-app-info
+ibtimes.*###dfp-ad-right1-wrapper, #dfp-ad-right2-wrapper, #dfp-ad-right3-wrapper, .adcontainer, .mob-bottom-fixed-ad, mybot
+ieee.org##.ad-item-related.sml_article.item, .ad-module, .ad-space, .automaton.sml_article, .medium-top-ad
+igeeksblog.com##.apd_docked, .quads-location
+ign.com###adSlot-0:upward(3)
+ign.com##.app-link-banner
+ikream.com##.stickyad:upward(2)
+ilgiornale.it##.banner250.banner
+imgur.com###sidebar-bottom-ads, .FloatingOIA-container, .buttonOIA.viewInAppLink.margin-top.center-text, .getTheApp, .masthead.BannerTop3, .viewInAppLink
+imore.com##.adunit, .adunit-wrap, .no-amazon[class*="--inline-cta-ad"]
+inc.com###leaderboard-container-placeholder, .mobileInsertionAdContainer
+independent.co.uk##[data-tile-name="top_banner"]:upward(2)
+indiatimes.com###TPMainDiv, .ad, .topArtAd
+indiewire.com###leaderboard
+information.dk##.masthead
+infowars.com###message, #store-widget, .article-ad, .container.optinsiege, .from-our-store, .php_widget.widget.widget-odd.widget-first.widget-1, .textsize
+inkedmag.com##.ad, .show-for-medium-up.fixed-sidebar-300
+inquirer.net###billboard
+inquisitr.com###htvo3h2, .amp-active, .amp-ad-wrapper, [data-adm-in-site]
+insideedition.com##.redBg.sidebar-module-inset.sidebar-module
+insidenova.com##.tnt-ads-container, .tout-mid-article.tout-sdk
+interestingengineering.com##.adW
+investmentwatchblog.com###article-bottom-ad
+investopedia.com###AdSlot_AF-Right-Multi, #AdSlot_BF-Right-Multi, .ad-leaderboard
+ipvm.com##.inserted-ad-container
+ir.net##.mh-sidebar, .post-ad
+irishmirror.ie##[data-testid="commercial-above-header-box-1"]
+istheservicedown.com##.section-promoted-head
+journals.sagepub.com##.topLeaderboardContainer
+jpost.com##.OUTBRAIN, .fake-container-for-outbrain-sticky.one-row, .line-left-side-before-and-after-container, .one-row.line-one-row-before-and-after-container
+jpost.com##.margin-container-right .hide-for-premium .OUTBRAIN:upward(2)
+justthenews.com###block-sitewideleaderboard, #div-adh-div-gpt-ad-adhesion
+kbb.com###toolbarAdLabel
+kiplinger.com##.kip-advertisement
+knowyourmeme.com###mobile-sticky-ad
+kqed.org##.components-AdLive-___AdLive__ad, .components-AudioPlayer-components-AudioBar-___AudioBar__audioBar_Ad
+ksbw.com,mynbc5.com,wbaltv.com,wdsu.com,wesh.com,wisn.com,wlwt.com,wmtw.com,wpbf.com,wvtm13.com##.ad-leaderboard, .ad-rectangle
+kutv.com,local21news.com##.index_adBeforeContent__j4lF, .index_displayAd__2OZ-
+kvoa.com###WNAd41
+kyivpost.com##.wrap > .b-title:has-text(/Advertisement/)
+ladbible.com##[class*="-margin-Advert"]
+lamag.com##.module-ad
+latimes.com,pacificsandiego.com,sandiegouniontribune.com##.google-dfp-ad-wrapper, div.GoogleDfpAd-wrapper
+lawandcrime.com###lnn-promo
+laweekly.com##.convert-media-ad
+lawtally.com##.ad-mid-sidebar
+lawyersgunsmoneyblog.com###admania_top
+legalinsurrection.com##.sidebarBlock [id^="div-gpt-ad"]:upward(2)
+legalinsurrection.com##[id^="div-gpt-ad"]
+lemonade.com###gtm_button_top_check_prices
+lifehack.org##.ad-wrap-transparent
+lifewire.com###leaderboard_2-0
+lifezette.com##.ad-widget
+liveleak.com##.advertise_main_outer
+livemint.com##.adHolderStory
+livescience.com###rightcol_top, .mod-hdr.h2, sticky-header
+livestrong.com##.js-mobile_adsense, .js-mobile_adsense2
+lrb.co.uk##.app-cta-block
+macleans.ca###ad-box-2
+mail.google.com##div[class$="powerinbox"]
+maketecheasier.com###MTE_in_content_ad
+manutd.com##.banner-ad.desktop
+marca.com##.android-banner.marca-app-banner
+marijuanamoment.net###mvp-side-wrap
+marketbeat.com###cphPrimaryContent_pnlAdSenseMiddle, #mb-bar, #pnlAdsenseFooter, [id*="pnlAd"], a[href*="NativeDisplayAdID"]
+marketbeat.com###pnlAdSenseHeader:upward(2)
+marketrealist.com##.sc-giAqnE.oPqrM:has(.ad-title)
+marketwatch.com###brass-rail, .partner-center.element--list.element, .region--advertisement
+marthastewart.com###js-site-nav-ad-wrap, .mobile-ad-unit
+mashable.com##[data-pogo="sidebar"]
+mdjonline.com##.infinity-asset-ad
+mdmag.com###flyBanner, .topAdSpacer, .wrapperAD320x50L
+mediaite.com###Mediaite_Mobile_MedRec_1, #leaderboard, #sidebar-hook-1, .o-jw-sub-promo, .o-zergnet
+medicalnewstoday.com##.css-1cg0byz, hl-adsense
+medicinenet.com###ad
+medievalists.net###big-footer-feature, .custom.ad, .pubexchange_module
+medpagetoday.com##.leaderboard-ad-fixed
+meh.com###advertisement, #advertisements
+mentalfloss.com###article-top-ad
+merriam-webster.com###recirc-bar-footer, .is_stuck.rail-abl-box, .right-ad-sticky-wrapper
+metro.co.uk###we-need-monies, .ad-slot, [class^="AdChoiceContainer__container"], [class^="index__adWrapper"]
+mexiconewsdaily.com##.ac-ads, .adinpost
+microsoft.com##.railbanner_m365.RailBanner, .skylight-entry
+minitool.com##.promotions-banner-wrap
+mint.intuit.com###advice-top-container, #article-ads, #hypothesis-testing-frame, #module-advice, #module-offers, #TopTxnOfferWidgetContainer, .WelcomeMatView, .advice.module.o2card, .adviceWidget.CardView, .inline-advice, .mcmupsell-footer, .promotions-personalized-offers-ui, .promotions-personalized-offers-ui-single-offer, .withAFooter.w2sWidget.CardView
+mlb.com##.ad-bottom-right-container, .ad-top-right-container, .ad-top-container, .p-ad
+mmafighting.com##.m-ad
+mmajunkie.com###header-ad
+modernfarmer.com##.mftopad
+modernretail.co##.incontent.ad, .leaderboard.ad
+mommyish.com###footer-mobile-ad
+moneyweek.com##.ad-leaderboard, .ad-logo-right
+motherjones.com###adblock-message, #bottom-donate, #mj-membership-widget-2, .mj-article-bottom-membership-widget, .mj-sidebar-membership-widget
+moviefone.com###leaderboard
+mprnews.org###membership-ad-frame-wrapper
+msn.com###MSN_NTP_Faster_Creative, #Microsoft_News_app, #irisbannerph, #mrr-topad-id, #msccBanner, .articlePage_eoabContent-DS-EntryPoint1-1, .dynamicRRWrapper, .interstitialAdContainer, .size234column.todayshowcasead, [data-test-id="mrr-nativead"], [data-test-id="mrr-bottomad"], div[data-nativead-placements], div[data-nativead-tracking], social-subscription-banner
+msnbc.com,nbcnews.com,today.com##.db-m.dn[style*="height"], [class*="bannerAd"]
+mtv.com###leaderboard, .ad
+mumsnet.com###leaderboard__advertising
+muraselon.com##.adloc-is-banner
+musicbusinessworldwide.com##.mb-advert__incontent
+myrecipes.com##.desktop-only.ad-title
+nascar.com###sticky-banner-container, .gallery-ad-close-container, .gallery-close-adhesion-ad
+nationalgeographic.com###StickyBoxAd, #header-ad, .ad-holder, .adSlotDynamic-slot
+nationalinterest.org##.adslot, .block-leaderboard-ad
+nationaljournal.com###articlePromo, #electionFloorPromo, #walkingHeader
+nationalobserver.com##.site-header--broadcast.site-header
+nationalreview.com##.ad-unit--leaderboard.ad-unit
+nature.com###leaderboard, .container-type-banner-advert
+nautil.us###adpayload, .leaderboard-ad-belt
+nba.com###block-globalheaderadblock, [class*="DisplayAd"]
+nbcnews.com##.article-body__content > p > em > strong > a[href*="https://apps.nbcnews.com/mobile/"], .article-body__content > p > em > strong > a[href*="https://smart.link/"]:upward(3)
+nbcnews.com##[data-test="ad-container"]:upward(1)
+nbcsports.com###topbanner, .upper-ad-module
+nbcwashington.com##.ad, .sfadSlot
+ncaa.com###mobile-ad-fixed-bottom
+ncronline.org##.paragraphs-item-house-ad
+ndtv.com##.t-md
+nesn.com###gpt-ad-mobile-medium-rectangle
+nevadawolfpack.com##.sidearm-ad-blocker-message-container
+newengland.com##.inline-text-ad
+newindianexpress.com##.scc
+newrepublic.com##.PencilAd, .article-ad-top
+news.com.au###middleAd, #module-more-in, #sticky-ad, .widget_newscorpau_ads.sidebar-right-hand-column.widget
+news.sky.com###leaderboard
+news.vice.com##.callout-header
+news.yahoo.com##.caas-da:has(#sdaAdvText-INARTICLE)
+news.yahoo.com##.vdb-player-extra-advertisement-text:upward(1)
+news.yahoo.com##[class*="$adTranslate"]
+newser.com###divGetNewserApps
+newsmax.com###adblockermessage, #nmSpecialLinksWrapper, .nmsponsorlink
+newstatesman.com##.article-footer-promotion, .header-promotion, .region-ns-offers
+newsweek.com##.block-fusion-adsnews, .msub, .promo-box
+newyorker.com###AMS_NYR_CONTENTPAGE_TEXTOFFER, #digital-editions, #position2_yrail, #rolloverAd, .ArticleFooter__adEndArticle___2_iy_, .DailyCartoonSection__adContainer___2M0dz, .SpotlightSection__adContainer___21KsF, .cm-footer__wrapper, .cne-interlude-container, .cns-ads-container, .ticker-view, .ticker-wrapper.ticker-row, [class^="Ad__"], [class*="ConsumerMarketingUnitThemedWrapper-"], [class*="consumer-marketing-unit--"]
+nextimpulsesports.com###top-ad-section
+nextshark.com##div[id^="sticky-footer-div-gpt-ad-"]
+nexusmods.com##.areplacer
+nfl.com###experienceUpgradePromo, .bling, .yui3-nfl-rewards-drivebar-top-bar-wrapper
+nhl.com##.ad, .ad--250-empty
+nydailynews.com##.ft--cta, .pb-f-ads-yieldmo, .rh-ad, div[data-pb-name^="Taboola"]
+nypost.com##.ad-slot--billboard, .ad-slot, .is-sticky.d-block-lg.d-none.billboard-overlay, div[id^="outbrain_widget_"]
+nytimes.com###HPBottom2, #HPHalf, #NYT_MAIN_CONTENT_2_REGION, #Top, #TopAd, #acm-wrapper, #bottom-wrapper, #digital_hoverCraft, #dock, #dual_hoverCraft, #duallink, #gatewayUnit, #recipeDetailsPromoSlot, #story > #NYT_ABOVE_MAIN_CONTENT_REGION, .BlockAdvert-adContainer--1aZlM, .InlineMessage-inline--2ysnq, .ResponsiveAd-topAd--3WpE4, .ad, .css-1q6mid5[href*="/subscription"], .css-ein641, .css-gx5sib, .g-ad-wrapper, .gift-article-button, .max300.min300.iframe-holder, .nytcp-opt, .opinion-c-col-bottom-region, .ribbon-ad-container, .subColumn-2.noBackground.mobilePromo.nocontent, .text-ad, BlockAdvert-ad--2QvJV, [id^="dfp-ad-"], [id^="story-ad-"], div[data-testid^="inline-message"]
+nytimes.com###site-content #story >.css-1wspfld:has-text(/Subscribe now/)
+nytimes.com##[href*="subscription/cooking.html?campaignId"][data-uri*="nyt://promo"]:upward(1)
+nytimes.com##body > #app .dfp-ad-top-wrapper.ad:upward(2)
+nzherald.co.nz##.pb-ad-curated
+observer.com###header-ad-banner, .mobile-adhesion-unit
+okcupid.com###footer-cta-container, #incognito_masthead, #leaderboard_container, .has-match-migration.sidebar-with-card-view.page-aside, .likes-you-paywall-explainer-cta, .navbar-boost, .qmcard-blurb, .upgrade-link
+okmagazine.com##.ad-vertical:upward(1)
+okmagazine.com##.site-header__leaderboard
+okmagazine.com##aside [id*="div-gpt-ad-"]:upward(2)
+onlinesearches.com##.top-ad-choices-container
+openculture.com###leaderboard_div, .advertisement_notice, .framearound_ad_in_post
+owlcation.com###stickyfooterad
+pagesix.com###footer-promo, #outbrain_widget_0, .is-sticky.billboard-overlay
+parents.com##.lazyAd
+partitionwizard.com##.promotions-banner-wrap
+pastemagazine.com###bottom-leaderboard-rectangle-container
+patch.com##.client-ad-container
+pbs.org###readthisnext, .fea__alt.fea__narrower--zad.fl-ad, .sidebar-advertisement
+pcgamer.com##[class^="slot"]
+pedelecs.co.uk##.banner.advert
+pgachampionship.com##.MpsAd-wrapper
+pgatour.com##.js-ad, .leaderboard-banner-ad
+pharmaceutical-technology.com##.box_layout_ad
+philly.com###a1-top-furniture, .ad__leaderboard, .js-toggle-ad, .pic.bg1.type3.banner_small, .shift-right--700, .shift-right--900
+phys.org###rank, .notice
+pinknews.co.uk##.ad-slot_inline-mpu
+pjmedia.com##.article-mobile-middle-ad-container, .article-mobile-top-ad-container, .header-ad-container
+player.fm##.top-promo
+podtail.com##li.advert
+pokernews.com##.virgutis
+politico.com###widgetPromoCarousel, .story-continued, .story-interrupt.pos-alpha.format-s
+politifact.com##.o-disruptor
+popculture.com##.modernInContent
+popsci.com###in-content-ad-0, #in-content-ad-1
+popularmechanics.com###pageBanner, .ad-gpt-main
+post-gazette.com##.mb25.pgevoke-story-rightrail-ad1, .pgevoke-story-rightrail-stickybox > .mb25, .pgevoke-story-topads-banner
+poynter.org##.ad_section
+pressdemocrat.com##.block-1-ad, .mobile-adhesion-ad
+priceonomics.com###bottom-ad, #lfs-wrapper
+pro-football-reference.com##.adblock
+propublica.org##.donate-links, .promotion
+prospect.org###ad-top, #in-article-ad, .rich_footer_q2.rich_footer_q, .rich_footer_q4.rich_footer_q
+prospectmagazine.co.uk##.advert--in-copy, .advert, .advertisement
+psmag.com##.m-header--coverlines-container, .m-in-content-ad, .m-in-content-ad--slot, .m-sidebar-ad
+psychologytoday.com##.advertisement-label, .block-pt-ads, .flag-actions
+quora.com##.ViewInAppLink, .feed_item.AdStory.FeedStory
+qz.com###marquee-ad, .app-promo, .inline-ad
+racked.com##.m-ad
+radaronline.com##aside [id*="div-gpt-ad-"][data-is-ad="true"]:upward(2)
+rappler.com###rappler3-common-desktop-top-ad
+rasmussenreports.com##.ad728x90, .narrow-cta.button-sprite
+ratemyprofessors.com##.mobileAppPromo, .promotionDesktop.promotion
+rawstory.com###kindest-container, .full-post-ftp-ad, .recent-post-widget-ad, .story-page-embedded-ad
+rd.com##div[id^="listicle-between-cards-ad"]
+realcleardefense.com##.RC-AD-TOP-BANNER.RC-AD
+reason.com###google_ads_div_Home_rectangle_1, #leaderboard
+recode.net##.m-ad
+reddit.com##.dfp-ad-container, .listingsignupbar.infobar, .premium-banner-outer
+regex101.com##._234pj.y-FD0
+religionnews.com###div-gpt-ad-leaderboard_banner:upward(3)
+remezcla.com##.adUnitF
+researchgate.net##.lite-page-ad
+retailmenot.com##[class*="AdSlot__AdSlotContainer-"]
+reuters.com###reutersAppBanner, .DPSlot_container, [class*=".GetTheAppBanner_get-the-app-banner"], .RecircRibbon_container, .StandardArticleBody_dp-slot-inline_eUPBt.DPSlot_container_2dHIN, .get-the-app-banner_1LusN, [class*="ArticleBody__aside-registration-prompt"], [class*="RegistrationPrompt__inline"], [class*="ad-slot__container"]
+reuters.com##.module-header:has-text(/Advertisement/):upward(1)
+reuters.com##[class^="SpacingContainer__container"] > [class^="AdSlot__container"]:upward(1)
+reviewjournal.com###rjth-region-under-article-content, .rj-ads-wrap-sq
+revolver.news##.ad-column-desktop
+revolvermag.com##.full-ad-wrapper, .st-ad-wrapper
+rockpapershotgun.com##.leaderboards
+rollcall.com##.float-footer-ad-wrap, .leaderboard
+rollingstone.com##div[id^="adm-inline-article-ad"] + p
+rotowire.com##.ad-standard.full-width
+rotoworld.com##.RW_ad300
+rugerforum.net##.page tbody:has-text(/Advertisements/)
+salon.com##.style__inContentAdMain___1xJjm, .style__topAds___3GrOy
+sammobile.com###closeAd
+samsclub.com##.sc-pencil-ad
+sciencedaily.com##.bottom-rectangle, .half-page, .impact-unit-wrapper, .mobile-middle-rectangle, .unit1, .unit2
+sciencenews.org##.block-sn-ad-blog-wrapper
+scientificamerican.com##.aside-banner, .banner-leaderboard, .global__toaster-ad, .is-sticky.home-banner, .toaster-ad
+scmp.com##.advert, .article-list__inline-ad, .details__topics-ad, .header-ad-slot, .inline-ad-container, .mobile-wide-ad-container-1, .oop-ad-slot-1, .oop-ad-slot-2, .page-container__left-native-ad-container, .super-section__header-ad-slot-wrapper
+screendaily.com###div-gpt-billboard
+screenrant.com##.ad-zone, .ad-zone-container
+seattletimes.com##.ad-continue-link, .native-ad-article, .top-ad-fixed
+sedsports.com###ads_overlay, #awtsbox
+seeker.com###header-ad, .ad-container
+seekingalpha.com###DFP_1, #article-left-slot-2, #f-and, #f-ios, #midArticleAdContainer, #news-left-slot-1, #news_headlines, .and-svg.app-and, .sa-app-banner-directive, .sa-uppercase.sa-article-read-full-article-btn, [data-test-id="ad-slot-list"], [data-test-id="recommended-section"], [id^="ad-slot-"]
+self.com###box-ad-sidebar\ ads-container-item, .cns-ads-stage
+seriouseats.com##.bottom-sticky-ad, .custom-aba, .leaderboard
+si.com##.promo.container-full-width.bucket.component
+siliconrepublic.com###leaderboard
+similarsites.com###sticky_install_div
+sitepoint.com##.google-dfp-ad
+slate.com###plus-upsell-adblock, .ad--inArticleBanner, .kicker-promo--non-member.kicker-promo, .tablet-ad
+slickdeals.net###crt-adblock-a, #crt-adblock-b, #rightcol-300x250-A, #searchResults > .extensionSearchBanner, .ab, .extension.announcementBar, .injectedAd.dividerSection, .omegaBanner
+sltrib.com##.pb-f-sltrib-ad-v2
+smallnetbuilder.com###leaderboardspacer
+smithsonianmag.com###ATF_300x250_300x600_300x1050, #InArticle_300x50_320x50_300x250, .OMZ-journeys-right-rail-ad
+smithsonianmag.com##div:matches-css-before(content: "Advertisement")
+snappea.com##.qrBox
+snopes.com##.proper-ad-unit
+sofrep.com##.sofrep-content-ad
+southernliving.com##.ad-title
+southlive.in##.sample-ad, .side-bar-ad
+space.com##.partner-banner
+spectator.co.uk##.middle-promo, .subs-tease, .widget_advert
+spin.com##.ad-container, .ad-holder, .footer-ad-holder, .sidebar-bg
+splitsider.com,thebillfold.com,thehairpin.com##.leaderboard__wrapper
+sports.yahoo.com###defaultLREC2-9-wrapper
+sportsnet.ca###ad_bigbox_within_articles_container
+standard.co.uk###frameInner > div:has([data-size-key="TOP_BANNER"])
+standard.co.uk###leaderboard, #mpu, #mpu1_parent, [data-ad-unit-path]
+standard.co.uk##article > div:has([data-size-key="TOP_BANNER"])
+staradvertiser.com###top-anchor, .box-ad, .evie-widget-ad
+statnews.com##.header-ad-wrap, .sponsored.teaser, .stat-form-inline, .statplus.read-more
+statnews.com##.recirculation-trending .teaser.sponsored + .teaser:style(display: table !important;)
+steamplay.*,streamp1ay.*,streamplay.*,streanplay.*##.ad
+steelersdepot.com###leader-wrap
+stereogum.com##.ad-container, .ad-holder, .ad_desktop_placeholder, .footer-ad-holder, .top-ad-holder
+stocknews.com##.right-margin-ad
+stripes.com##.ad-notice
+studyfinds.org###widget_sfspot-2, .widget_custom_html, .sfspot
+stuff.co.nz###js-story__ad-storyrec, .adfeedback
+sucuri.net,tailopez.com###olark-container
+supercall.com###mobile-ad-container-primary
+syfy.com##.layout__top-ad
+talkingpointsmemo.com##.BlockNag, .CommentsNotice, .SideAd
+tampabay.com##.advertising-flag
+tampermonkey.net##.ad-changelog-block, .ad-changelog2
+tass.ru##.adsSlot300600
+tasteofhome.com###subscribe-to-magazine-sticky, .CMRightRail-AD, .header-banner-container, .rd_header_ads, .sticky-bottom.recent-article
+tastingtable.com###mobile_sticky_bottom, #sideReel
+techcrunch.com##.ad-cluster-container, .ad-unit
+techgenix.com###featured-links
+techgenix.com##.ezoic-ad.sidebar_middle, [id*="ad_pos_"]:upward(2)
+technet.microsoft.com###msccBanner
+technologyreview.com##.article-sponsored-content-list, [class^="headerTemplate__leaderboardRow"]
+tedium.co##.md-adbox
+teenvogue.com##.ad-failsafe-wrapper, .expanded.riser
+telegraph.co.uk###message, .adblocker-message, .subscribe-banner
+telemundo.com##.__hub--ad, .ad--MAIN, .ad--MULTI, .ad-container, .banner-sticky-bg
+texasmonthly.com##.article-ad-wrapper, .article-end__section, .close-mab, .promo-in-body, .promo-inline, .promo-topper, .promo__sticky-banner
+texastribune.org##.col_adunit300x250, .site_ad--gray, .site_ad--wrapper
+the-sun.com,thescottishsun.co.uk,thesun.co.uk,thesun.ie###articlempu, .billboard, .dfp-ad-container, .dpa-variant-sidebar.digital-personalisation, .lazyloaded.sim-module-wrapper
+theatlantic.com###paywall, .injector-promo, .js-inject-promo.injector-promo-wrapper--article-top, gpt-ad
+theatlantic.com##body[class*="Gate"]:style(overflow: auto !important;)
+theaustralian.com.au###header-ads
+theawl.com###ad-top
+thebalance.com,thebalancecareers.com,thebalanceeveryday.com,thebalancesmb.com###mntl-leaderboard-spacer_1-0
+thebiglead.com##.mobile-instream-ad-holder-single
+theblast.com##.bHjuUC, .hPZcHh, .lmmbBl
+theblaze.com##.ad-top-padding, .recommended_sponsored
+thebump.com##.dartAdTop, .in-article-promo
+thecinemaholic.com##.gridlove-ad-below-header
+thedailybeast.com##.ConnatixAd, .DEPRECATEDAdSlot, .PageTopAd, .SimpleAd
+thedodo.com###header-ad, .ad-container
+thefederalist.com###head-ad-space, #scrollable_box_asd, .perma-ad-wrapper
+thefreedictionary.com###anchorad
+theglobeandmail.com###c-ad--flex-gpt-2, .c-ad, .expB.adb-wrapper
+thegrio.com##.adcontainer
+theguardian.com###end-of-year-fundraiser-2021, #reader-revenue-links-footer, #reader-revenue-links-header, .amp-ad-container, .new-header__cta-bar, [id^="dfp-ad--"]
+thehackernews.com##.ad_two
+thehill.com###article-recommendation, #dfp-ad-mos_1-wrapper, #dfp-ad-mos_2-wrapper, #dfp-ad-mosad_1
+thehill.com##p:has-text(/Sponsored/)
+thehockeynews.com##.block.ad
+thehuddle.com##.sticky-header-ad-above-nav-extra-space--resize.sticky-header-ad-above-nav-extra-space
+thekitchn.com##.StickNSlideContainer, .StickyHeadline, .js-dfp-ad--content, .js-post-toast
+thelibertydaily.com##.paid-subscriber
+themarysue.com###unit-sidebar, .unit-sidebar-bottom.gpt-unit
+themonroetimes.com##.adunitContainer
+themoscowtimes.com###TMTtoolbarAd
+thenation.com##.ad-wrap, .current-issue.indents.indent.left, .donate.btn-yellow.btn
+thenationalpulse.com##.code-block
+theplayerstribune.com##.ArticleSponsor__Container-x5id9j-1
+thepostmillennial.com###leader-mot, #tpm-video-player-slot, .commercial, .contributions-container, .mot-container, .mot.opacity-0, .mot.opacity-100, .netizen-slot, .publicity, .revcontent-slot, .surfsharkcontent
+theregister.co.uk###ad-condor, .ad-eagle, .ad-falcon, .faux-article
+thescore.com##.Ad__bigbox--3DeHj, .Ad__container--2fhQb, .ad-tile, .article-sponsor-info, .tablet-leaderboard
+thespruce.com,thesprucecrafts.com,thespruceeats.com,thesprucepets.com###leaderboard--header_1-0, .leaderboard
+thestar.com.my###pd-embed-slider, .Ads-slot, .alpha__big-box, .alpha__global, .featured-alphas, .partner-contents__body
+thestrad.com###promo-banner
+thestreet.com###lower-ad-banner, .m-ad-adhesion, .m-ad-outofpage, .main-nav__header-ad, .sticky-top-ad-wrap
+theverge.com##.m-ad
+theweek.com###HPPromoBox, #us60-test, #us77-test, .ad_wrap, .col300_4free, .oop-ad, .top-leaderboard-container, .top-leaderboard-section, .zerg-colm
+thewirecutter.com##.ad-728x90
+thisisinsider.com###editorial2, .ad-subnav-container
+thrillist.com###header-ad, #header-ads, .ad-container, .stack-ad-container, .stack-ad-placeholder
+time.com###ad-homepage-content-well, #pushdown-ad, #time_paid_content-2, #time_paid_content-3, .google-ad-iframe.module, .left-rail-ad__wrapper, .subscribe-link-container
+tmz.com###ad2, #smartbanner, .app-links, .clearfix.partner-headlines-row, .masthead-ad
+tomsguide.com,tomshardware.*###Ribbon_ad, #responsive_ad
+torontolife.com##.ad-frame--leaderboard
+totalfratmove.com###mobile-bottom-ad
+townandcountrymag.com##.embed-related-content
+trendingpolitics.com##div.content-below-ad
+tripadvisor.*###taplc_header_banner_ad_rr_responsive_0
+trustedreviews.com##.ad-hidden-tab.ad-hidden-mob, .advert, .ipc-advert
+tunein.com###downloadApp, #premiumConversion
+tutsplus.com##.post__article-ad
+tvguide.com##.ad-dfp
+tvline.com##.pmc-adm-goog-pub-div
+tvshowsace.com##[id^="sticky-footer-div-gpt-ad-"]
+twitchy.com##.ad, .ad-300x250, .ad-728x90
+univision.com##.ad_wrapper
+uproxx.com###woven-leaderboard-wrapper, .fixed.uproxx_sticky_ads.uproxx_iframe_ads, .uproxx-retention-embed.uproxx-retention-unit, .uproxx_iframe_ads_wrapper_top.uproxx_iframe_ads_wrapper
+ups.com##img[alt="Promotion"], img[alt^="Affiliate"]
+usatoday.com###partner-poster-0, #read-this-next, .partner-placement, .sponsor, [aria-label="advertisement"]
+usatoday.com##[id*="ad-slot-"]:upward(1)
+usgamer.net##.advert-container
+usnews.com###ac-lre-player-ph, #bfad-slot, #sailthru-recommendations-widget, [class*="ad-spacer__AdSpacer-"], [class*="Ad__Container-sc"]
+vanityfair.com###AMS_VYF_ARTICLE_INTEGRATED_END, #AMS_VYF_ARTICLE_INTEGRATED_INSTREAM, #AMS_VYF_GLOBAL_FOOTER, #AMS_VYF_GLOBAL_HEADER, #AMS_VYF_HOLLYWOOD_FOOTER, #AMS_VYF_INLINE_PROMO, #AMS_VYF_INLINE_TEXT, .ad--in-content, .ad--out-of-page, .component-riser, .component-sponsored-links, .consumer-marketing-unit, .consumer-marketing-unit--cm-footer, .consumer-marketing-unit--display-hero, .paywall-bar-failsafe, .paywall-growler, [class*="StickyHeroAdWrapper-"]
+variety.com###leaderboard, #leaderboard-no-padding, .ad-below-tags, .google-publisher.adma, .l-header__leaderboard
+vegetariantimes.com##.m-in-content-ad-row
+velonews.com##.advert
+verdict.co.uk##.fixed-top-ads, .in-article-text-promo, .top-leaderboard
+verticalmag.com##.mhm-ad
+vice.com##.vmp-ad
+vid.me##.android-install-banner
+vidoza.net###asg-push-frame5
+vidsrc.me###adbox_desktop
+viewfromthewing.com##.advertiser-disclosure-link, .div-gpt-ad-adhesion-leaderboard-wrap, .widget_boardingpack_ad_manager.widget
+vimeo.com##.app_banner
+vogue.com##.ticker-view
+w3schools.com###skyscraper
+walmart.com###sponsored-container-top
+warhistoryonline.com###fader, .inad
+warriortrading.com###someone-purchased
+washingtonexaminer.com##.desktop-ad-container, .desktop-ad-undertone, .legacy-sidebar-promo, .prompt-content, .upnext, .visible.basic.cp-prompt
+washingtonian.com###ad_pos_targeted_in_article, .dfp_ad_pos, hr.style-2.wash-separator
+washingtonpost.com###gift-share-shortcut, #gift-share-user-education-control, #gift-share-user-education, #leaderboard-wrapper, #recommended-toast, #slug_leaderboard, .ad, .bigbox-wrapper, .content-subscription, .ent-ad-container, .html5.position-rel.game-module.right-rail, .module.image-promotion.component.curved, .outbrain-wrapper, .pb-ad-container, .pb-f-ad-leaderboard, .promo, .softwall-overlay, .wp-column.partners-holder, [data-qa="gift-share"]
+washingtonpost.com###slug_leaderboard_1, wp-ad#slug_flex_ss_bb_hp:upward(2)
+washingtonpost.com##.grey-bg:has(wp-ad)
+washingtonpost.com##.hide-for-print:has([data-qa="inline-subs-bg"])
+washingtontimes.com##.breaking-news .sponsored-container:upward(2)
+washingtontimes.com##.connatixcontainer, .piano-fixed-footer-one, .piano-in-article-reco, [class*="index__adWrapper--"]
+washingtontimes.com##.page-headline > .sponsored-heading:upward(1)
+wccftech.com##.sidebar-ad
+wdrb.com###WNAd105
+wearemel.com##.promo
+weeklystandard.com##.ad, .block.form.widget, .cover, .featured-cover, .featured-teasers, .fixed-bottom-ad
+wehavekids.com###stickyfooterad
+weny.com###WNAd1, #WNAd41, #WNAd43, #WNAd52
+whattoexpect.com###gptAd2, #gptAd3
+wheretraveler.com##.region-top-leaderboard
+wikia.com###WikiaBarWrapper, .fandom-app-smart-banner
+wikipedia.org##.cn-WikiLovesPride2019, .cn-fundraising, .frb
+wiley.com##.advert-leaderboard__container
+windowscentral.com##.article-leaderboard, .header-top-alert-bar, .header-top__offer
+wired.co.uk##.ad__main
+wired.com###paywall-growler, #wiredwidgetsecommerce-2, #wiredwidgetsecommerce-3, #wiredwidgetsmarketing-3, .ad-stickyhero, .advertisement__leaderboard, .affiliate-links-component, .consumer-marketing-unit--article-mid-content, .consumer-marketing-unit--cm-footer, .consumer-marketing-unit--display-rail, .insider, .js-post-listing-rad, .js-prefooter-rad, .magazine, .paywall-container-component, .rad
+wired.com##:xpath(.//*[@data-js="leaderboard"])
+wkyc.com###article_atf, #article_atf_1, #article_mid1_0, #article_mid1_1, #article_mid2_0, #article_mid2_1
+wmur.com##.ad, .ad-container, .ad-leaderboard
+wncn.com##.row-leaderboard.row
+wnd.com###IC3-ad, #Top-ad, #div-gpt-ad-ATF_MPU_1, #div-gpt-ad-BTF_MPU_inArticle, .sponsor, .top-ad-container
+wolframalpha.com###headerad-pro
+wsj.com###comments_ad, #cx-article-cover-image, #cx-candybar-wrapper, #cx-mktg-tile, #cx-notification, #cx-popup, #cx-what-to-read-next, #expNav, #hat_tab_wsj, #in_ad_col_a, #in_ad_col_b, #saving-united-coupon-list, .WSJTheme__adContainer_39QoSCiFRHj0OwE7STJ23b .WSJTheme__adWrapper_2v6EA8giE6Pw9SoNUltRuT, .WSJTheme__onboarding-banner_2iniaUJWnOXdS0jqStuxs2, .banner-ad, .bing-native-ad, .inno-adhesive-container, .innovation-mojo-ad-wrapper, .live-coverage__instream-ad, .nc-exp-ad, .ob_strip_container.SB_2, .popC.connect.popClosed.popClose, .responsive-ad-container, .space-bottom.mktg-tile, .toggleBtn, .topLinks, .wsj-ad, .wsj-body-ad-placement, .wsj-immersive-ad-placement, .wsj-native-strip, .wsj-responsive-ad-wrap, .wsj-responsive-nav-circ-wrap, .zonedModule[data-module-zone="moatAds"], .zonedModule[data-module-zone="prebid"], [class^="WSJTheme--ad-container-"], [class^="WSJTheme--slide-related-ad-container-"], [class^="style__wsj-nav-promobottom"], [class*="style--wsj-nav-promobottom--"], div[class^="WSJTheme--adWrapper--"], [id*="wrapper-AD_LIVECOVERAGE-"]
+wsj.com###wrapper-AD_PUSH, [id^="wrapper-INLINEIMM_"]:upward(1)
+wsj.com##div[class^="style--native-strip-"]:has-text(/PAID PROGRAM/)
+wtop.com###header_sticky_ad, #header_sticky_ad_clearfix
+wvillustrated.com###WNAd104-Sticky
+wwd.com##.wwd-in-article-ad
+www.yahoo.com##[id*="modal-sidekick-"] li span[class="sponsored"]:upward(4)
+xfinity.com##._visible.x-ui-theme--dark.upsell-filter--top.upsell-filter.flex, .ad-container
+yahoo.com###YDC-MainCanvasLeadAd-Composite, #danafarberpromo, #defaultdestLREC, #fantasyshoppromo, #get-the-app, #mega-banner, #mega-banner-wrapper, #mrt-node-Lead-2-AbPromo, #sda-LDRB, #sda-MON, #sdaAdvText-INARTICLE, #sportsshop-promo, #uh-scroll-promo, #unblock-instructions, #unblock-intstructions, #viewer-LDRB, #yset-search-upsell-container, #yucs-top-ff-promo, .H-fixed.Ad, .ginsuAd, .nr-applet-main-nav-right, .sponsored, .td-applet-canvass
+yahoo.com###viewer-LDRB-iframe, #viewer-LREC-iframe:upward(2)
+yardbarker.com###footer_ad_outer
+yoursports.*,yrsprts.*###streambutton, #watchMe, .w3-button[href*="a?watch="], .w3-center[href*="/s?watch="], .w3-center.w3-container > .w3-bar, .w3-display-middle.w3-tiny > [href^="s"], a[href*="/s.php?"], center > [href*="/bet"], center > [href*="footylight.com/game/"], img#close, [style*="overflow:hidden;margin:0 auto;position:absolute;z-index:3;"]
+yt5s.com##.is-rolledUp.js-extension.extension
+ytprivate.com##h3 > div[style="text-align: center;"]
+zerohedge.com###abd-banner, #sidebar-right-1, #sidebar-right-2, #sidebar-right-3, #sidebarleft-bottom, #sidebarleft-top, .ad-header-container, .ad-left-container, .ad__wrapper-element, .injected-ad-wrapper
+zerohedge.com##.carousel-placement [class="ad__wrapper-element"]:upward(1)
+zillow.com###app-upsell-react-module, .mobile-upsell-container
+zycrypto.com##.clickout-banner-regular_native_box
+||defenseone.com/*/adframe.js$script,domain=defenseone.com
+||menshealth.com/*/advagg_js$script,domain=menshealth.com

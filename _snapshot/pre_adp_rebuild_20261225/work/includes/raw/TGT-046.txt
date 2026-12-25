@@ -1,0 +1,156 @@
+﻿[Adblock Plus 3.13]
+! Title: 🕳 Empty Padding Remover
+! Version: 04September2026v1-Beta
+! Expires: 4 days
+! Description: Are you tired of having to scroll so much on websites, or you want to keep your eyes on more text and content at once? Or perhaps you're tired ot very large shadows on video sites when moving the mouse? If so, this list will help you a little extra bit with that.
+! Homepage: https://github.com/DandelionSprout/adfilt/blob/master/Wiki/General-info.md#-english
+
+! ——— Generic ———
+##.skille:not(html, body)
+! changeORG, indiegogoCOM, thejcCOM, icelandreviewCOM, birNO, medier24NO, knrGL, nutiminnIS
+! (https://github.com/DandelionSprout/adfilt/issues/923)
+*,~barter.vg##p:has-text(/^\xA0$/):not(:has-text(/\S/)):not(:has(img))
+! https://zh•cn•nikkei•com/politicsaeconomy/stockforex/39110-2020-01-21-09-55-57•html
+! (Exception: https://www•pixiv•net/bookmark•php)
+*##p:has-text(/^\xA0\xA0$/):not(:has-text(/\S/)):not(:has(span))
+!#if !adguard
+! https://nyheder•tv2•dk/2020-02-02-forfatter-derfor-slipper-sportsstjerner-fra-voldtaegtsanklager-uden-skrammer
+! (https://github•com/AdguardTeam/ExtendedCss/issues/159)
+*,~fandom.com##p:has-text(/^ $/):not(:has-text(/\S/)):not(:has(img, input, iframe))
+!#endif
+! As per https://developer•mozilla•org/en-US/docs/Web/CSS/:-moz-only-whitespace
+! (Exception: https://github.com/AdguardTeam/AdguardFilters/issues/119108; https://github.com/DandelionSprout/adfilt/issues/1052)
+~fandom.com,~sahibinden.com##p:empty:not([class],[id])
+!#if !env_chromium
+##p:-moz-only-whitespace
+!#endif
+! lyricsmaniaCOM, songtextemaniaCOM
+##.spacer-20:not(html, body)
+! alraiCOM
+##.space20:not(html, body)
+! talkmoreNO
+! (Exceptions: Various US local newspaper sites, https://github.com/DandelionSprout/adfilt/issues/63/#issuecomment-1086956813)
+!!!*##.spacer:not(html, body):not(:has-text(/\S/))
+!!!trakt.tv#@#.spacer
+!!!mousechief.com#@#.spacer
+! Suffixing ":empty" to it seems to work well…? (https://www•webnots•com/how-to-enable-smb-server-in-windows-pc/; 13/10/2024)
+##div[class=spacer]:empty
+! icelandreviewCOM
+##.mk-padding-divider:not(html, body)
+! https://www•sat24•com/foreloop•aspx?type=0&continent=europa
+###horizontalspace
+! https://newrepublic•com/article/156829/happened-jordan-peterson
+##.section-break:not(html, body)
+! https://mobilabonnement•dk/mobiltesten
+~simplenote.com##.wp-block-spacer:not(html, body)
+! https://www•thetravelinspector•no/news/dobler-prisen-for-nye-pass-bestill-naa
+##.spacer-block:not(html,body)
+! doktor•frettabladid•is
+~gog.com,~adultprime.com##.footer-spacer:not(html, body)
+! https://thedroidguy•com/htc-u11-troubleshooting (25/10/2020)
+##.elementor-spacer:not(html, body)
+! allersNO
+~schengenvisainfo.com##.vc_empty_space:not(html, body)
+! https://byggebolig•no/luft-luft-varmepumpe/erfaringer-med-mitsubishi-kirigamine-6-6/msg445542 (12/11/2020)
+##.body-spacer:not(html, body)
+! https://academickids•com/encyclopedia/index•php/Cream_the_Rabbit (Though the source page is unsalvageable, the general spirit of the entry remains applicable•)
+##.spacer150px:not(html,body)
+! https://travservice•dk/kriterium-og-mesterskab-for-danmark/ (01/10/2024)
+##.et_pb_divider:not(html,body)
+! https://companieshousecyprus•com/company/C189321/ (14/10/2024)
+##div.dfd-spacer-module:empty
+! https://tvtropes•org/pmwiki/pmwiki.php/VideoGame/WarioWareGold
+###top_container_spacing:empty
+
+! ——— Site-specific ———
+indiegogo.com#?#h3:has-text(/^\xA0$/):not(:has-text(/\S/))
+indiegogo.com#?#h2:has-text(/^\xA0$/):not(:has-text(/\S/))
+kentonline.co.uk##.clearfix + .clearfix
+kentonline.co.uk##.line + .clearfix
+skiinfo.*,onthesnow.*##.clear
+alarabiya.net#?#.main-content > section:not(:has(a))
+theweatheroutlook.com##.row20
+appleinsider.com#?#.cfix:has-text(/^\xA0$/):not(:has-text(/\S/))
+ice.no##.air-block
+tnt-tv.no,tnt-tv.dk##.desktop_element.promo
+tnt-tv.no,tnt-tv.dk##.logos
+tnt-tv.no,tnt-tv.dk##.tabs_placeholder
+dyrevennene.no##.td-footer-wrapper
+replacementdocs.com#?#.forumheader3:not(:has(img)):not(:has-text(/\S/)):not(:has(input))
+transfermarkt.com##.clearer
+sat24.com###headermenu
+freedownloadmanager.org###unite
+deviantart.com##iframe[title=DealerAdIframe]
+drhell.web.fc2.com##br
+!#if !env_mobile
+eeconomy.gr##.bgnav:style(max-height:40px!important)
+!#endif
+! https://www•feltet•dk/nyheder/dansker_enig_i_kritik_svaert_ved_at_se_hvad_de_har_at_goere_her/
+feltet.dk##iframe + div[style*="height: 80vh"]:style(height: unset !important)
+!#if env_mobile
+! https://sims•fandom•com/wiki/Special:RecentChanges?hidebots=1&limit=1000&days=30&enhanced=1&urlversion=2
+fandom.com##table[data-mw-revid]:style(margin-left:0!important)
+!#endif
+! For listings with 2 or more related/size notices
+rule34.xxx###status-notices > br:empty
+!#if !env_mobile
+pixiv.net##div[class*=" "]:empty:has(+ aside + aside)
+sims.fandom.com##table[data-mw-revid]:style(margin:2px!important)
+!#endif
+
+! Disqualified entries due to breakage of regular content (Example given)
+!!! *##p:has(br):not(:has-text(/\S/)):not(:has(span)):not(:has(img)) (Caused newlines to fail to work in Slack)
+
+! Media player gradient removals
+viaplay.*##.backdrop-bottom
+telenor.no##section.banner-hero > .gradient
+hbomax.com#?#.vjs-control-bar:style(background: none !important)
+hbomax.com#?#.video-js ~ div:style(background-image: none !important)
+disneyplus.com##.controls__header::before
+disneyplus.com##.controls__footer::before
+disneyplus.com##.fadeIn::before
+rakuten.tv#?#div[data-testid^=video_controls_]:style(background:none!important)
+channel4.com###playerContrastOverlay
+footstreams.*,embed.st##.jw-controls-backdrop:style(background:none!important)
+! netflixCOM
+##.title-episode-gradient:not(html, body)
+netflix.com##div[class^=watch-video--][class*="-container "]:style(background-image: none !important)
+! tv•nrk•no
+##.ludo-layout__gradient:not(html, body)
+tv.nrk.no##:is(.episode-info-gradient,.tv-layout-fill):style(background:unset!important)
+! svtplaySE
+##div[class*=VideoPlayerNew__ui-container--visible]::after
+! viafreeNO
+##.player-bottom-gradient:not(html, body)
+! arenan•yle•fi
+*#?#.playkit-bottom-bar:style(background: none !important)
+*#?#.playkit-top-bar:style(background: none !important)
+! https://www•bbc•com/reel/video/p084pp2h/the-airport-for-celebrities-you-never-knew-existed
+##.p_gradientLayer:not(html, body)
+! https://www•mewatch•sg/watch/Nella-the-Princess-Knight-S2-E18-Piece-of-Cake-Tale-of-Two-Nellas-276115
+##.player-block__fader:not(html, body)
+! https://positivr•fr/plant-moms-les-conseils-pour-verdir-nos-interieurs-fleurissent-sur-tiktok/
+##.c-controls__background:not(html, body)
+! YouTube on PC
+www.youtube.com,35.190.94.206,206.94.190.35.bc.googleusercontent.com##head:has(meta[property$=":video:url"]) + body div[class*="-gradient-bottom "]
+www.youtube.com,35.190.94.206,206.94.190.35.bc.googleusercontent.com##head:has(meta[property$=":video:url"]) + body div[class$=-gradient-bottom]
+##div[class^=ytp-gradient-]
+! https://github.com/AdguardTeam/AdguardFilters/issues/185410
+www.youtube.com,35.190.94.206,206.94.190.35.bc.googleusercontent.com##.ytp-time-display > span:style(font-weight: 800 !important; text-shadow: black 0 0 3px !important)
+! T-We
+twe.no##div[style*=overlayFadeTo]:style(--overlayFadeTo: none !important)
+! HBODiscovery Max
+play.max.com,hbomax.com##div[class*=Gradient-Beam-]:empty
+play.max.com,hbomax.com##div[class^=ProtectionLayer]
+hbomax.com##div[data-testid=protection_layer]
+! https://www•nrk•no/sport/1.17139838 (23/11/2024)
+www.nrk.no##.nrkno-player-controls__bar::before
+! play•tv2•no (27/08/2025)
+play.tv2.no##div[data-testid=player-controls]::before
+! Twitch on PC
+www.twitch.tv##div[data-a-target=player-controls]:style(background:unset!important)
+www.twitch.tv##.top-bar:style(background:unset!important)
+! DR TV
+dr.dk##.player-overlay:style(background:0!important)
+! ARD Mediathek
+de##.ardplayer-background

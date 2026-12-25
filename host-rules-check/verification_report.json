@@ -1,0 +1,134 @@
+{
+  "checked_at": "2026-12-25T12:52:21.724Z",
+  "engine": {
+    "package": "@adguard/tsurlfilter",
+    "version": "7.0.1",
+    "agtree_version": "5.0.1",
+    "kind": "non-DNS content-blocking/network filtering engine (Engine, not DnsEngine)"
+  },
+  "input": {
+    "file": "host-rules.adp.txt",
+    "bytes": 848510,
+    "sha256": "56264509e69a42302c9e2a99561834db277476b39a20ac1dfba64f5b1cf9ad5f",
+    "header_lines": 6,
+    "rule_lines": 39786,
+    "rules_all_lowercase_hostnames": true,
+    "rules_all_strict_adguard_domain_block_shape": true
+  },
+  "modes": [
+    {
+      "compatibility": "CoreLibs",
+      "engine_rules_count": 39786,
+      "conversion_errors": 0,
+      "conversion_error_examples": [],
+      "exact_document_requests_checked": 39786,
+      "exact_script_requests_checked": 39786,
+      "synthetic_subdomain_document_requests_checked": 39786,
+      "exact_document_matched_as_host_level_network_rule": 39786,
+      "failures": {
+        "exactDocument": {
+          "count_at_least": 0,
+          "examples": []
+        },
+        "exactScript": {
+          "count_at_least": 0,
+          "examples": []
+        },
+        "subdomainDocument": {
+          "count_at_least": 0,
+          "examples": []
+        }
+      },
+      "passed": true
+    },
+    {
+      "compatibility": "Extension",
+      "engine_rules_count": 39786,
+      "conversion_errors": 0,
+      "conversion_error_examples": [],
+      "exact_document_requests_checked": 39786,
+      "exact_script_requests_checked": 39786,
+      "synthetic_subdomain_document_requests_checked": 39786,
+      "exact_document_matched_as_host_level_network_rule": 39786,
+      "failures": {
+        "exactDocument": {
+          "count_at_least": 0,
+          "examples": []
+        },
+        "exactScript": {
+          "count_at_least": 0,
+          "examples": []
+        },
+        "subdomainDocument": {
+          "count_at_least": 0,
+          "examples": []
+        }
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "previous_output_regression": {
+    "sha256": "e47a61c0d73a05b9bab782a369768f2d72b0d0a61efdfe8c44a45b1c4ef5ff12",
+    "rule_lines": 39787,
+    "uppercase_rule_lines": 54,
+    "rules_not_matched_by_lowercase_document_request": 54,
+    "failed_rules": [
+      "||tour.SweetDiscreet.com^",
+      "||itc.InsightTrailco.com^",
+      "||AUSpolice.com^",
+      "||BRApolice.com^",
+      "||COMpolice.com^",
+      "||COMpolice.net^",
+      "||CYPpolice.com^",
+      "||EGYpolice.com^",
+      "||ETHpolice.com^",
+      "||GEOpolice.com^",
+      "||INDpolice.com^",
+      "||LUXpolice.com^",
+      "||LUXpolice.net^",
+      "||PAKpolice.com^",
+      "||USApolice.com^",
+      "||protection.ASpolice.com^",
+      "||protection.AUpolice.com^",
+      "||protection.AZpolice.com^",
+      "||protection.BTpolice.com^",
+      "||protection.BYpolice.com^",
+      "||protection.CApolice.com^",
+      "||protection.CCpolice.com^",
+      "||protection.DKpolice.com^",
+      "||protection.ESpolice.com^",
+      "||protection.FRpolice.com^",
+      "||protection.FXpolice.com^",
+      "||protection.GApolice.com^",
+      "||protection.HKpolice.com^",
+      "||protection.HNpolice.com^",
+      "||protection.ILpolice.com^",
+      "||protection.ITpolice.com^",
+      "||protection.JMpolice.com^",
+      "||protection.KYpolice.com^",
+      "||protection.LApolice.com^",
+      "||protection.LBpolice.com^",
+      "||protection.LCpolice.com^",
+      "||protection.LIpolice.com^",
+      "||protection.LRpolice.com^",
+      "||protection.LSpolice.com^",
+      "||protection.LVpolice.com^",
+      "||protection.MApolice.com^",
+      "||protection.MDpolice.com^",
+      "||protection.MEpolice.com^",
+      "||protection.MNpolice.com^",
+      "||protection.NApolice.com^",
+      "||protection.NCpolice.com^",
+      "||protection.NZpolice.com^",
+      "||protection.PApolice.com^",
+      "||protection.PGpolice.com^",
+      "||protection.SBpolice.com^",
+      "||protection.TNpolice.com^",
+      "||protection.TOpolice.com^",
+      "||protection.VApolice.com^",
+      "||protection.VIpolice.com^"
+    ],
+    "explanation": "The old compiler output kept mixed-case hostnames such as ||AUSpolice.com^. The network engine did not match them against https://auspolice.com/. All such rules were normalized to lowercase before the rebuilt compilation."
+  }
+}

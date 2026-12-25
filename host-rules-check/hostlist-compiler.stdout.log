@@ -1,0 +1,135 @@
+i Starting @adguard/hostlist-compiler v3.0.0
+i Starting the compiler
+i Configuration: {
+    "name": "Blocklist",
+    "sources": [
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-003.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-007.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-011.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-014.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-015.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-021.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-022.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-025.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-026.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-070.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-071.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-095.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-105.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-106.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-111.hosts.txt",
+            "type": "hosts"
+        },
+        {
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-112.hosts.txt",
+            "type": "hosts"
+        }
+    ],
+    "transformations": [
+        "RemoveComments",
+        "Deduplicate",
+        "Compress",
+        "Validate",
+        "TrimLines",
+        "InsertFinalNewLine"
+    ]
+}
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-003.hosts.txt
+i Original length is 14
+i Length after applying transformations is 14
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-007.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-011.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-014.hosts.txt
+i Original length is 352
+i Length after applying transformations is 352
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-015.hosts.txt
+i Original length is 15209
+i Length after applying transformations is 15209
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-021.hosts.txt
+i Original length is 78
+i Length after applying transformations is 78
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-022.hosts.txt
+i Original length is 15303
+i Length after applying transformations is 15303
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-025.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-026.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-070.hosts.txt
+i Original length is 27
+i Length after applying transformations is 27
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-071.hosts.txt
+i Original length is 76
+i Length after applying transformations is 76
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-095.hosts.txt
+i Original length is 347
+i Length after applying transformations is 347
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-105.hosts.txt
+i Original length is 4
+i Length after applying transformations is 4
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-106.hosts.txt
+i Original length is 13129
+i Length after applying transformations is 13129
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-111.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-112.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Lines trimmed.
+i Removed 48 comments
+i The list was compressed from 44545 to 39799
+i Deduplication removed 0 rules
+i Final newline inserted
+i Final length of the list is 39793
+i Writing output to C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\host-rules.compiled.txt
+i Finished compiling

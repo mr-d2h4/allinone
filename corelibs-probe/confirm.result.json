@@ -1,0 +1,1042 @@
+{
+  "versions": {
+    "tsurlfilter": "7.0.1",
+    "agtree": "5.0.1"
+  },
+  "agtree": {
+    "defaultParserOptions": {
+      "parseHostRules": false
+    },
+    "forms": {
+      "ipv4 + hostname": {
+        "line": "0.0.0.0 hosts-zero.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "hosts-zero.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "hosts-zero.test"
+          ]
+        }
+      },
+      "ipv4 explicit subdomain": {
+        "line": "0.0.0.0 sub.explicit.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "sub.explicit.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "sub.explicit.test"
+          ]
+        }
+      },
+      "loopback": {
+        "line": "127.0.0.1 hosts-loopback.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "127.0.0.1",
+          "hostnames": [
+            "hosts-loopback.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "127.0.0.1",
+          "hostnames": [
+            "hosts-loopback.test"
+          ]
+        }
+      },
+      "ipv6 loopback": {
+        "line": "::1 hosts-ipv6.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "::1",
+          "hostnames": [
+            "hosts-ipv6.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "::1",
+          "hostnames": [
+            "hosts-ipv6.test"
+          ]
+        }
+      },
+      "ipv6 unspecified": {
+        "line": ":: hosts-v6-any.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "::",
+          "hostnames": [
+            "hosts-v6-any.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "::",
+          "hostnames": [
+            "hosts-v6-any.test"
+          ]
+        }
+      },
+      "arbitrary IP (not a sinkhole)": {
+        "line": "1.2.3.4 hosts-custom-ip.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "1.2.3.4",
+          "hostnames": [
+            "hosts-custom-ip.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "1.2.3.4",
+          "hostnames": [
+            "hosts-custom-ip.test"
+          ]
+        }
+      },
+      "multiple hostnames / aliases": {
+        "line": "0.0.0.0 multi-one.test multi-two.test alias-three.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "multi-one.test",
+            "multi-two.test",
+            "alias-three.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "multi-one.test",
+            "multi-two.test",
+            "alias-three.test"
+          ]
+        }
+      },
+      "tab separated + inline # comment": {
+        "line": "0.0.0.0\ttab-separated.test # inline comment",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "tab-separated.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "tab-separated.test"
+          ]
+        }
+      },
+      "just-domain, registrable/apex": {
+        "line": "bare-apex.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "bare-apex.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "bare-apex.test"
+          ]
+        }
+      },
+      "just-domain + inline # comment": {
+        "line": "notrack.test # category",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "notrack.test"
+          ]
+        },
+        "tsurlfilterRuleFactory": {
+          "class": "HostRule",
+          "ip": "0.0.0.0",
+          "hostnames": [
+            "notrack.test"
+          ]
+        }
+      },
+      "just-domain, subdomain": {
+        "line": "www.bare-apex.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "NetworkRule"
+        },
+        "tsurlfilterRuleFactory": "NetworkRule"
+      },
+      "uppercase hostname": {
+        "line": "0.0.0.0 UPPER.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "NetworkRule"
+        },
+        "tsurlfilterRuleFactory": null
+      },
+      "wildcard is NOT hosts syntax": {
+        "line": "0.0.0.0 *.wild.test",
+        "default": {
+          "type": "NetworkRule"
+        },
+        "parseHostRules:true": {
+          "type": "NetworkRule"
+        },
+        "tsurlfilterRuleFactory": null
+      },
+      "# comment": {
+        "line": "# comment",
+        "default": {
+          "type": "CommentRule"
+        },
+        "parseHostRules:true": {
+          "type": "CommentRule"
+        },
+        "tsurlfilterRuleFactory": null
+      },
+      "! comment": {
+        "line": "! comment",
+        "default": {
+          "type": "CommentRule"
+        },
+        "parseHostRules:true": {
+          "type": "CommentRule"
+        },
+        "tsurlfilterRuleFactory": null
+      }
+    }
+  },
+  "dnsEngine_orderA": {
+    "rulesCount": 15,
+    "matches": {
+      "adblock-only.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "||adblock-only.test^"
+        },
+        "hostRules": []
+      },
+      "sub.adblock-parent.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "||adblock-parent.test^"
+        },
+        "hostRules": []
+      },
+      "block-over-host.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "||block-over-host.test^"
+        },
+        "hostRules": []
+      },
+      "allow-over-host.test": {
+        "basicRule": {
+          "allowlist": true,
+          "pattern": "||allow-over-host.test^"
+        },
+        "hostRules": []
+      },
+      "sub.allow-over-host.test": {
+        "basicRule": {
+          "allowlist": true,
+          "pattern": "||allow-over-host.test^"
+        },
+        "hostRules": []
+      },
+      "hosts-zero.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "hosts-zero.test"
+            ]
+          }
+        ]
+      },
+      "child.hosts-parent.test": {
+        "basicRule": null,
+        "hostRules": []
+      },
+      "sub.explicit.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "sub.explicit.test"
+            ]
+          }
+        ]
+      },
+      "child.sub.explicit.test": {
+        "basicRule": null,
+        "hostRules": []
+      },
+      "hosts-loopback.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "127.0.0.1",
+            "hostnames": [
+              "hosts-loopback.test"
+            ]
+          }
+        ]
+      },
+      "hosts-ipv6.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "::1",
+            "hostnames": [
+              "hosts-ipv6.test"
+            ]
+          }
+        ]
+      },
+      "hosts-v6-any.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "::",
+            "hostnames": [
+              "hosts-v6-any.test"
+            ]
+          }
+        ]
+      },
+      "hosts-custom-ip.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "1.2.3.4",
+            "hostnames": [
+              "hosts-custom-ip.test"
+            ]
+          }
+        ]
+      },
+      "multi-one.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "multi-one.test",
+              "multi-two.test",
+              "alias-three.test"
+            ]
+          }
+        ]
+      },
+      "multi-two.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "multi-one.test",
+              "multi-two.test",
+              "alias-three.test"
+            ]
+          }
+        ]
+      },
+      "alias-three.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "multi-one.test",
+              "multi-two.test",
+              "alias-three.test"
+            ]
+          }
+        ]
+      },
+      "inline-comment.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "inline-comment.test"
+            ]
+          }
+        ]
+      },
+      "notrack.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "notrack.test"
+            ]
+          }
+        ]
+      },
+      "tab-separated.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "tab-separated.test"
+            ]
+          }
+        ]
+      },
+      "bare-apex.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "bare-apex.test"
+            ]
+          }
+        ]
+      },
+      "child.bare-apex.test": {
+        "basicRule": null,
+        "hostRules": []
+      },
+      "www.bare-apex.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "www.bare-apex.test"
+        },
+        "hostRules": []
+      },
+      "UPPER.test": {
+        "basicRule": null,
+        "hostRules": []
+      }
+    }
+  },
+  "dnsEngine_orderB": {
+    "rulesCount": 15,
+    "matches": {
+      "adblock-only.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "||adblock-only.test^"
+        },
+        "hostRules": []
+      },
+      "sub.adblock-parent.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "||adblock-parent.test^"
+        },
+        "hostRules": []
+      },
+      "block-over-host.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "||block-over-host.test^"
+        },
+        "hostRules": []
+      },
+      "allow-over-host.test": {
+        "basicRule": {
+          "allowlist": true,
+          "pattern": "||allow-over-host.test^"
+        },
+        "hostRules": []
+      },
+      "sub.allow-over-host.test": {
+        "basicRule": {
+          "allowlist": true,
+          "pattern": "||allow-over-host.test^"
+        },
+        "hostRules": []
+      },
+      "hosts-zero.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "hosts-zero.test"
+            ]
+          }
+        ]
+      },
+      "child.hosts-parent.test": {
+        "basicRule": null,
+        "hostRules": []
+      },
+      "sub.explicit.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "sub.explicit.test"
+            ]
+          }
+        ]
+      },
+      "child.sub.explicit.test": {
+        "basicRule": null,
+        "hostRules": []
+      },
+      "hosts-loopback.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "127.0.0.1",
+            "hostnames": [
+              "hosts-loopback.test"
+            ]
+          }
+        ]
+      },
+      "hosts-ipv6.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "::1",
+            "hostnames": [
+              "hosts-ipv6.test"
+            ]
+          }
+        ]
+      },
+      "hosts-v6-any.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "::",
+            "hostnames": [
+              "hosts-v6-any.test"
+            ]
+          }
+        ]
+      },
+      "hosts-custom-ip.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "1.2.3.4",
+            "hostnames": [
+              "hosts-custom-ip.test"
+            ]
+          }
+        ]
+      },
+      "multi-one.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "multi-one.test",
+              "multi-two.test",
+              "alias-three.test"
+            ]
+          }
+        ]
+      },
+      "multi-two.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "multi-one.test",
+              "multi-two.test",
+              "alias-three.test"
+            ]
+          }
+        ]
+      },
+      "alias-three.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "multi-one.test",
+              "multi-two.test",
+              "alias-three.test"
+            ]
+          }
+        ]
+      },
+      "inline-comment.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "inline-comment.test"
+            ]
+          }
+        ]
+      },
+      "notrack.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "notrack.test"
+            ]
+          }
+        ]
+      },
+      "tab-separated.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "tab-separated.test"
+            ]
+          }
+        ]
+      },
+      "bare-apex.test": {
+        "basicRule": null,
+        "hostRules": [
+          {
+            "ip": "0.0.0.0",
+            "hostnames": [
+              "bare-apex.test"
+            ]
+          }
+        ]
+      },
+      "child.bare-apex.test": {
+        "basicRule": null,
+        "hostRules": []
+      },
+      "www.bare-apex.test": {
+        "basicRule": {
+          "allowlist": false,
+          "pattern": "www.bare-apex.test"
+        },
+        "hostRules": []
+      },
+      "UPPER.test": {
+        "basicRule": null,
+        "hostRules": []
+      }
+    }
+  },
+  "webEngine": {
+    "rulesCount": 21,
+    "conversionErrors": 0,
+    "matches": {
+      "adblock-only.test": {
+        "allowlist": false,
+        "pattern": "||adblock-only.test^",
+        "constructor": "NetworkRule",
+        "hostLevelNetworkRule": true
+      },
+      "sub.adblock-parent.test": {
+        "allowlist": false,
+        "pattern": "||adblock-parent.test^",
+        "constructor": "NetworkRule",
+        "hostLevelNetworkRule": true
+      },
+      "hosts-zero.test": null,
+      "hosts-loopback.test": null,
+      "sub.explicit.test": null,
+      "bare-apex.test": {
+        "allowlist": false,
+        "pattern": "bare-apex.test",
+        "constructor": "NetworkRule",
+        "hostLevelNetworkRule": true
+      },
+      "child.bare-apex.test": {
+        "allowlist": false,
+        "pattern": "bare-apex.test",
+        "constructor": "NetworkRule",
+        "hostLevelNetworkRule": true
+      },
+      "www.bare-apex.test": {
+        "allowlist": false,
+        "pattern": "www.bare-apex.test",
+        "constructor": "NetworkRule",
+        "hostLevelNetworkRule": true
+      },
+      "notrack.test": null,
+      "inline-comment.test": null,
+      "https://safe.test/?q=bare-apex.test": {
+        "allowlist": false,
+        "pattern": "bare-apex.test",
+        "hostLevelNetworkRule": true
+      },
+      "https://bare-apex.test.evil.test/": {
+        "allowlist": false,
+        "pattern": "bare-apex.test",
+        "hostLevelNetworkRule": true
+      }
+    }
+  },
+  "realPool": {
+    "raw": {
+      "seq015": {
+        "label": "NoTrack tracker (domain # comment)",
+        "nonCommentLines": 15209,
+        "HostRule": 13739,
+        "NetworkRule": 0,
+        "hostLevelNetworkRule": 0,
+        "rejected": 1470
+      },
+      "seq095": {
+        "label": "WindowsSpyBlocker hosts",
+        "nonCommentLines": 347,
+        "HostRule": 347,
+        "NetworkRule": 0,
+        "hostLevelNetworkRule": 0,
+        "rejected": 0
+      },
+      "seq106": {
+        "label": "Dan Pollock hosts (incl. local infrastructure)",
+        "nonCommentLines": 13129,
+        "HostRule": 13075,
+        "NetworkRule": 0,
+        "hostLevelNetworkRule": 0,
+        "rejected": 54
+      },
+      "seq003": {
+        "label": "DNSBunker (bare domains)",
+        "nonCommentLines": 14,
+        "HostRule": 12,
+        "NetworkRule": 2,
+        "hostLevelNetworkRule": 2,
+        "rejected": 0
+      }
+    },
+    "normalized": {
+      "seq015": {
+        "label": "NoTrack tracker (domain # comment)",
+        "nonCommentLines": 15209,
+        "HostRule": 13739,
+        "NetworkRule": 1470,
+        "hostLevelNetworkRule": 1470,
+        "rejected": 0
+      },
+      "seq095": {
+        "label": "WindowsSpyBlocker hosts",
+        "nonCommentLines": 347,
+        "HostRule": 347,
+        "NetworkRule": 0,
+        "hostLevelNetworkRule": 0,
+        "rejected": 0
+      },
+      "seq106": {
+        "label": "Dan Pollock hosts (incl. local infrastructure)",
+        "nonCommentLines": 13129,
+        "HostRule": 13129,
+        "NetworkRule": 0,
+        "hostLevelNetworkRule": 0,
+        "rejected": 0
+      },
+      "seq003": {
+        "label": "DNSBunker (bare domains)",
+        "nonCommentLines": 14,
+        "HostRule": 12,
+        "NetworkRule": 2,
+        "hostLevelNetworkRule": 2,
+        "rejected": 0
+      }
+    },
+    "hostsOnlyDns": {
+      "rulesCount": 27227,
+      "matches": {
+        "1010data.com": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "1010data.com"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "a1.api.bbc.co.uk": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "a1.api.bbc.co.uk",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "1oavsblobprodcus350.blob.core.windows.net": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "1oavsblobprodcus350.blob.core.windows.net"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "ads234.com": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "ads234.com"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "tour.sweetdiscreet.com": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "tour.sweetdiscreet.com"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "19hmm4naa.de": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "19hmm4naa.de"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "cuties-marketing.b-cdn.net": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "cuties-marketing.b-cdn.net",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "d1n0oonh8tma0.cloudfront.net": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "d1n0oonh8tma0.cloudfront.net",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "localhost": {
+          "hostRules": [
+            {
+              "ip": "127.0.0.1",
+              "hostnames": [
+                "localhost"
+              ],
+              "filterListId": 0
+            },
+            {
+              "ip": "::1",
+              "hostnames": [
+                "localhost"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "ip6-loopback": {
+          "hostRules": [
+            {
+              "ip": "::1",
+              "hostnames": [
+                "ip6-localhost",
+                "ip6-loopback"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "broadcasthost": {
+          "hostRules": [
+            {
+              "ip": "255.255.255.255",
+              "hostnames": [
+                "broadcasthost"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "child.ads234.com": {
+          "hostRules": []
+        },
+        "child.a1.api.bbc.co.uk": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "a1.api.bbc.co.uk",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        }
+      }
+    },
+    "mixedDns": {
+      "rulesCount": 27227,
+      "matches": {
+        "1010data.com": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "1010data.com"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "ads234.com": {
+          "hostRules": [
+            {
+              "ip": "0.0.0.0",
+              "hostnames": [
+                "ads234.com"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "1oavsblobprodcus350.blob.core.windows.net": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "||1oavsblobprodcus350.blob.core.windows.net^",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "a1.api.bbc.co.uk": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "||a1.api.bbc.co.uk^",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "cuties-marketing.b-cdn.net": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "cuties-marketing.b-cdn.net",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "d1n0oonh8tma0.cloudfront.net": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "d1n0oonh8tma0.cloudfront.net",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "localhost": {
+          "hostRules": [
+            {
+              "ip": "127.0.0.1",
+              "hostnames": [
+                "localhost"
+              ],
+              "filterListId": 0
+            },
+            {
+              "ip": "::1",
+              "hostnames": [
+                "localhost"
+              ],
+              "filterListId": 0
+            }
+          ]
+        },
+        "ads.finance": {
+          "basicRule": {
+            "allowlist": true,
+            "pattern": "||ads.finance^",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        },
+        "kastropolites.com": {
+          "basicRule": {
+            "allowlist": false,
+            "pattern": "||kastropolites.com^",
+            "hostLevel": true
+          },
+          "hostRules": 0
+        }
+      }
+    },
+    "rawHostsOnlyRulesCount": 27173
+  }
+}

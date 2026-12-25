@@ -1,0 +1,1724 @@
+{
+  "checked_at": "2026-12-25T11:46:02.363Z",
+  "versions": {
+    "agtree": "5.0.1",
+    "adguard_scriptlets": "3.0.1"
+  },
+  "scope": "non-comment uBO ##+js / #@#+js calls in all 86 raw snapshots; exact raw text deduped before parse",
+  "totals": {
+    "occurrences": 16616,
+    "unique_raw_rules": 16530,
+    "original_scriptlet_names": 103,
+    "parsed_valid_unique": 16529,
+    "parse_or_convert_throws_unique": 1,
+    "converted_to_ubo_wrapper_unique": 16497,
+    "left_without_ubo_wrapper_unique": 33,
+    "generated_names_unresolved_in_adguard_runtime": 37,
+    "unique_rules_with_unresolved_output_name": 2416,
+    "trusted_named_outputs_unresolved": 23,
+    "trusted_named_unique_rules_affected": 2299
+  },
+  "unresolved_generated_names": [
+    {
+      "generated_name": "ubo-trusted-set-cookie",
+      "unique_original_rules": 970
+    },
+    {
+      "generated_name": "ubo-trusted-click-element",
+      "unique_original_rules": 919
+    },
+    {
+      "generated_name": "ubo-trusted-set-local-storage-item",
+      "unique_original_rules": 183
+    },
+    {
+      "generated_name": "ubo-trusted-suppress-native-method",
+      "unique_original_rules": 61
+    },
+    {
+      "generated_name": "ubo-trusted-prevent-dom-bypass",
+      "unique_original_rules": 49
+    },
+    {
+      "generated_name": "ubo-rpnt",
+      "unique_original_rules": 47
+    },
+    {
+      "generated_name": "ubo-google-ima",
+      "unique_original_rules": 36
+    },
+    {
+      "generated_name": "ubo-trusted-replace-argument",
+      "unique_original_rules": 26
+    },
+    {
+      "generated_name": "ubo-nobab",
+      "unique_original_rules": 18
+    },
+    {
+      "generated_name": "ubo-trusted-replace-xhr-response",
+      "unique_original_rules": 14
+    },
+    {
+      "generated_name": "ubo-trusted-edit-inbound-object",
+      "unique_original_rules": 10
+    },
+    {
+      "generated_name": "ubo-trusted-rpnt",
+      "unique_original_rules": 9
+    },
+    {
+      "generated_name": "ubo-trusted-set-cookie-reload",
+      "unique_original_rules": 8
+    },
+    {
+      "generated_name": "ubo-trusted-create-html",
+      "unique_original_rules": 8
+    },
+    {
+      "generated_name": "ubo-trusted-override-element-method",
+      "unique_original_rules": 7
+    },
+    {
+      "generated_name": "ubo-trusted-set",
+      "unique_original_rules": 6
+    },
+    {
+      "generated_name": "ubo-trusted-rpfr",
+      "unique_original_rules": 5
+    },
+    {
+      "generated_name": "ubo-trusted-set-session-storage-item",
+      "unique_original_rules": 4
+    },
+    {
+      "generated_name": "ubo-trusted-replace-outbound-text",
+      "unique_original_rules": 4
+    },
+    {
+      "generated_name": "ubo-jsonl-edit-xhr-response",
+      "unique_original_rules": 4
+    },
+    {
+      "generated_name": "ubo-trusted-set-attr",
+      "unique_original_rules": 4
+    },
+    {
+      "generated_name": "ubo-trusted-prevent-fetch",
+      "unique_original_rules": 3
+    },
+    {
+      "generated_name": "ubo-trusted-json-edit-fetch-response",
+      "unique_original_rules": 3
+    },
+    {
+      "generated_name": "ubo-trusted-replace-node-text",
+      "unique_original_rules": 2
+    },
+    {
+      "generated_name": "ubo-prevent-addEventListener",
+      "unique_original_rules": 2
+    },
+    {
+      "generated_name": "ubo-json-edit-fetch-request",
+      "unique_original_rules": 2
+    },
+    {
+      "generated_name": "ubo-trusted-prevent-xhr",
+      "unique_original_rules": 2
+    },
+    {
+      "generated_name": "ubo-brave-video-bg-play",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-brave-video-bg-play-update",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-trusted-replace-fetch-response",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-prevent-setInterval",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-alert-buster",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-prevent-setTimeout",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-proxy-apply-config",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-trusted-json-edit-xhr-response",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-edit-object-on-setter",
+      "unique_original_rules": 1
+    },
+    {
+      "generated_name": "ubo-fingerprint2",
+      "unique_original_rules": 1
+    }
+  ],
+  "warnings": {
+    "agtree_stderr_lines": 4,
+    "message": "Dropped unknown extra args for json-prune-fetch-response.js: /ajax/",
+    "unique_ubo_rules_affected": 4,
+    "example": "www.pixiv.net##+js(json-prune-fetch-response, …, propsToMatch, /ajax/) -> scriptlet loses /ajax/"
+  },
+  "rows": [
+    {
+      "name": "set-constant",
+      "unique": 1529,
+      "valid": 1529,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set-constant"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "set-cookie",
+      "unique": 1345,
+      "valid": 1345,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set-cookie"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-set-cookie",
+      "unique": 970,
+      "valid": 970,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-set-cookie"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-click-element",
+      "unique": 919,
+      "valid": 919,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-click-element"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "aopr",
+      "unique": 895,
+      "valid": 894,
+      "invalid": 0,
+      "throws": 1,
+      "outputs": [
+        "ubo-aopr"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "set",
+      "unique": 828,
+      "valid": 828,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "abort-current-script",
+      "unique": 790,
+      "valid": 790,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-abort-current-script"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "acs",
+      "unique": 744,
+      "valid": 744,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-acs"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "set-local-storage-item",
+      "unique": 706,
+      "valid": 706,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set-local-storage-item"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "aeld",
+      "unique": 565,
+      "valid": 565,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-aeld"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "no-setTimeout-if",
+      "unique": 540,
+      "valid": 540,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-no-setTimeout-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "addEventListener-defuser",
+      "unique": 490,
+      "valid": 490,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-addEventListener-defuser"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-fetch",
+      "unique": 467,
+      "valid": 467,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-fetch"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "no-window-open-if",
+      "unique": 440,
+      "valid": 440,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-no-window-open-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "abort-on-property-read",
+      "unique": 397,
+      "valid": 397,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-abort-on-property-read"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "aopw",
+      "unique": 363,
+      "valid": 363,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-aopw"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "adjust-setInterval",
+      "unique": 346,
+      "valid": 346,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-adjust-setInterval"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "nostif",
+      "unique": 328,
+      "valid": 328,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nostif"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "remove-class",
+      "unique": 311,
+      "valid": 311,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-remove-class"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": true
+    },
+    {
+      "name": "remove-attr",
+      "unique": 230,
+      "valid": 230,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-remove-attr"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": true
+    },
+    {
+      "name": "json-prune",
+      "unique": 212,
+      "valid": 212,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-json-prune"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "ra",
+      "unique": 198,
+      "valid": 198,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-ra"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": true
+    },
+    {
+      "name": "nowoif",
+      "unique": 185,
+      "valid": 185,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nowoif"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-set-local-storage-item",
+      "unique": 183,
+      "valid": 183,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-set-local-storage-item"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "set-cookie-reload",
+      "unique": 180,
+      "valid": 180,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set-cookie-reload"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "rmnt",
+      "unique": 175,
+      "valid": 175,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-rmnt"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "adjust-setTimeout",
+      "unique": 173,
+      "valid": 173,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-adjust-setTimeout"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "abort-on-property-write",
+      "unique": 170,
+      "valid": 170,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-abort-on-property-write"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "remove-node-text",
+      "unique": 164,
+      "valid": 164,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-remove-node-text"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "set-session-storage-item",
+      "unique": 163,
+      "valid": 163,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set-session-storage-item"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "no-xhr-if",
+      "unique": 161,
+      "valid": 161,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-no-xhr-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "abort-on-stack-trace",
+      "unique": 145,
+      "valid": 145,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-abort-on-stack-trace"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "href-sanitizer",
+      "unique": 92,
+      "valid": 92,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-href-sanitizer"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "no-fetch-if",
+      "unique": 72,
+      "valid": 72,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-no-fetch-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "remove-cookie",
+      "unique": 70,
+      "valid": 70,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-remove-cookie"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "nosiif",
+      "unique": 64,
+      "valid": 64,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nosiif"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-suppress-native-method",
+      "unique": 61,
+      "valid": 61,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-suppress-native-method"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "no-setInterval-if",
+      "unique": 60,
+      "valid": 60,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-no-setInterval-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "nano-sib",
+      "unique": 57,
+      "valid": 57,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nano-sib"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "noeval-if",
+      "unique": 55,
+      "valid": 55,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-noeval-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "aost",
+      "unique": 52,
+      "valid": 52,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-aost"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "nano-stb",
+      "unique": 51,
+      "valid": 51,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nano-stb"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-prevent-dom-bypass",
+      "unique": 49,
+      "valid": 49,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-prevent-dom-bypass"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "rpnt",
+      "unique": 47,
+      "valid": 47,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-rpnt"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "nowebrtc",
+      "unique": 42,
+      "valid": 42,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nowebrtc"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "google-ima",
+      "unique": 36,
+      "valid": 36,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-google-ima"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "json-edit",
+      "unique": 29,
+      "valid": 29,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-json-edit"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-replace-argument",
+      "unique": 26,
+      "valid": 26,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-replace-argument"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "noeval",
+      "unique": 23,
+      "valid": 23,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-noeval"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "cookie-remover",
+      "unique": 22,
+      "valid": 22,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-cookie-remover"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "set-attr",
+      "unique": 19,
+      "valid": 19,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-set-attr"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "json-prune-fetch-response",
+      "unique": 18,
+      "valid": 18,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "json-prune-fetch-response"
+      ],
+      "types": [
+        "other"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "popads-dummy",
+      "unique": 18,
+      "valid": 18,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-popads-dummy"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "nobab",
+      "unique": 18,
+      "valid": 18,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nobab"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": true
+    },
+    {
+      "name": "rc",
+      "unique": 16,
+      "valid": 16,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-rc"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": true
+    },
+    {
+      "name": "json-prune-xhr-response",
+      "unique": 15,
+      "valid": 15,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "json-prune-xhr-response"
+      ],
+      "types": [
+        "other"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "acis",
+      "unique": 14,
+      "valid": 14,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-acis"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-replace-xhr-response",
+      "unique": 14,
+      "valid": 14,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-replace-xhr-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "nofab",
+      "unique": 13,
+      "valid": 13,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-nofab"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "m3u-prune",
+      "unique": 11,
+      "valid": 11,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-m3u-prune"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "json-edit-fetch-response",
+      "unique": 11,
+      "valid": 11,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-json-edit-fetch-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-edit-inbound-object",
+      "unique": 10,
+      "valid": 10,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-edit-inbound-object"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "spoof-css",
+      "unique": 9,
+      "valid": 9,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-spoof-css"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-rpnt",
+      "unique": 9,
+      "valid": 9,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-rpnt"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-set-cookie-reload",
+      "unique": 8,
+      "valid": 8,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-set-cookie-reload"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-create-html",
+      "unique": 8,
+      "valid": 8,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-create-html"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "xml-prune",
+      "unique": 8,
+      "valid": 8,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-xml-prune"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-override-element-method",
+      "unique": 7,
+      "valid": 7,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-override-element-method"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-set",
+      "unique": 6,
+      "valid": 6,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-set"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-rpfr",
+      "unique": 5,
+      "valid": 5,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-rpfr"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-innerHTML",
+      "unique": 5,
+      "valid": 5,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-innerHTML"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-set-session-storage-item",
+      "unique": 4,
+      "valid": 4,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-set-session-storage-item"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-replace-outbound-text",
+      "unique": 4,
+      "valid": 4,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-replace-outbound-text"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "jsonl-edit-xhr-response",
+      "unique": 4,
+      "valid": 4,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-jsonl-edit-xhr-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "refresh-defuser",
+      "unique": 4,
+      "valid": 4,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-refresh-defuser"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-set-attr",
+      "unique": 4,
+      "valid": 4,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-set-attr"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "no-requestAnimationFrame-if",
+      "unique": 4,
+      "valid": 4,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-no-requestAnimationFrame-if"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "popads.net",
+      "unique": 3,
+      "valid": 3,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-popads.net"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-prevent-fetch",
+      "unique": 3,
+      "valid": 3,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-prevent-fetch"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "disable-newtab-links",
+      "unique": 3,
+      "valid": 3,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-disable-newtab-links"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-json-edit-fetch-response",
+      "unique": 3,
+      "valid": 3,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-json-edit-fetch-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "json-edit-xhr-response",
+      "unique": 3,
+      "valid": 3,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-json-edit-xhr-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-refresh",
+      "unique": 3,
+      "valid": 3,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-refresh"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-replace-node-text",
+      "unique": 2,
+      "valid": 2,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-replace-node-text"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-addEventListener",
+      "unique": 2,
+      "valid": 2,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-addEventListener"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "norafif",
+      "unique": 2,
+      "valid": 2,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-norafif"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "json-edit-fetch-request",
+      "unique": 2,
+      "valid": 2,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-json-edit-fetch-request"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-prevent-xhr",
+      "unique": 2,
+      "valid": 2,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-prevent-xhr"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "evaldata-prune",
+      "unique": 2,
+      "valid": 2,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-evaldata-prune"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "brave-video-bg-play",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-brave-video-bg-play"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "brave-video-bg-play-update",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-brave-video-bg-play-update"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "window.open-defuser",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-window.open-defuser"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-replace-fetch-response",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-replace-fetch-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-setInterval",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-setInterval"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "alert-buster",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-alert-buster"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-setTimeout",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-setTimeout"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "proxy-apply-config",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-proxy-apply-config"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "trusted-json-edit-xhr-response",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-trusted-json-edit-xhr-response"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "edit-object-on-setter",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-edit-object-on-setter"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "fingerprint2",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-fingerprint2"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": false,
+      "inUbo": false
+    },
+    {
+      "name": "close-window",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-close-window"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "prevent-canvas",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-prevent-canvas"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    },
+    {
+      "name": "abort-current-inline-script",
+      "unique": 1,
+      "valid": 1,
+      "invalid": 0,
+      "throws": 0,
+      "outputs": [
+        "ubo-abort-current-inline-script"
+      ],
+      "types": [
+        "ubo-wrapper"
+      ],
+      "inAdg": true,
+      "inUbo": false
+    }
+  ]
+}

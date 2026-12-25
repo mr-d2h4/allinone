@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-25T12:55:41.001Z",
+  "checks": {
+    "ubo_hash": true,
+    "ag_hash": true,
+    "ubo_final_lf": true,
+    "ag_final_lf": true,
+    "ubo_no_cr": true,
+    "ag_no_cr": true,
+    "ubo_no_bom": true,
+    "ag_no_bom": true,
+    "common_matches": true,
+    "ff_only_matches": true,
+    "cr_only_matches": true,
+    "ff_active_matches": true,
+    "cr_active_matches": true,
+    "ubo_active_unique": true,
+    "ubo_partitions_unique": true,
+    "ag_count": true,
+    "ag_unique": true,
+    "ag_no_ubo_scriptlet_plusjs": true
+  },
+  "ubo": {
+    "common": 189238,
+    "firefox_only": 327,
+    "chromium_only": 356,
+    "active_firefox": 189565,
+    "active_chromium_mv2": 189594,
+    "parser": {
+      "label": "uBO union",
+      "checked": 189921,
+      "invalid": 0,
+      "samples": []
+    }
+  },
+  "adguard_windows": {
+    "rule_lines": 1816127,
+    "parser": {
+      "label": "AdGuard Windows",
+      "checked": 1816127,
+      "invalid": 0,
+      "samples": []
+    },
+    "scriptlet_names": {
+      "distinct": 103,
+      "unresolved_names": 0,
+      "unresolved_rule_lines": 0,
+      "top": []
+    }
+  },
+  "note": "Parser check uses agtree; it is not a Firefox/Chrome runtime test of uBO. Unresolved AdGuard scriptlet names are reported as gaps, not fixed here."
+}

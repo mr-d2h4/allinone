@@ -1,0 +1,36 @@
+﻿[Adblock Plus 3.18]
+! Title: 🍁 Anti-"Aİ results in tech situations where Aİ was not asked for" List
+! Version: 25September2026v1-Alpha
+! Expires: 2 days
+! Homepage: https://github.com/DandelionSprout/adfilt/tree/master
+! Description: 1) I'm way too old for the Aİ bubble, and I'm not even 30 yet. 2) Google's pushing of Aİ in regular search results in particular have a very bad reputation for often being wrong about things. This list will however not block Aİ prompt sites.
+! Note: No, I am not going to remove Aİ results on artsites. The sites generally already have anti-Aİ search filters, and on Deviantart in particular are Aİ things better than 90% of their non-Aİ things.
+! Note 2: https://new•reddit•com/r/GoogleAIGoneWild/top/?t=month should be sufficient proof to give this sub-list hastily expedited implementation to Dandelion Sprout's Annoyances List.
+
+! Google's regular search results
+!!!www.google.*,ipv6.google.com###m-x-content div[class]:first-of-type:not([class*=" "]):has(> [data-rl])
+www.google.*,ipv6.google.com##style:first-of-type ~ div ~ button[jsaction*=mouseleave i]:last-of-type
+www.google.*,ipv6.google.com##div[data-st-cnt] div[role=list] > div[role=listitem]:has(a[href*="&udm=50&"])
+! (12/12/2025)
+www.google.*,ipv6.google.com##div[data-host-wiz-contract-name] div[data-subtree] > div[jsuid]:first-of-type:has(~ [jsaction^=request])
+! (17/03/2026)
+!!!www.google.*,ipv6.google.com##div[data-subtree][data-hveid] > div[jsuid]:first-of-type
+! (23/04/2026)
+www.google.*,ipv6.google.com##div[dir][style="display: contents"] script[nonce] + div
+! https://ipv6•google•com/search?q=Microsoft•NET•Native•Framework•2•2 (23/04/2026)
+www.google.*,ipv6.google.com##.ULSxyf:has(div[data-tma])
+! https://ipv6•google•com/search?q=dotnet+native+download (23/04/2026)
+www.google.*,ipv6.google.com##div[data-subtree^=ai] > div[data-wiz-uids] > div[class]:not([class=""]):first-of-type
+! Image search with a pasted image (24/04/2026)
+www.google.*,ipv6.google.com##div#m-x-content div[jscontroller] > div[class]:only-of-type > div[class]:first-of-type:has(+ div[class][jsname]:last-of-type)
+
+! Bing's regular search results
+! https://www.bing.com/search?q=how+to+change+tyres&form=QBLH&ghc=1&lq=0 (25/09/2026)
+bing.*###b_results > .b_top[data-partnertag]
+
+! Microsoft Word Online
+word-edit.officeapps.live.com,word.cloud.microsoft###TellMeWrapper_container
+word-edit.officeapps.live.com,word.cloud.microsoft##.BeforePageContent
+
+! Qwant (Tested with AdGuard VPN set to France Marseille; 23/04/2026)
+qwant.com##div[data-testid=containerWeb] div[class=""]:first-of-type:has(a[data-click-label^=Llm i])

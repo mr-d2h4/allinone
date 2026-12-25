@@ -1,0 +1,1 @@
+{"name":"corelibs-host-probe","private":true,"type":"module","dependencies":{"@adguard/agtree":"^5.0.1","@adguard/tsurlfilter":"^7.0.1"}}
