@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T13:00:03.063Z",
+  "built_at": "2026-12-25T13:20:34.954Z",
   "status": "third pass (final split)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -25,11 +25,11 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4194363,
-      "owned_rule_occurrences": 363227,
+      "active_rule_lines": 4193545,
+      "owned_rule_occurrences": 363228,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173660,
-      "unique_canonical_rules": 189567
+      "duplicate_canonical_occurrences": 173658,
+      "unique_canonical_rules": 189570
     },
     "uboChromiumMv2": {
       "name": "uBO / Chromium MV2",
@@ -40,11 +40,11 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4194297,
-      "owned_rule_occurrences": 363237,
+      "active_rule_lines": 4193479,
+      "owned_rule_occurrences": 363238,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 173641,
-      "unique_canonical_rules": 189596
+      "duplicate_canonical_occurrences": 173639,
+      "unique_canonical_rules": 189599
     },
     "adguardWindows": {
       "name": "AdGuard for Windows",
@@ -55,31 +55,31 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4192749,
-      "owned_rule_occurrences": 3840190,
+      "active_rule_lines": 4191931,
+      "owned_rule_occurrences": 3839371,
       "skipped_consumed_top_level": 988972,
-      "duplicate_canonical_occurrences": 2023665,
-      "unique_canonical_rules": 1816130,
-      "unique_canonical_rules_before_runtime_filter": 1817441,
+      "duplicate_canonical_occurrences": 2022841,
+      "unique_canonical_rules": 1816135,
+      "unique_canonical_rules_before_runtime_filter": 1817446,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2019995,
+    "cache_size": 2020003,
     "skipped_comment": 0,
     "invalid": 2,
-    "ok_owner_ubo": 192845,
-    "ok_owner_ag": 1827148,
+    "ok_owner_ubo": 192848,
+    "ok_owner_ag": 1827153,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800164
+      "rules": 1800166
     },
     {
       "key": "ubo|Common|ElementHidingRule",
-      "rules": 150563
+      "rules": 150566
     },
     {
       "key": "ubo|UblockOrigin|ScriptletInjectionRule",
@@ -91,7 +91,7 @@
     },
     {
       "key": "ag|AdGuard|ScriptletInjectionRule",
-      "rules": 12137
+      "rules": 12139
     },
     {
       "key": "ag|AdGuard|CssInjectionRule",
@@ -107,7 +107,7 @@
     },
     {
       "key": "ag|AdGuard|JsInjectionRule",
-      "rules": 490
+      "rules": 491
     },
     {
       "key": "ubo|UblockOrigin|HtmlFilteringRule",
@@ -587,7 +587,7 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 189240,
+    "common_rules": 189243,
     "firefox_only_rules": 327,
     "chromium_only_rules": 356,
     "conditional_blocks": [
@@ -598,25 +598,25 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13504860,
-      "sha256": "d1084b745ec76b46258cd24faf15719736ed4bb17fb4f2d674e64077fe7a5f9d",
-      "lines": 189932,
-      "rule_lines": 189923,
+      "bytes": 13508254,
+      "sha256": "0f7b5f3825624a9b4cc4d25b85d02b45344d7425e26d22635c1e2019db1ae251",
+      "lines": 189935,
+      "rule_lines": 189926,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 51643267,
-      "sha256": "fd9de8a9379bbeb83a19b2abc81097e02991e285039584d7e4b6f74849ae3d0e",
-      "lines": 1816135,
-      "rule_lines": 1816130,
+      "bytes": 51645372,
+      "sha256": "7c7b6e2fce62f202dc1624ab35297e72495979dd1bc16eae9b7783d551007f61",
+      "lines": 1816140,
+      "rule_lines": 1816135,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23556146,
+    "bytes": 23561471,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },

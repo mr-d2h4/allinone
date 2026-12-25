@@ -209,7 +209,14 @@ function convertAst(ast, target) {
   const outputs = [];
   for (const node of conv.result || []) {
     if (!node || node.category === 'Invalid' || node.category === 'Empty' || node.category === 'Comment') continue;
-    const t = agtree.RuleGenerator.generate(node).trim();
+    let t = agtree.RuleGenerator.generate(node).trim();
+    // ABP's legacy extended selectors (:-abp-has / :-abp-contains / :-abp-properties)
+    // require the extended #?# (or #@?#) separator. convertToUbo may normalize
+    // an original #?# rule to ##; restore it so uBO does not reject the rule.
+    if (target === 'ubo' && /:-abp-(?:has|contains|properties)\(/i.test(t)) {
+      if (/^([^#]*)#@#/.test(t)) t = t.replace(/^([^#]*)#@#/, '$1#@?#');
+      else if (/^([^#]*?)##/.test(t)) t = t.replace(/^([^#]*?)##/, '$1#?#');
+    }
     if (t) outputs.push(t);
   }
   return { outputs, converted: Boolean(conv.isConverted) };

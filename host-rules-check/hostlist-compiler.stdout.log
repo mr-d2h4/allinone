@@ -1,70 +1,70 @@
-[info] Starting @adguard/hostlist-compiler v3.0.0
-[info] Starting the compiler
-[info] Configuration: {
+i Starting @adguard/hostlist-compiler v3.0.0
+i Starting the compiler
+i Configuration: {
     "name": "Blocklist",
     "sources": [
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-003.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-003.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-007.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-007.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-011.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-011.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-014.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-014.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-015.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-015.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-021.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-021.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-022.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-022.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-025.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-025.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-026.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-026.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-070.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-070.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-071.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-071.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-095.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-095.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-105.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-105.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-106.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-106.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-111.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-111.hosts.txt",
             "type": "hosts"
         },
         {
-            "source": "D:\\a\\allinone\\allinone\\host-rules-check\\normalized\\seq-112.hosts.txt",
+            "source": "C:\\Users\\wuhui\\Documents\\规则合并与去重规划与实操\\host-rules-check\\normalized\\seq-112.hosts.txt",
             "type": "hosts"
         }
     ],
@@ -77,59 +77,59 @@
         "InsertFinalNewLine"
     ]
 }
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-003.hosts.txt
-[info] Original length is 14
-[info] Length after applying transformations is 14
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-007.hosts.txt
-[info] Original length is 1
-[info] Length after applying transformations is 1
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-011.hosts.txt
-[info] Original length is 1
-[info] Length after applying transformations is 1
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-014.hosts.txt
-[info] Original length is 352
-[info] Length after applying transformations is 352
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-015.hosts.txt
-[info] Original length is 15209
-[info] Length after applying transformations is 15209
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-021.hosts.txt
-[info] Original length is 78
-[info] Length after applying transformations is 78
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-022.hosts.txt
-[info] Original length is 15303
-[info] Length after applying transformations is 15303
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-025.hosts.txt
-[info] Original length is 1
-[info] Length after applying transformations is 1
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-026.hosts.txt
-[info] Original length is 1
-[info] Length after applying transformations is 1
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-070.hosts.txt
-[info] Original length is 27
-[info] Length after applying transformations is 27
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-071.hosts.txt
-[info] Original length is 76
-[info] Length after applying transformations is 76
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-095.hosts.txt
-[info] Original length is 347
-[info] Length after applying transformations is 347
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-105.hosts.txt
-[info] Original length is 4
-[info] Length after applying transformations is 4
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-106.hosts.txt
-[info] Original length is 13129
-[info] Length after applying transformations is 13129
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-111.hosts.txt
-[info] Original length is 1
-[info] Length after applying transformations is 1
-[info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-112.hosts.txt
-[info] Original length is 1
-[info] Length after applying transformations is 1
-[info] Lines trimmed.
-[info] Removed 48 comments
-[info] The list was compressed from 44545 to 39799
-[info] Deduplication removed 0 rules
-[info] Final newline inserted
-[info] Final length of the list is 39793
-[info] Writing output to D:\a\allinone\allinone\host-rules-check\host-rules.compiled.txt
-[info] Finished compiling
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-003.hosts.txt
+i Original length is 14
+i Length after applying transformations is 14
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-007.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-011.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-014.hosts.txt
+i Original length is 352
+i Length after applying transformations is 352
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-015.hosts.txt
+i Original length is 15209
+i Length after applying transformations is 15209
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-021.hosts.txt
+i Original length is 78
+i Length after applying transformations is 78
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-022.hosts.txt
+i Original length is 15303
+i Length after applying transformations is 15303
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-025.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-026.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-070.hosts.txt
+i Original length is 27
+i Length after applying transformations is 27
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-071.hosts.txt
+i Original length is 76
+i Length after applying transformations is 76
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-095.hosts.txt
+i Original length is 347
+i Length after applying transformations is 347
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-105.hosts.txt
+i Original length is 4
+i Length after applying transformations is 4
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-106.hosts.txt
+i Original length is 13129
+i Length after applying transformations is 13129
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-111.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Start compiling C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\normalized\seq-112.hosts.txt
+i Original length is 1
+i Length after applying transformations is 1
+i Lines trimmed.
+i Removed 48 comments
+i The list was compressed from 44545 to 39799
+i Deduplication removed 0 rules
+i Final newline inserted
+i Final length of the list is 39793
+i Writing output to C:\Users\wuhui\Documents\规则合并与去重规划与实操\host-rules-check\host-rules.compiled.txt
+i Finished compiling

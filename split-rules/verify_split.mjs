@@ -29,6 +29,8 @@ for (const line of ubo) {
 const activeFF = [...uboProfiles.common, ...uboProfiles.firefoxOnly];
 const activeCR = [...uboProfiles.common, ...uboProfiles.chromiumOnly];
 const agRules = ag.filter((x) => x && !x.startsWith('!'));
+const legacyAbpExtendedLines = [...new Set([...activeFF, ...activeCR])].filter((x) => /:-abp-(?:has|contains|properties)\(/i.test(x));
+const legacyAbpExtendedWithoutQuestionSeparator = legacyAbpExtendedLines.filter((x) => !/#(?:@)?\?#/.test(x));
 
 const opts = { ...agtree.defaultParserOptions, tolerant: true, isLocIncluded: false, includeRaws: false };
 function parseCheck(lines, label) {
@@ -59,6 +61,7 @@ const checks = {
   ag_count: agRules.length === report.outputs.adguard_windows.rule_lines,
   ag_unique: new Set(agRules).size === agRules.length,
   ag_no_ubo_scriptlet_plusjs: !agRules.some((x) => x.includes('+js(')),
+  ubo_legacy_abp_extended_uses_question_separator: legacyAbpExtendedWithoutQuestionSeparator.length === 0,
 };
 const uboParse = parseCheck([...new Set([...activeFF, ...activeCR])], 'uBO union');
 const agParse = parseCheck(agRules, 'AdGuard Windows');
@@ -77,6 +80,7 @@ const verification = {
   checked_at: new Date().toISOString(),
   checks,
   ubo: { common: uboProfiles.common.length, firefox_only: uboProfiles.firefoxOnly.length, chromium_only: uboProfiles.chromiumOnly.length, active_firefox: activeFF.length, active_chromium_mv2: activeCR.length, parser: uboParse },
+  ubo_legacy_abp_extended: { lines: legacyAbpExtendedLines.length, lines_without_question_separator: legacyAbpExtendedWithoutQuestionSeparator.length, examples: legacyAbpExtendedWithoutQuestionSeparator.slice(0, 10) },
   adguard_windows: { rule_lines: agRules.length, parser: agParse, scriptlet_names: { distinct: scriptletNames.size, unresolved_names: unresolvedScriptletNames.length, unresolved_rule_lines: unresolvedScriptletLines, top: unresolvedScriptletNames.slice(0, 40) } },
   note: 'Parser check uses agtree; it is not a Firefox/Chrome runtime test of uBO. Unresolved AdGuard scriptlet names are reported as gaps, not fixed here.',
 };
