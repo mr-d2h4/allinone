@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T13:21:51.863Z",
+  "built_at": "2026-12-25T13:38:15.275Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -170,14 +170,14 @@
   "mihomo_alpha": {
     "channel": "GitHub rolling release Prerelease-Alpha (never the stable release)",
     "release_tag": "Prerelease-Alpha",
-    "release_updated_at": "2026-12-25T02:07:09Z",
-    "version_txt": "alpha-500a0d7",
-    "asset": "mihomo-windows-amd64-alpha-500a0d7.zip",
-    "asset_updated_at": "2026-12-25T02:06:53Z",
-    "asset_size": 24828990,
-    "asset_sha256": "89e7b8bbdc8ab55048ff58760c1e103bf4de6b237c353bb83b27fd75bd41f77f",
-    "executable_sha256": "ab71546f8b81cefcc6ed6582e14e9479ea18882a223eac91b9d3bc3891c2b0fc",
-    "version_output": "Mihomo Meta alpha-500a0d7 windows amd64 with go1.26.12 Fri Dec 25 01:55:50 UTC 2026\nUse tags: with_gvisor",
+    "release_updated_at": "2026-12-25T13:29:41Z",
+    "version_txt": "alpha-943c31f",
+    "asset": "mihomo-windows-amd64-alpha-943c31f.zip",
+    "asset_updated_at": "2026-12-25T13:29:13Z",
+    "asset_size": 24830603,
+    "asset_sha256": "ca04aca4325e6d79b11684b0679bca9e9cf425cfe2c68c90d8f6d0333745771c",
+    "executable_sha256": "69c45dc3c7bcdc77ddddf6e86b2863f93585508a0a857ad1a504e098e33c0d2c",
+    "version_output": "Mihomo Meta alpha-943c31f windows amd64 with go1.26.12 Fri Dec 25 13:10:40 UTC 2026\nUse tags: with_gvisor",
     "resolved_from": "https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha"
   },
   "outputs": {
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-25T13:21:51.845062900Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-25T13:21:51.845659800Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-25T13:21:51.845659800Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-25T13:21:51.850078900Z\" level=info msg=\"Initial configuration complete, total time: 5ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-F5FApi\\config.yaml test is successful"
+      "time=\"2026-12-25T13:38:15.259859000Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-25T13:38:15.260411300Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-25T13:38:15.260411300Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-25T13:38:15.264785100Z\" level=info msg=\"Initial configuration complete, total time: 4ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-ldpy4n\\config.yaml test is successful"
     ]
   }
 }

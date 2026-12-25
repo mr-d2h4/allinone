@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T13:37:01.253Z",
+  "built_at": "2026-12-25T13:39:34.741Z",
   "status": "third pass (final split)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -25,7 +25,7 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4193545,
+      "active_rule_lines": 4193552,
       "owned_rule_occurrences": 363228,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 173658,
@@ -42,7 +42,7 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4193479,
+      "active_rule_lines": 4193486,
       "owned_rule_occurrences": 363238,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 173639,
@@ -59,27 +59,27 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4191931,
-      "owned_rule_occurrences": 3839371,
+      "active_rule_lines": 4191938,
+      "owned_rule_occurrences": 3839378,
       "skipped_consumed_top_level": 988972,
       "duplicate_canonical_occurrences": 2022841,
-      "unique_canonical_rules": 1816135,
-      "unique_canonical_rules_before_runtime_filter": 1817446,
+      "unique_canonical_rules": 1816142,
+      "unique_canonical_rules_before_runtime_filter": 1817453,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2020003,
+    "cache_size": 2020010,
     "skipped_comment": 0,
     "invalid": 2,
     "ok_owner_ubo": 192848,
-    "ok_owner_ag": 1827153,
+    "ok_owner_ag": 1827160,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800166
+      "rules": 1800173
     },
     {
       "key": "ubo|Common|ElementHidingRule",
@@ -607,8 +607,8 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13507013,
-      "sha256": "36a8e09cee0fd81b33a9fc6f19c4db488d3e22305347cb397892b23f32234319",
+      "bytes": 13507147,
+      "sha256": "f27c499eb79bb65a5993e618ef486db4a5b0247167c079746bff2f82555f38be",
       "lines": 189921,
       "rule_lines": 189912,
       "header_lines": 5,
@@ -616,16 +616,16 @@
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 51645372,
-      "sha256": "7c7b6e2fce62f202dc1624ab35297e72495979dd1bc16eae9b7783d551007f61",
-      "lines": 1816140,
-      "rule_lines": 1816135,
+      "bytes": 51645519,
+      "sha256": "689b858589b6f3abb2861f43dc39b424f949393019b96ba0358bdbbf6fb5daff",
+      "lines": 1816147,
+      "rule_lines": 1816142,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 23560790,
+    "bytes": 23561141,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },

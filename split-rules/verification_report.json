@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T13:37:09.335Z",
+  "checked_at": "2026-12-25T13:39:37.974Z",
   "checks": {
     "ubo_hash": true,
     "ag_hash": true,
@@ -44,10 +44,10 @@
     "lines": 0
   },
   "adguard_windows": {
-    "rule_lines": 1816135,
+    "rule_lines": 1816142,
     "parser": {
       "label": "AdGuard Windows",
-      "checked": 1816135,
+      "checked": 1816142,
       "invalid": 0,
       "samples": []
     },
