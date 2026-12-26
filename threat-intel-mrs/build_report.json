@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T22:58:29.900Z",
+  "built_at": "2026-12-26T13:08:31.456Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -12,67 +12,67 @@
     {
       "seq": 18,
       "file": "seq-018.txt",
-      "lines_in_file": 14578,
-      "rule_lines": 14571,
-      "simple_tilde_rules": 14571,
-      "plain_domain_targets": 14540,
+      "lines_in_file": 14507,
+      "rule_lines": 14500,
+      "simple_tilde_rules": 14500,
+      "plain_domain_targets": 14469,
       "plain_ip_targets": 30,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 1,
-      "unique_domains": 14540,
+      "unique_domains": 14469,
       "unique_ips": 30
     },
     {
       "seq": 37,
       "file": "seq-037.txt",
-      "lines_in_file": 938,
-      "rule_lines": 929,
-      "simple_tilde_rules": 919,
-      "plain_domain_targets": 919,
+      "lines_in_file": 939,
+      "rule_lines": 930,
+      "simple_tilde_rules": 920,
+      "plain_domain_targets": 920,
       "plain_ip_targets": 0,
       "excluded_non_simple": 10,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 919,
+      "unique_domains": 920,
       "unique_ips": 0
     },
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 860735,
-      "rule_lines": 860720,
-      "simple_tilde_rules": 860720,
-      "plain_domain_targets": 860720,
+      "lines_in_file": 854985,
+      "rule_lines": 854970,
+      "simple_tilde_rules": 854970,
+      "plain_domain_targets": 854970,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 860720,
+      "unique_domains": 854970,
       "unique_ips": 0
     },
     {
       "seq": 91,
       "file": "seq-091.txt",
-      "lines_in_file": 37424,
-      "rule_lines": 37423,
-      "simple_tilde_rules": 37423,
+      "lines_in_file": 37687,
+      "rule_lines": 37686,
+      "simple_tilde_rules": 37686,
       "plain_domain_targets": 0,
-      "plain_ip_targets": 37423,
+      "plain_ip_targets": 37686,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
       "unique_domains": 0,
-      "unique_ips": 37423
+      "unique_ips": 37686
     },
     {
       "seq": 94,
       "file": "seq-094.txt",
-      "lines_in_file": 21443,
-      "rule_lines": 21436,
-      "simple_tilde_rules": 21436,
-      "plain_domain_targets": 2917,
-      "plain_ip_targets": 18519,
+      "lines_in_file": 21748,
+      "rule_lines": 21741,
+      "simple_tilde_rules": 21741,
+      "plain_domain_targets": 3046,
+      "plain_ip_targets": 18695,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 2917,
-      "unique_ips": 18519
+      "unique_domains": 3046,
+      "unique_ips": 18695
     }
   ],
   "normalization": {
@@ -88,61 +88,61 @@
     "non_simple_examples": [
       {
         "seq": 37,
-        "line": 928,
+        "line": 929,
         "text": "||avito.avito.avito.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 929,
+        "line": 930,
         "text": ".com-id*.info^",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 930,
+        "line": 931,
         "text": ".com-id*.com^",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 931,
+        "line": 932,
         "text": "||yandex.avito.sber*",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 932,
+        "line": 933,
         "text": "||yandex.avito.www.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 933,
+        "line": 934,
         "text": "||yandex.pay.avito.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 934,
+        "line": 935,
         "text": ".avito.www.booking.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 935,
+        "line": 936,
         "text": "||booklng.com-*",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 936,
+        "line": 937,
         "text": "||avito.avito.www.avito.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 937,
+        "line": 938,
         "text": "||booking.com-id*",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       }
@@ -150,7 +150,7 @@
     "not_domain_or_ip_examples": [
       {
         "seq": 18,
-        "line": 11412,
+        "line": 11352,
         "text": "reduce-repair-.start.page",
         "normalized": "reduce-repair-.start.page",
         "reason": "not a domain-like ASCII hostname after IDNA/lowercasing"
@@ -158,62 +158,62 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 879096,
-    "unique_domains": 874564,
-    "duplicate_domain_occurrences_removed": 4532,
-    "ip_occurrences": 55972,
-    "unique_ips": 51154,
-    "duplicate_ip_occurrences_removed": 4818,
-    "ipv4": 51152,
+    "domain_occurrences": 873405,
+    "unique_domains": 868767,
+    "duplicate_domain_occurrences_removed": 4638,
+    "ip_occurrences": 56411,
+    "unique_ips": 51811,
+    "duplicate_ip_occurrences_removed": 4600,
+    "ipv4": 51809,
     "ipv6": 2
   },
   "mihomo_alpha": {
     "channel": "GitHub rolling release Prerelease-Alpha (never the stable release)",
     "release_tag": "Prerelease-Alpha",
-    "release_updated_at": "2026-12-25T17:06:59Z",
-    "version_txt": "alpha-9549255",
-    "asset": "mihomo-windows-amd64-alpha-9549255.zip",
-    "asset_updated_at": "2026-12-25T17:06:05Z",
-    "asset_size": 24933566,
-    "asset_sha256": "1f8f3e82ed0c16e9aff968a4b0ace49e63d7a34024ab228d98b38223b58e34fb",
-    "executable_sha256": "3a79d2a623ec5e749061fc5f9e749f48237d8becb7cac073c11a0840f83acb7a",
-    "version_output": "Mihomo Meta alpha-9549255 windows amd64 with go1.26.12 Fri Dec 25 16:44:05 UTC 2026\nUse tags: with_gvisor",
+    "release_updated_at": "2026-12-26T03:34:16Z",
+    "version_txt": "alpha-a7491bf",
+    "asset": "mihomo-windows-amd64-alpha-a7491bf.zip",
+    "asset_updated_at": "2026-12-26T03:34:00Z",
+    "asset_size": 24937801,
+    "asset_sha256": "2ff1b9f13b4b9afb1ef9dc88bbca2c93f78ee4c2bf04cd16dc634db270d58db7",
+    "executable_sha256": "c47a72e5dbb47801dfd81fe17cb3d2042b489c5692c19320d74b08d2db62a14e",
+    "version_output": "Mihomo Meta alpha-a7491bf windows amd64 with go1.26.12 Sat Dec 26 03:21:47 UTC 2026\nUse tags: with_gvisor",
     "resolved_from": "https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha"
   },
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 15829566,
-      "sha256": "1a8060a004272e7d9b8b54809d65f01eb27f5695f41ca63620b3aa29d63bef01",
-      "lines": 874564
+      "bytes": 15721413,
+      "sha256": "332b03097a9c3e67b53a13f933e420a18142c4da3738bbec9635611c739b0437",
+      "lines": 868767
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
-      "bytes": 731059,
-      "sha256": "a7f83642681cce3de63e899939d0e3c0689ef3eb19507da8517c8c57e0569ce8",
-      "lines": 51154
+      "bytes": 740355,
+      "sha256": "11a8f305826a11bd3a645a8f846da22291d00e134e612ccf3dd5b9d0ee12ea88",
+      "lines": 51811
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 5718183,
-      "sha256": "329cb2073b108cbc1dbe792c950086d3a7231eb914cd84b7a6d492aafa24a7f4",
+      "bytes": 5631101,
+      "sha256": "4d9b60bdaed975ea025a25eed8aac26a0daa9bad731fb4891f114e5d7f05475a",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 9831790,
-      "entry_count": 874564
+      "unpacked_bytes": 9771564,
+      "entry_count": 868767
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
-      "bytes": 118118,
-      "sha256": "aa909d6c9c0377feb93ff455672e47c41e2a23056e2cc8af99b96b2d319a3d20",
+      "bytes": 119614,
+      "sha256": "7edd04a89987d26cb2707261e34b90c5a22f37658eabaca72df09deea44b3343",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 1,
       "expected_behavior_byte": 1,
-      "unpacked_bytes": 1421502,
-      "entry_count": 51154
+      "unpacked_bytes": 1435774,
+      "entry_count": 51811
     }
   },
   "mihomo_commands": {
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-25T22:58:29.882900200Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-25T22:58:29.882900200Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-25T22:58:29.882900200Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-25T22:58:29.887860500Z\" level=info msg=\"Initial configuration complete, total time: 4ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-WtNmG0\\config.yaml test is successful"
+      "time=\"2026-12-26T13:08:31.438377900Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-26T13:08:31.438377900Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-26T13:08:31.438377900Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-26T13:08:31.443001100Z\" level=info msg=\"Initial configuration complete, total time: 4ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-3DPhdO\\config.yaml test is successful"
     ]
   }
 }

@@ -2729,6 +2729,11 @@ lewdsteam.com##+js(rmnt, script, /visibility === 'hidden'|adConfig/)
 lewdsteam.com##.xpop
 lewdsteam.com###vs-floating-ad, .is-ad-loading
 lewdsteam.com##[href^="https://join.hentaisex3d.com"]
+lewdsteam.com##.ls-slider-item:has(> .appitem > a:not([class]))
+lewdsteam.com##div[data-vast-urls]:remove-attr(data-vast-urls)
+||lewdsteam.com/wp-content/themes/lewdsteam/ads.js^
+/wp-content/cache/min/1/wp-content/themes/*/assets/js/vast-player.js
+/vast/vast.php^$xhr
 ||spicybox-generations.b-cdn.net^
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/250070
@@ -2779,3 +2784,7 @@ vidhigh-play.com,vidhigh-player.com,vidhigh-embed.com,vidhigh-stream.com##+js(js
 ! https://github.com/uBlockOrigin/uAssets/issues/36045
 ||exopanda.com/js/antiadblock.js
 ||exopanda.com/js/ads.js
+
+! https://github.com/uBlockOrigin/uAssets/issues/36043
+icy-veins.com##+js(set-local-storage-item, fs.cdi, 0)
+

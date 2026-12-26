@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-25T22:59:40.010Z",
+  "built_at": "2026-12-26T13:09:41.871Z",
   "status": "fourth pass (official uBO parser validated)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -20,7 +20,7 @@
     "allowlist_file": "automation/host-allowlist.active.txt",
     "blocklist_file": "automation/host-blocklist.active.txt",
     "pure_host_allowlist_domains": 239,
-    "pure_host_block_domains": 1270245,
+    "pure_host_block_domains": 1271020,
     "pure_host_block_like_kept_in_adguard": [
       {
         "rule": "||89.127.233.127^",
@@ -1016,7 +1016,7 @@
     "removed_from_outputs": {
       "allow_removed_from_adguard": 239,
       "allow_removed_from_ubo": 0,
-      "block_removed_from_adguard": 1270249
+      "block_removed_from_adguard": 1271024
     },
     "notes": "Domain names are lowercased in the exported files. Broad exceptions with $modifiers and path/URL-anchored exceptions are not part of this projection. Host validation exclusions (public suffix/local infrastructure names) are handled by the host-rules compiler."
   },
@@ -1026,17 +1026,17 @@
       "unknown_condition_tokens": [
         "ext_safari"
       ],
-      "conditions_seen": 1441,
+      "conditions_seen": 1440,
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4192756,
-      "owned_rule_occurrences": 363272,
-      "skipped_consumed_top_level": 979613,
-      "duplicate_canonical_occurrences": 173665,
-      "unique_canonical_rules": 189273,
-      "unique_canonical_rules_before_host_projection": 189607,
-      "unique_canonical_rules_before_ubo_parser_filter": 189607,
+      "active_rule_lines": 4195706,
+      "owned_rule_occurrences": 363234,
+      "skipped_consumed_top_level": 974361,
+      "duplicate_canonical_occurrences": 173603,
+      "unique_canonical_rules": 189297,
+      "unique_canonical_rules_before_host_projection": 189631,
+      "unique_canonical_rules_before_ubo_parser_filter": 189631,
       "removed_by_ubo_parser": 334,
       "moved_to_chromium_only": 0
     },
@@ -1045,17 +1045,17 @@
       "unknown_condition_tokens": [
         "ext_safari"
       ],
-      "conditions_seen": 1441,
+      "conditions_seen": 1440,
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4192690,
-      "owned_rule_occurrences": 363282,
-      "skipped_consumed_top_level": 979613,
-      "duplicate_canonical_occurrences": 173646,
-      "unique_canonical_rules": 189125,
-      "unique_canonical_rules_before_host_projection": 189636,
-      "unique_canonical_rules_before_ubo_parser_filter": 189636,
+      "active_rule_lines": 4195640,
+      "owned_rule_occurrences": 363244,
+      "skipped_consumed_top_level": 974361,
+      "duplicate_canonical_occurrences": 173584,
+      "unique_canonical_rules": 189149,
+      "unique_canonical_rules_before_host_projection": 189660,
+      "unique_canonical_rules_before_ubo_parser_filter": 189660,
       "removed_by_ubo_parser": 511,
       "moved_to_firefox_only": 177
     },
@@ -1064,42 +1064,42 @@
       "unknown_condition_tokens": [
         "ext_safari"
       ],
-      "conditions_seen": 1441,
+      "conditions_seen": 1440,
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4191140,
-      "owned_rule_occurrences": 3838538,
-      "skipped_consumed_top_level": 979613,
-      "duplicate_canonical_occurrences": 2022091,
-      "unique_canonical_rules": 545564,
-      "unique_canonical_rules_before_host_projection": 1817363,
+      "active_rule_lines": 4194092,
+      "owned_rule_occurrences": 3841524,
+      "skipped_consumed_top_level": 974361,
+      "duplicate_canonical_occurrences": 2024290,
+      "unique_canonical_rules": 545576,
+      "unique_canonical_rules_before_host_projection": 1818150,
       "removed_pure_host_allow_rules": 239,
-      "removed_pure_host_block_rules": 1270249,
-      "unique_canonical_rules_before_runtime_filter": 546875,
+      "removed_pure_host_block_rules": 1271024,
+      "unique_canonical_rules_before_runtime_filter": 546887,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2019959,
+    "cache_size": 2020765,
     "skipped_comment": 0,
     "invalid": 2,
-    "ok_owner_ubo": 192886,
-    "ok_owner_ag": 1827071,
+    "ok_owner_ubo": 192907,
+    "ok_owner_ag": 1827856,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800087
+      "rules": 1800872
     },
     {
       "key": "ubo|Common|ElementHidingRule",
-      "rules": 150606
+      "rules": 150617
     },
     {
       "key": "ubo|UblockOrigin|ScriptletInjectionRule",
-      "rules": 24905
+      "rules": 24915
     },
     {
       "key": "ubo|UblockOrigin|CssInjectionRule",
@@ -1628,16 +1628,16 @@
       }
     },
     "rules_initial": {
-      "firefox": 189607,
-      "chromium_mv2": 189636
+      "firefox": 189631,
+      "chromium_mv2": 189660
     },
     "rules_after_auto_repair": {
-      "firefox": 189607,
-      "chromium_mv2": 189636
+      "firefox": 189631,
+      "chromium_mv2": 189660
     },
     "rules_after_filter": {
-      "firefox": 189273,
-      "chromium_mv2": 189125
+      "firefox": 189297,
+      "chromium_mv2": 189149
     },
     "failures_before_filter": {
       "firefox": 334,
@@ -1664,7 +1664,7 @@
     "auto_repairs": [
       {
         "profile": "uboFirefox",
-        "origin": "9:32653",
+        "origin": "9:32654",
         "actions": [
           ":abp-contains→:-abp-contains (+#?#)"
         ],
@@ -1763,7 +1763,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "11:35675",
+        "origin": "11:35676",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -1772,7 +1772,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "11:47823",
+        "origin": "11:47824",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -1781,7 +1781,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "11:49670",
+        "origin": "11:49671",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -1790,7 +1790,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "11:49671",
+        "origin": "11:49672",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -1853,7 +1853,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:66319",
+        "origin": "24:66317",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -1862,7 +1862,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:66321",
+        "origin": "24:66319",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2276,7 +2276,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "9:32653",
+        "origin": "9:32654",
         "actions": [
           ":abp-contains→:-abp-contains (+#?#)"
         ],
@@ -2375,7 +2375,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "11:35675",
+        "origin": "11:35676",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -2384,7 +2384,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "11:47823",
+        "origin": "11:47824",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2393,7 +2393,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "11:49670",
+        "origin": "11:49671",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2402,7 +2402,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "11:49671",
+        "origin": "11:49672",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2465,7 +2465,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:66319",
+        "origin": "24:66317",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2474,7 +2474,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:66321",
+        "origin": "24:66319",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2915,7 +2915,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "5:3279",
+        "origin": "5:3285",
         "raw": "indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: \"Ad\")))",
         "paired": false,
         "errors": {
@@ -2925,7 +2925,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "5:3280",
+        "origin": "5:3286",
         "raw": "indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: \" Ad \")))",
         "paired": false,
         "errors": {
@@ -2935,7 +2935,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "5:5135",
+        "origin": "5:5141",
         "raw": "olx.*#?#div:-abp-has(> div:-abp-has(> div:-abp-has(> a div:-abp-has(> div:-abp-properties(/content: \"Wyróżnione\";|\"TOP\";|\"ТОП\";|\"PROMOVAT\";|\"Промотирана обява\";/)))))",
         "paired": false,
         "errors": {
@@ -2945,7 +2945,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:14999",
+        "origin": "7:15011",
         "raw": "pcbeta.com#?#div[class]:-abp-properties(/height: (169|171)px;/)",
         "paired": false,
         "errors": {
@@ -2955,7 +2955,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:15094",
+        "origin": "7:15106",
         "raw": "pcbeta.com#?##wp > div[class][id]:-abp-properties(width: 980px;)",
         "paired": false,
         "errors": {
@@ -2965,7 +2965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102435",
+        "origin": "7:102666",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)",
         "paired": false,
         "errors": {
@@ -2975,7 +2975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102436",
+        "origin": "7:102667",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)",
         "paired": false,
         "errors": {
@@ -2985,7 +2985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102437",
+        "origin": "7:102668",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)",
         "paired": false,
         "errors": {
@@ -2995,7 +2995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102438",
+        "origin": "7:102669",
         "raw": "pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)",
         "paired": false,
         "errors": {
@@ -3005,7 +3005,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102439",
+        "origin": "7:102670",
         "raw": "pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)",
         "paired": false,
         "errors": {
@@ -3015,7 +3015,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102440",
+        "origin": "7:102671",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)",
         "paired": false,
         "errors": {
@@ -3385,7 +3385,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:35037",
+        "origin": "11:35038",
         "raw": "dictionary.com##p[class]:contains(Advertisement):upward()",
         "paired": false,
         "errors": {
@@ -3395,7 +3395,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:35253",
+        "origin": "11:35254",
         "raw": "softwareok.com##div[style] > table[id^=\"banner_\"][class^=\"GXG_\"]:upward()",
         "paired": false,
         "errors": {
@@ -3405,7 +3405,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:35393",
+        "origin": "11:35394",
         "raw": "kbb.com###kbbAdsMainCenterAd:upward()",
         "paired": false,
         "errors": {
@@ -3415,7 +3415,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:35614",
+        "origin": "11:35615",
         "raw": "useragents.me##.nav-item > a[rel=\"sponsored\"]:upward()",
         "paired": false,
         "errors": {
@@ -3425,7 +3425,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:35784",
+        "origin": "11:35785",
         "raw": "limetorrents.lol###rightbar > div:not([class]) > div.head:contains(Advertisement):upward()",
         "paired": false,
         "errors": {
@@ -3435,7 +3435,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47807",
+        "origin": "11:47808",
         "raw": "pussymaturephoto.com##div[class^=\"mikex\"]:upward()",
         "paired": false,
         "errors": {
@@ -3445,7 +3445,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47820",
+        "origin": "11:47821",
         "raw": "gamesradar.com##.listingResults > div.listingResult > div.sponsored-post:upward()",
         "paired": false,
         "errors": {
@@ -3455,7 +3455,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47821",
+        "origin": "11:47822",
         "raw": "silverspoon.site##table[style=\"width:100%; height:1200px\"] > tbody > tr:first-child > td > div[data-ad-slot]:upward()",
         "paired": false,
         "errors": {
@@ -3465,7 +3465,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47826",
+        "origin": "11:47827",
         "raw": "haho.moe##div[title=\"Click to Close the Ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -3475,7 +3475,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47920",
+        "origin": "11:47921",
         "raw": "station-drivers.com##.container-sidebar-left > div.card > div.card-body > div.bannergroup:upward()",
         "paired": false,
         "errors": {
@@ -3485,7 +3485,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47923",
+        "origin": "11:47924",
         "raw": "n4g.com##.f-grid > div.f-item > div.f-item-ad:upward()",
         "paired": false,
         "errors": {
@@ -3495,7 +3495,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47926",
+        "origin": "11:47927",
         "raw": "gadgetsnow.com###app > div[class] > div[id^=\"div-gpt-\"]:upward()",
         "paired": false,
         "errors": {
@@ -3505,7 +3505,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47927",
+        "origin": "11:47928",
         "raw": "gadgetsnow.com##.grid_wrapper > .col_m_6 > div[class] > div[id^=\"div-gpt-\"]:upward()",
         "paired": false,
         "errors": {
@@ -3515,7 +3515,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47928",
+        "origin": "11:47929",
         "raw": "gadgetsnow.com##div[data-articlebody] > div[class^=\"_\"] > .colombia:upward()",
         "paired": false,
         "errors": {
@@ -3525,7 +3525,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47932",
+        "origin": "11:47933",
         "raw": "letmejerk.com,letmejerk3.com,letmejerk4.com,letmejerk5.com,letmejerk6.com,letmejerk7.com##.th > span.th-ad:upward()",
         "paired": false,
         "errors": {
@@ -3535,7 +3535,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47935",
+        "origin": "11:47936",
         "raw": "thepeoplesperson.com##.thepe-sky-video-player > div.fluid_container > ins[data-fluid-zoneid]:upward()",
         "paired": false,
         "errors": {
@@ -3545,7 +3545,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47936",
+        "origin": "11:47937",
         "raw": "kissjav.*##.column > div.card > div.adv:upward()",
         "paired": false,
         "errors": {
@@ -3555,7 +3555,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47938",
+        "origin": "11:47939",
         "raw": "news18.com##.recomeded_story > ul > li > div[style=\"min-height:100px\"]:upward()",
         "paired": false,
         "errors": {
@@ -3565,7 +3565,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47939",
+        "origin": "11:47940",
         "raw": "x.com,twitter.com##div[style^=\"transform\"] h2 > div[style^=\"-webkit-line-clamp\"] > span:contains(/^(?:Promoted Post|Promowany Post|Post promovat|プロモポスト)$/):upward()",
         "paired": false,
         "errors": {
@@ -3575,7 +3575,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47940",
+        "origin": "11:47941",
         "raw": "ticketmaster.*##div[aria-hidden=\"true\"] > div[id^=\"ad-slot-\"]:first-child + div[class]:last-child:upward()",
         "paired": false,
         "errors": {
@@ -3585,7 +3585,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47945",
+        "origin": "11:47946",
         "raw": "radio.*###content-wrapper #home-top-stations ~ div[class] div[id^=\"RAD_NET_D_\"]:upward()",
         "paired": false,
         "errors": {
@@ -3595,7 +3595,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47946",
+        "origin": "11:47947",
         "raw": "radio.*###content-wrapper #stations-in-family ~ div[class] div[id^=\"RAD_NET_D_\"]:upward()",
         "paired": false,
         "errors": {
@@ -3605,7 +3605,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47949",
+        "origin": "11:47950",
         "raw": "tubepornclassic.com##.left > div[class] > div[class] > div[class] > a[href^=\"http://www.theclassicporn.com/\"]:upward()",
         "paired": false,
         "errors": {
@@ -3615,7 +3615,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47962",
+        "origin": "11:47963",
         "raw": "hancinema.net##.main > div.box > div.ad_300x600_300x250:upward()",
         "paired": false,
         "errors": {
@@ -3625,7 +3625,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47976",
+        "origin": "11:47977",
         "raw": "jp-voyeur.net##.post > div > p > a[href=\"https://shopkeys.co/premium-key/rapidgator.html\"][rel=\"noopener\"]:upward()",
         "paired": false,
         "errors": {
@@ -3635,7 +3635,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47980",
+        "origin": "11:47981",
         "raw": "fashionunited.*##.MuiGrid-root > div.MuiGrid-root[padding] > div[class^=\"css\"] > div > div[class^=\"css\"] > div.adunitContainer:upward()",
         "paired": false,
         "errors": {
@@ -3645,7 +3645,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47981",
+        "origin": "11:47982",
         "raw": "fashionunited.*##.adunitContainer:upward()",
         "paired": false,
         "errors": {
@@ -3655,7 +3655,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47984",
+        "origin": "11:47985",
         "raw": "familyminded.com##.story-section-content > .section-col-main > .story-section-inStory-inline > .ad-inStory:only-child:upward()",
         "paired": false,
         "errors": {
@@ -3665,7 +3665,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47987",
+        "origin": "11:47988",
         "raw": "sukebei.nyaa.si##div[class*=\"-\"] > ins.adsbyexoclick:upward()",
         "paired": false,
         "errors": {
@@ -3675,7 +3675,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47988",
+        "origin": "11:47989",
         "raw": "avmeme.com##.align-items-start > a[href=\"https://3dayseo.com\"]:upward()",
         "paired": false,
         "errors": {
@@ -3685,7 +3685,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:47994",
+        "origin": "11:47995",
         "raw": "buondua.com##.main-body div[class] > .adsbyexoclick:upward()",
         "paired": false,
         "errors": {
@@ -3695,7 +3695,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48000",
+        "origin": "11:48001",
         "raw": "hlsloader.com##body > center > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3705,7 +3705,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48003",
+        "origin": "11:48004",
         "raw": "analyticsinsight.net##.article-list > div.item > div.banner:upward()",
         "paired": false,
         "errors": {
@@ -3715,7 +3715,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48025",
+        "origin": "11:48026",
         "raw": "wsj.com##div[class^=\"style--column--\"] > div[class=\"\"] > div[id^=\"wrapper-AD_NATIVE\"]:upward()",
         "paired": false,
         "errors": {
@@ -3725,7 +3725,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48030",
+        "origin": "11:48031",
         "raw": "genius.com##div[class^=\"TopContentdesktop__PromoContainer-\"]:upward()",
         "paired": false,
         "errors": {
@@ -3735,7 +3735,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48036",
+        "origin": "11:48037",
         "raw": "mydesi.click,mdhstream.cc,taradinhos.com,sexseeimage.com,hotxfans.com,dotadostube.com##.video-block-happy:upward()",
         "paired": false,
         "errors": {
@@ -3745,7 +3745,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48041",
+        "origin": "11:48042",
         "raw": "indiatoday.in##.timeline > .breaking-section > div[id^=\"block-itg-ads-ads\"]:upward()",
         "paired": false,
         "errors": {
@@ -3755,7 +3755,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48042",
+        "origin": "11:48043",
         "raw": "mydramalist.com##.app-body > div[class] > .is-desktop > .mdl-gpt-tag:upward()",
         "paired": false,
         "errors": {
@@ -3765,7 +3765,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48044",
+        "origin": "11:48045",
         "raw": "indiamart.com##.prd_body #Sidebar_Top > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3775,7 +3775,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48045",
+        "origin": "11:48046",
         "raw": "indiamart.com##section[id^=\"Section-\"] > .txtC.mt50 > #afscontainer1:upward()",
         "paired": false,
         "errors": {
@@ -3785,7 +3785,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48046",
+        "origin": "11:48047",
         "raw": "indiamart.com###Below_Related_Section > iframe[src^=\"https://www.google.com/afs/ads\"]:upward()",
         "paired": false,
         "errors": {
@@ -3795,7 +3795,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48050",
+        "origin": "11:48051",
         "raw": "stealthoptional.com##.rs-single-footer > .ad-single-footer:upward()",
         "paired": false,
         "errors": {
@@ -3805,7 +3805,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48055",
+        "origin": "11:48056",
         "raw": "gogoanime2.org##.content_right > .headnav_center > .adsverting:upward()",
         "paired": false,
         "errors": {
@@ -3815,7 +3815,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48060",
+        "origin": "11:48061",
         "raw": "comick.fun##.float-right > .mx-auto > a[href^=\"https://comick.app/product/\"] > img[alt=\"affilate\"]:upward()",
         "paired": false,
         "errors": {
@@ -3825,7 +3825,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48061",
+        "origin": "11:48062",
         "raw": "comick.fun##.images-reader-container > div > .mx-auto > a[href^=\"https://comick.app/product/\"] > img[alt=\"affilate\"]:upward()",
         "paired": false,
         "errors": {
@@ -3835,7 +3835,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48062",
+        "origin": "11:48063",
         "raw": "games-guides.com##.sidebar > .inner > div[id^=\"custom_html-\"] > .textwidget > div[style=\"min-height:250px\"] > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3845,7 +3845,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48063",
+        "origin": "11:48064",
         "raw": "workandmoney.com##.story-section-content > .section-col-main > .story-section-inStory-inline > .ad-inStory:only-child:upward()",
         "paired": false,
         "errors": {
@@ -3855,7 +3855,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48064",
+        "origin": "11:48065",
         "raw": "openculture.com##.curatedcategory > center > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3865,7 +3865,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48065",
+        "origin": "11:48066",
         "raw": "streamingsites.com##.card-list > .card > aside > .OUTBRAIN:upward()",
         "paired": false,
         "errors": {
@@ -3875,7 +3875,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48068",
+        "origin": "11:48069",
         "raw": "demonoid.is##td.main_content > [class] > a:contains(/^(Get VPN Now for FREE!|Demonoid VPN|Trust(\\.| )Zone VPN)$/):upward()",
         "paired": false,
         "errors": {
@@ -3885,7 +3885,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48071",
+        "origin": "11:48072",
         "raw": "techonthenet.com##div[class*=\" \"] > div[id$=\"_slot\"]:upward()",
         "paired": false,
         "errors": {
@@ -3895,7 +3895,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48072",
+        "origin": "11:48073",
         "raw": "math.tools##.box-primary > .box-header > .box-title:contains(/^Sponsored$/):upward()",
         "paired": false,
         "errors": {
@@ -3905,7 +3905,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48073",
+        "origin": "11:48074",
         "raw": "games4king.com##.top_container > #home_right > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3915,7 +3915,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48074",
+        "origin": "11:48075",
         "raw": "timesnownews.com##.article-lhs > .content-block > .ad-panel-wrap:only-child:upward()",
         "paired": false,
         "errors": {
@@ -3925,7 +3925,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48075",
+        "origin": "11:48076",
         "raw": "infoq.com##.related__sponsor:upward()",
         "paired": false,
         "errors": {
@@ -3935,7 +3935,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48076",
+        "origin": "11:48077",
         "raw": "hidden4fun.com,coursesity.com,ichacha.net,website.informer.com,mrexcel.com,blockadblock.com##.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3945,7 +3945,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48077",
+        "origin": "11:48078",
         "raw": "cluset.com##.item > div.spot:upward()",
         "paired": false,
         "errors": {
@@ -3955,7 +3955,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48079",
+        "origin": "11:48080",
         "raw": "seomagnifier.com###rightCol > .well > .sideXd:only-child > #Sidebar_Tab:only-child:upward()",
         "paired": false,
         "errors": {
@@ -3965,7 +3965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48085",
+        "origin": "11:48086",
         "raw": "msn.com##div[class^=\"displayAds\"]:upward()",
         "paired": false,
         "errors": {
@@ -3975,7 +3975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48088",
+        "origin": "11:48089",
         "raw": "darkleia.com###sidebar > section[id^=\"custom_html-\"] > h2:contains(Sponsored:):upward()",
         "paired": false,
         "errors": {
@@ -3985,7 +3985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48089",
+        "origin": "11:48090",
         "raw": "app.real.discount##.container .row > div[class^=\"col-md-\"] > .card[style] > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -3995,7 +3995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48090",
+        "origin": "11:48091",
         "raw": "app.real.discount##.container-fluid > .row > .col-lg-7 > .card > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4005,7 +4005,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48091",
+        "origin": "11:48092",
         "raw": "app.real.discount##.container-fluid > .row > .col-lg-5 > div[style]:not([class]):not([id]) > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4015,7 +4015,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48092",
+        "origin": "11:48093",
         "raw": "mspmag.com###sticky-wrapper > div > .mp-html > #sticky-ad:upward()",
         "paired": false,
         "errors": {
@@ -4025,7 +4025,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48093",
+        "origin": "11:48094",
         "raw": "mspmag.com##.mp-section-wrapper > .mp-grid-4 > .mp-container-wrapper > .mp-layout-sprocket > .mp-html > div[id^=\"div-gpt-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -4035,7 +4035,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48096",
+        "origin": "11:48097",
         "raw": "i-dont-care-about-cookies.eu###sidebar > #donations_sidebar + .row > .text-center > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4045,7 +4045,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48097",
+        "origin": "11:48098",
         "raw": "newsgram.com##.main > div[style^=\"width:\"][style*=\"align-items: center;\"] > img[onclick^=\"window.location.href\"][onclick*=\"&utm_medium=banner\"]:upward()",
         "paired": false,
         "errors": {
@@ -4055,7 +4055,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48098",
+        "origin": "11:48099",
         "raw": "nulljungle.com##.articles > article.grid-50:not(.post) > .epcl-banner-grid_loop:upward()",
         "paired": false,
         "errors": {
@@ -4065,7 +4065,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48099",
+        "origin": "11:48100",
         "raw": "webcourses.us##.herald-sidebar div[id^=\"text-\"] > h4 > span:contains(/^Advertisement$/):upward()",
         "paired": false,
         "errors": {
@@ -4075,7 +4075,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48100",
+        "origin": "11:48101",
         "raw": "corporatebytes.in##.td-ss-main-sidebar > .td_block_template_1 > .textwidget > p > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4085,7 +4085,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48101",
+        "origin": "11:48102",
         "raw": "tlgrm.eu##.channel-feed-container > .channel-feed > .channel-feed__brick > .cfeed-card > .cfeed-card-header > .cfeed-card-header__avatar--banner:upward()",
         "paired": false,
         "errors": {
@@ -4095,7 +4095,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48104",
+        "origin": "11:48105",
         "raw": "psychcentral.com##div[data-empty=\"true\"] > div[data-adbridg-ad-class]:upward()",
         "paired": false,
         "errors": {
@@ -4105,7 +4105,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48105",
+        "origin": "11:48106",
         "raw": "psychcentral.com##.article-body div[class^=\"css-\"] > aside[style=\"display: none !important;\"]:upward()",
         "paired": false,
         "errors": {
@@ -4115,7 +4115,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48106",
+        "origin": "11:48107",
         "raw": "pastebin.com##div[style]:not([class]):not([id]) > .adsbyvli:first-child:upward()",
         "paired": false,
         "errors": {
@@ -4125,7 +4125,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48110",
+        "origin": "11:48111",
         "raw": "simplesnippets.tech###secondary > #custom_html-17 > h3 + .textwidget > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4135,7 +4135,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48111",
+        "origin": "11:48112",
         "raw": "tumblr.com##aside > div[class^=\"_\"][style^=\"top:\"] a[href=\"/docs/relevantads\"]:upward()",
         "paired": false,
         "errors": {
@@ -4145,7 +4145,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48112",
+        "origin": "11:48113",
         "raw": "tumblr.com##header[role=\"banner\"] > div > a[href=\"/docs/en/relevantads\"]:upward()",
         "paired": false,
         "errors": {
@@ -4155,7 +4155,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48113",
+        "origin": "11:48114",
         "raw": "nudostar.com##.p-body-inner > ul.notices > li.notice > .notice-content:only-child:not(:has(> *)):upward()",
         "paired": false,
         "errors": {
@@ -4165,7 +4165,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48114",
+        "origin": "11:48115",
         "raw": "nudostar.com##.p-body-inner > ul.notices > li.notice > .notice-content > iframe[src^=\"https://go.dmzjmp.com/i?campaignId=\"]:upward()",
         "paired": false,
         "errors": {
@@ -4175,7 +4175,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48115",
+        "origin": "11:48116",
         "raw": "ucas.com##.section__sidebar-second > .region--sidebar-second.sticky > .brick--article-mpu-first:upward()",
         "paired": false,
         "errors": {
@@ -4185,7 +4185,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48141",
+        "origin": "11:48142",
         "raw": "poki.com##div[class*=\" \"] > div[class] > div[style^=\"height:\"] + div[class]:contains(/^(Advertisement|Реклама|Re(c|k)lam(a|e)|Iklan|Werbung|An(u|ú)ncios?|Pubb?licit(é|à)|Hirdetés|Advertentie|Mainos|Annons|Διαφήμιση|广告|広告|광고|โฆษณา|إعلان|פרסומת)$/):upward()",
         "paired": false,
         "errors": {
@@ -4195,7 +4195,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48142",
+        "origin": "11:48143",
         "raw": "tineye.com##.no-results > .sidebar.bottom > .promo:upward()",
         "paired": false,
         "errors": {
@@ -4205,7 +4205,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48151",
+        "origin": "11:48152",
         "raw": "imagetwist.com##.text-center > iframe[name^=\"spot_id_\"]:upward()",
         "paired": false,
         "errors": {
@@ -4215,7 +4215,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48153",
+        "origin": "11:48154",
         "raw": "theregister.com###right-col > .rhs_eagle_container > .adun:upward()",
         "paired": false,
         "errors": {
@@ -4225,7 +4225,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48158",
+        "origin": "11:48159",
         "raw": "taxi-point.co.uk##div[id^=\"comp-\"] > a[data-testid=\"linkElement\"] > wix-image[data-src$=\"~mv2.gif\"]:upward()",
         "paired": false,
         "errors": {
@@ -4235,7 +4235,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48159",
+        "origin": "11:48160",
         "raw": "comidoc.net##.MuiBox-root > .MuiCard-root > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4245,7 +4245,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48160",
+        "origin": "11:48161",
         "raw": "gamedev.net##.justify-content-start.align-items-center.mb-3 > div[id^=\"div-gpt-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -4255,7 +4255,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48163",
+        "origin": "11:48164",
         "raw": "shotwars.io##.menuCard[style] > div[id^=\"shotwars-io_\"]:upward()",
         "paired": false,
         "errors": {
@@ -4265,7 +4265,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48166",
+        "origin": "11:48167",
         "raw": "chessmoba.us##.owl-item > div[id^=\"ads\"]:upward()",
         "paired": false,
         "errors": {
@@ -4275,7 +4275,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48169",
+        "origin": "11:48170",
         "raw": "pussyspot.net##div[id^=\"main\"] > div[class^=\"box\"] a[target=\"_new\"]:upward()",
         "paired": false,
         "errors": {
@@ -4285,7 +4285,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48170",
+        "origin": "11:48171",
         "raw": "pussyspot.net##div[id^=\"main\"] > div[class^=\"box\"] a[target=\"_blank\"]:upward()",
         "paired": false,
         "errors": {
@@ -4295,7 +4295,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48171",
+        "origin": "11:48172",
         "raw": "pussyspot.net##div[id^=\"main\"] > div[class^=\"box\"] iframe[src^=\"https://ads.cdngain.com/\"]:upward()",
         "paired": false,
         "errors": {
@@ -4305,7 +4305,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48172",
+        "origin": "11:48173",
         "raw": "nationalfile.com##.theiaStickySidebar > div[id^=\"custom_html-\"] > .textwidget > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4315,7 +4315,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48173",
+        "origin": "11:48174",
         "raw": "writerscafe.org##.column > .box > .pay:only-child:upward()",
         "paired": false,
         "errors": {
@@ -4325,7 +4325,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48174",
+        "origin": "11:48175",
         "raw": "writerscafe.org##.column > .box > center > .pay:only-child:upward()",
         "paired": false,
         "errors": {
@@ -4335,7 +4335,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48175",
+        "origin": "11:48176",
         "raw": "webserver.one##.imHGroup > div[id^=\"imCell_\"]:not(#imCell_300) > div[id^=\"imCellStyleTitle_\"]:contains(/^Advertisement$/):upward()",
         "paired": false,
         "errors": {
@@ -4345,7 +4345,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48176",
+        "origin": "11:48177",
         "raw": "askdifference.com##.section > .text-center > div:contains(/^ADVERTISEMENT$/):upward()",
         "paired": false,
         "errors": {
@@ -4355,7 +4355,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48178",
+        "origin": "11:48179",
         "raw": "youtube.com##ytd-rich-grid-renderer ytd-rich-item-renderer div > ytd-display-ad-renderer:upward()",
         "paired": false,
         "errors": {
@@ -4365,7 +4365,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48179",
+        "origin": "11:48180",
         "raw": "tokyvideo.com###related-videos > .fan--related-videos > div[id^=\"optidigital-adslot\"]:upward()",
         "paired": false,
         "errors": {
@@ -4375,7 +4375,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48180",
+        "origin": "11:48181",
         "raw": "fontspace.com##.content-rounded-both .font-container:not([style*=\"background-color\"]) > .text-center > .proper-ad-unit:upward()",
         "paired": false,
         "errors": {
@@ -4385,7 +4385,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48183",
+        "origin": "11:48184",
         "raw": "keybr.com##body > .Body-header > div[style^=\"position:relative;\"]:only-child > .Placeholder:upward()",
         "paired": false,
         "errors": {
@@ -4395,7 +4395,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48184",
+        "origin": "11:48185",
         "raw": "keybr.com##body > .Body-container > .Body-aside > div[style^=\"position:relative;\"]:only-child > .Placeholder:upward()",
         "paired": false,
         "errors": {
@@ -4405,7 +4405,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48185",
+        "origin": "11:48186",
         "raw": "fool.com##.special-message > .promoboxAd:upward()",
         "paired": false,
         "errors": {
@@ -4415,7 +4415,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48189",
+        "origin": "11:48190",
         "raw": "freeconvert.com##.convert-process-content > .row > .col-sm-offset-1 > .convert-box > .adswrapper:upward()",
         "paired": false,
         "errors": {
@@ -4425,7 +4425,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48190",
+        "origin": "11:48191",
         "raw": "freeconvert.com##.convert-process-content > .row > .col-sm-offset-1 > .convert-box > advertisement:upward()",
         "paired": false,
         "errors": {
@@ -4435,7 +4435,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48191",
+        "origin": "11:48192",
         "raw": "tricksplit.io##p + div[class^=\"_\"] > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4445,7 +4445,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48192",
+        "origin": "11:48193",
         "raw": "charlieintel.com##div[id^=\"sidebar\"] > .code-block > div > .ai-attributes:upward()",
         "paired": false,
         "errors": {
@@ -4455,7 +4455,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48195",
+        "origin": "11:48196",
         "raw": "ovagames.com###left-div > .post-wrapper > div > center > #adter:upward()",
         "paired": false,
         "errors": {
@@ -4465,7 +4465,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48197",
+        "origin": "11:48198",
         "raw": "gsmarena.com##.floating-title > div[style=\"margin-left: -10px; margin-top: 30px; height: 145px;\"] > div[id^=\"div-gpt-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -4475,7 +4475,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48199",
+        "origin": "11:48200",
         "raw": "gta5-mods.com##.file-list > .row > .col-xs-12 > .file-list-obj > .ad-inline-mod:upward()",
         "paired": false,
         "errors": {
@@ -4485,7 +4485,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48200",
+        "origin": "11:48201",
         "raw": "gta5-mods.com###content > #file-download > .row > .hidden-xs > h4:contains(/^Sponsored Link$/):upward()",
         "paired": false,
         "errors": {
@@ -4495,7 +4495,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48201",
+        "origin": "11:48202",
         "raw": "receive-sms-free.net##.layout > .casetext > .table-hover > .col-xs-12 > .mobile_hide:contains(/^ADS$/):upward()",
         "paired": false,
         "errors": {
@@ -4505,7 +4505,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48202",
+        "origin": "11:48203",
         "raw": "goodyfeed.com##.tdb-block-inner > .code-block > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4515,7 +4515,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48204",
+        "origin": "11:48205",
         "raw": "emulatorgames.net##.eg-list > .eg-incontent > .text-center > .eg-label:contains(/^advertisement$/):upward()",
         "paired": false,
         "errors": {
@@ -4525,7 +4525,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48207",
+        "origin": "11:48208",
         "raw": "desktophut.com##.king-part-q-list > form > #container > .king-q-list-item:not([id]) > center > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4535,7 +4535,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48219",
+        "origin": "11:48220",
         "raw": "rule34.paheal.net##.blockbody > div[align=\"center\"] > ins.adsbyexoclick:upward()",
         "paired": false,
         "errors": {
@@ -4545,7 +4545,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48231",
+        "origin": "11:48232",
         "raw": "mousecity.com##div[style^=\"display: inline-block; width: 728px; height: 90px; border:\"] > script:only-child:upward()",
         "paired": false,
         "errors": {
@@ -4555,7 +4555,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48232",
+        "origin": "11:48233",
         "raw": "mousecity.com##.main-slides > div[style^=\"float: left; width: 468px; height: 60px; display: inline-block;\"] > script:only-child:upward()",
         "paired": false,
         "errors": {
@@ -4565,7 +4565,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48233",
+        "origin": "11:48234",
         "raw": "lcpdfr.com##.ipsPad > div[id^=\"lcpdfr_728x90_970x90_970x250_320x50_\"].clsReductionLeaderboardHeight:only-child:upward()",
         "paired": false,
         "errors": {
@@ -4575,7 +4575,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48234",
+        "origin": "11:48235",
         "raw": "bing.com##.insights > .insml > li > .ins_exp > div > ul > li > .ta_c > a[href*=\"/aclick?ld=\"]:upward()",
         "paired": false,
         "errors": {
@@ -4585,7 +4585,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48235",
+        "origin": "11:48236",
         "raw": "washingtonpost.com##.story > .bigbox-wrapper > .bottom-ad--bigbox:upward()",
         "paired": false,
         "errors": {
@@ -4595,7 +4595,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48298",
+        "origin": "11:48299",
         "raw": "marketrealist.com##.ad-vertical:upward()",
         "paired": false,
         "errors": {
@@ -4605,7 +4605,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48299",
+        "origin": "11:48300",
         "raw": "ecityworks.com###section_content .col-md-8 > .row > .col-12 > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4615,7 +4615,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48301",
+        "origin": "11:48302",
         "raw": "sentinelassam.com##.theiaStickySidebar > div[id^=\"common_top_right_\"] > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4625,7 +4625,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48302",
+        "origin": "11:48303",
         "raw": "sentinelassam.com###aside-home > div[id^=\"top_right_\"]:not([data-name]) > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4635,7 +4635,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48303",
+        "origin": "11:48304",
         "raw": "peepdaily.net###sidebar > .widget > .textwidget > p > a[href^=\"https://subyshare.com/affiliate/\"]:upward()",
         "paired": false,
         "errors": {
@@ -4645,7 +4645,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48304",
+        "origin": "11:48305",
         "raw": "iphoneincanada.ca###main > .widgets-after-content > aside > div > div[id^=\"div-gpt-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -4655,7 +4655,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48306",
+        "origin": "11:48307",
         "raw": "timesofindia.indiatimes.com##.sidebar > .one-third.outer > style + div[class*=\" \"] > div[data-cb=\"processCtnAds\"]:upward()",
         "paired": false,
         "errors": {
@@ -4665,7 +4665,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48307",
+        "origin": "11:48308",
         "raw": "watannetwork.com##.row > .col-md-12 > .box-radius.unavailable > div[align=\"center\"] > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4675,7 +4675,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48308",
+        "origin": "11:48309",
         "raw": "gamingintelligence.com##.col-lg-3 > .main > .mb-3 > div[class$=\"adsanity-\"]:upward()",
         "paired": false,
         "errors": {
@@ -4685,7 +4685,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48310",
+        "origin": "11:48311",
         "raw": "rule34hentai.net##section[id$=\"left\"] > .blockbody > script[type]:upward()",
         "paired": false,
         "errors": {
@@ -4695,7 +4695,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48311",
+        "origin": "11:48312",
         "raw": "rule34hentai.net##section[id$=\"main\"] > .blockbody > .adsbyexoclick:upward()",
         "paired": false,
         "errors": {
@@ -4705,7 +4705,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48315",
+        "origin": "11:48316",
         "raw": "yuzu-emu.org##div[class=\"hero-body\"] > div.has-text-centered > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4715,7 +4715,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48316",
+        "origin": "11:48317",
         "raw": "istheservicedown.in,istheservicedown.com###reports > ul > li > .promoted-infeed:upward()",
         "paired": false,
         "errors": {
@@ -4725,7 +4725,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48317",
+        "origin": "11:48318",
         "raw": "istheservicedown.in,istheservicedown.com###main-content > article > section > .section > .promoted:upward()",
         "paired": false,
         "errors": {
@@ -4735,7 +4735,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48327",
+        "origin": "11:48328",
         "raw": "hinkhoj.com###maint > div[class^=\"row dict_search_\"] > .custum_heading > h3:contains(/^Advertisements$/):upward()",
         "paired": false,
         "errors": {
@@ -4745,7 +4745,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48329",
+        "origin": "11:48330",
         "raw": "examveda.com##.sidebar > .padding2 > div[id^=\"div-gpt-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -4755,7 +4755,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48330",
+        "origin": "11:48331",
         "raw": "examveda.com##div[class^=\"col-md\"] > .padding2 > div[id^=\"div-gpt-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -4765,7 +4765,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48331",
+        "origin": "11:48332",
         "raw": "examveda.com##div[class^=\"col-md\"] > .padding2 > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4775,7 +4775,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48334",
+        "origin": "11:48335",
         "raw": "cheatcc.com###sidebar > .side-box > .top > div:contains(/^AROUND THE WEB$/):upward()",
         "paired": false,
         "errors": {
@@ -4785,7 +4785,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48338",
+        "origin": "11:48339",
         "raw": "browserhow.com##div[class^=\"display-block\"] > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4795,7 +4795,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48339",
+        "origin": "11:48340",
         "raw": "browserhow.com##.sidebar-content > .ai_widget > div[class^=\"display-block\"] > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4805,7 +4805,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48340",
+        "origin": "11:48341",
         "raw": "tripadvisor.*###component_2 > div[class^=\"_\"] > div > div[class^=\"iab_\"][style=\"min-height:90px\"]:upward()",
         "paired": false,
         "errors": {
@@ -4815,7 +4815,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48341",
+        "origin": "11:48342",
         "raw": "tripadvisor.*##.ui_container > div[class] > div[class^=\"_\"] > .iab_medRec:only-child:upward()",
         "paired": false,
         "errors": {
@@ -4825,7 +4825,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48346",
+        "origin": "11:48347",
         "raw": "thephoblographer.com###side-bar > div.widget_text > h3.widget-head:contains(Shop eBay):upward()",
         "paired": false,
         "errors": {
@@ -4835,7 +4835,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48359",
+        "origin": "11:48360",
         "raw": "pluginsaddonsextensions.com##.col-md-4 > .mapbox > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4845,7 +4845,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48360",
+        "origin": "11:48361",
         "raw": "tasteofcinema.com###secondary > .inner > aside[id^=\"text-\"] > h3:contains(/^Advertisement$/):upward()",
         "paired": false,
         "errors": {
@@ -4855,7 +4855,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48365",
+        "origin": "11:48366",
         "raw": "scrolller.com##.vertical-view__item > a[rel] > div > div > div.native-ad-item-panel:upward()",
         "paired": false,
         "errors": {
@@ -4865,7 +4865,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48366",
+        "origin": "11:48367",
         "raw": "electricaltechnology.org##.container-normal > .main-content-row > .main-content > .stream-item-mag > .container-wrapper > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4875,7 +4875,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48367",
+        "origin": "11:48368",
         "raw": "devcourseweb.com###secondary ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4885,7 +4885,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48378",
+        "origin": "11:48379",
         "raw": "yourbittorrent2.com##.card > div#torrent-description:upward()",
         "paired": false,
         "errors": {
@@ -4895,7 +4895,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48380",
+        "origin": "11:48381",
         "raw": "jomo-news.co.jp##.article-card > div.ads_triple:upward()",
         "paired": false,
         "errors": {
@@ -4905,7 +4905,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48381",
+        "origin": "11:48382",
         "raw": "ibarakinews.jp##div[style^=\"height:250px;width:300px\"] > a[href^=\"https://af.\"]:upward()",
         "paired": false,
         "errors": {
@@ -4915,7 +4915,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48383",
+        "origin": "11:48384",
         "raw": "gtainside.com##.col-lg-4 > .bar_container > .bar_headline:contains(/^Advertising$/):upward()",
         "paired": false,
         "errors": {
@@ -4925,7 +4925,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48384",
+        "origin": "11:48385",
         "raw": "rawkuma.com###sidebar > .widget_text > .textwidget > script[id*=\"clb\"]:upward()",
         "paired": false,
         "errors": {
@@ -4935,7 +4935,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48385",
+        "origin": "11:48386",
         "raw": "rawkuma.com###sidebar > .widget_text > .textwidget > script:contains(var ad_idzone):upward()",
         "paired": false,
         "errors": {
@@ -4945,7 +4945,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48387",
+        "origin": "11:48388",
         "raw": "tecadmin.net##.widget_text > .textwidget > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4955,7 +4955,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48388",
+        "origin": "11:48389",
         "raw": "secureblitz.com##.widget_text > .widget-title > span:contains(/^ADVERTISEMENT|Advertisement$/):upward()",
         "paired": false,
         "errors": {
@@ -4965,7 +4965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48389",
+        "origin": "11:48390",
         "raw": "flatpanelshd.com##.col-md-4 > div[class^=\"forsideboks\"] > .seperatorposition > .kategoritekst:contains(/^AD$/):upward()",
         "paired": false,
         "errors": {
@@ -4975,7 +4975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48391",
+        "origin": "11:48392",
         "raw": "vladan.fr##.widget-wrap > h4:contains(/Advertisement|BSA/):upward()",
         "paired": false,
         "errors": {
@@ -4985,7 +4985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48393",
+        "origin": "11:48394",
         "raw": "cdromance.com##.game-container > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -4995,7 +4995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48394",
+        "origin": "11:48395",
         "raw": "cdromance.com##.widget_custom_html > .widget-title:contains(/^Advertisements$/):upward()",
         "paired": false,
         "errors": {
@@ -5005,7 +5005,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48395",
+        "origin": "11:48396",
         "raw": "musixmatch.com##.side-panel > .box > .box-content > div > div[id^=\"div_gpt_ad_\"]:upward()",
         "paired": false,
         "errors": {
@@ -5015,7 +5015,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48396",
+        "origin": "11:48397",
         "raw": "cointelegraph.com##div[class$=\"==\"] > .banner-blocked:only-child:upward()",
         "paired": false,
         "errors": {
@@ -5025,7 +5025,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48398",
+        "origin": "11:48399",
         "raw": "faucetcrypto.com##.grid > .items-center > iframe[id$=\"-ad-iframe\"]:only-child:upward()",
         "paired": false,
         "errors": {
@@ -5035,7 +5035,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48401",
+        "origin": "11:48402",
         "raw": "mcrypto.club##div[id^=\"custom_html-\"] > .widget_text > .bestwp-widget-title > span:contains(/^(Our )?Sponsor$/):upward()",
         "paired": false,
         "errors": {
@@ -5045,7 +5045,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48402",
+        "origin": "11:48403",
         "raw": "canonrumors.com##.site-main > .block-xpress[id^=\"text-\"] > .block-container > .block-row > .textwidget > #taboola-below-article-thumbnails:upward()",
         "paired": false,
         "errors": {
@@ -5055,7 +5055,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48403",
+        "origin": "11:48404",
         "raw": "cybermania.ws##.widget_text > .textwidget > p > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -5065,7 +5065,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48405",
+        "origin": "11:48406",
         "raw": "thewindowsclub.com###genesis-content > .textwidget > span[id^=\"ezoic-pub-ad-placeholder-\"]:upward()",
         "paired": false,
         "errors": {
@@ -5075,7 +5075,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48406",
+        "origin": "11:48407",
         "raw": "thewindowsclub.com###genesis-content > .textwidget > center > span[id^=\"ezoic-pub-ad-placeholder-\"]:upward()",
         "paired": false,
         "errors": {
@@ -5085,7 +5085,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48409",
+        "origin": "11:48410",
         "raw": "c4ddownload.com##.posts > article.preview-post > .preview-wrapper > .adContent1:upward()",
         "paired": false,
         "errors": {
@@ -5095,7 +5095,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48559",
+        "origin": "11:48560",
         "raw": "pexels.com##div[data-testid=\"column\"] > div[data-testid=\"item\"] > div.inline-ads:upward()",
         "paired": false,
         "errors": {
@@ -5105,7 +5105,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48600",
+        "origin": "11:48601",
         "raw": "desiporn.tube##div[class] > a[href^=\"https://clickadilla.com/\"]:upward()",
         "paired": false,
         "errors": {
@@ -5115,7 +5115,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48617",
+        "origin": "11:48618",
         "raw": "youporn.com##div[class] > a[data-tracking=\"track-close-btn-ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -5125,7 +5125,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48618",
+        "origin": "11:48619",
         "raw": "xxxymovies.com##h4:contains(Sponsored Advertisement):upward()",
         "paired": false,
         "errors": {
@@ -5135,7 +5135,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48624",
+        "origin": "11:48625",
         "raw": "notateslaapp.com##a[href^=\"https://www.getAdfinity.com\"] > img[src^=\"data:image/png;base64\"]:upward()",
         "paired": false,
         "errors": {
@@ -5145,7 +5145,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48629",
+        "origin": "11:48630",
         "raw": "cnnindonesia.com##.r_content div.mr > p[id^=\"adv-caption\"]:upward()",
         "paired": false,
         "errors": {
@@ -5155,7 +5155,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48656",
+        "origin": "11:48657",
         "raw": "uploadedpremiumlink.net##div[class^=\"blue-grey\"][style^=\"width\"] > ins[data-ad-client]:upward()",
         "paired": false,
         "errors": {
@@ -5165,7 +5165,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48659",
+        "origin": "11:48660",
         "raw": "audiosexstories.net##.column > div.wrapper > li.sam_pro_block_widget:upward()",
         "paired": false,
         "errors": {
@@ -5175,7 +5175,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48669",
+        "origin": "11:48670",
         "raw": "inverse.com##div[class] > amp-ad:upward()",
         "paired": false,
         "errors": {
@@ -5185,7 +5185,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48675",
+        "origin": "11:48676",
         "raw": "nonktube.com###wrapper div[class^=\"col-\"] > div.box-body:upward()",
         "paired": false,
         "errors": {
@@ -5195,7 +5195,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48679",
+        "origin": "11:48680",
         "raw": "thequint.com##div[class] > span:contains(/^ADVERTISEMENT$/):upward()",
         "paired": false,
         "errors": {
@@ -5205,7 +5205,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48681",
+        "origin": "11:48682",
         "raw": "techcabal.com###single-article-sidebar > div.list-sidebar-item > div.ad-box:upward()",
         "paired": false,
         "errors": {
@@ -5215,7 +5215,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48704",
+        "origin": "11:48705",
         "raw": "unsplash.com##div[data-test=\"masonry-grid-count-three\"] > div[class^=\"ripi\"] > div > footer:upward()",
         "paired": false,
         "errors": {
@@ -5225,7 +5225,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48724",
+        "origin": "11:48725",
         "raw": "digminecraft.com##div[id] > div[class]:not([id]) > p:contains(/^Advertisements$/):upward()",
         "paired": false,
         "errors": {
@@ -5235,7 +5235,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48738",
+        "origin": "11:48739",
         "raw": "comidoc.net##div > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -5245,7 +5245,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48769",
+        "origin": "11:48770",
         "raw": "getsetclean.in##a[rel^=\"sponsored\"]:upward()",
         "paired": false,
         "errors": {
@@ -5255,7 +5255,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48779",
+        "origin": "11:48780",
         "raw": "homeworklib.com##.row-fluid ~ div.box > span.ezoic-adpicker-ad:upward()",
         "paired": false,
         "errors": {
@@ -5265,7 +5265,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48783",
+        "origin": "11:48784",
         "raw": "greaterkashmir.com##body > div > div[id^=\"div-gpt-ad-\"]:upward()",
         "paired": false,
         "errors": {
@@ -5275,7 +5275,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48789",
+        "origin": "11:48790",
         "raw": "isitdownrightnow.com##.rightdiv > div[class^=\"ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -5285,7 +5285,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48796",
+        "origin": "11:48797",
         "raw": "cartoq.com###home-wrapper div[id^=\"div-gpt-ad-\"]:upward()",
         "paired": false,
         "errors": {
@@ -5295,7 +5295,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48798",
+        "origin": "11:48799",
         "raw": "howtogeek.com##.entry-content > p ~ div[style] > span.future_inline_clone_target:upward()",
         "paired": false,
         "errors": {
@@ -5305,7 +5305,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48799",
+        "origin": "11:48800",
         "raw": "shockwave.com###page_wrapper div[class^=\"advertisement_\"]:upward()",
         "paired": false,
         "errors": {
@@ -5315,7 +5315,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48801",
+        "origin": "11:48802",
         "raw": "migranturus.com##.entry-content div.migra-adlabel:upward()",
         "paired": false,
         "errors": {
@@ -5325,7 +5325,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48804",
+        "origin": "11:48805",
         "raw": "coinmarketcap.com##.cmc-body-wrapper div[class^=\"sc-\"] + div[class*=\"sponsored_\"]:upward()",
         "paired": false,
         "errors": {
@@ -5335,7 +5335,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48812",
+        "origin": "11:48813",
         "raw": "asciitohex.com##body > .box.zone > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -5345,7 +5345,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48822",
+        "origin": "11:48823",
         "raw": "newagebd.net##p:contains(/^Advertisement/):upward()",
         "paired": false,
         "errors": {
@@ -5355,7 +5355,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48825",
+        "origin": "11:48826",
         "raw": "washingtonpost.com##div[data-video-props] ~ div[class] > div.relative wp-ad:upward()",
         "paired": false,
         "errors": {
@@ -5365,7 +5365,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48831",
+        "origin": "11:48832",
         "raw": "examveda.com##div[data-fuse]:upward()",
         "paired": false,
         "errors": {
@@ -5375,7 +5375,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48836",
+        "origin": "11:48837",
         "raw": "tellerreport.com##article.flex-column > div[class]:contains(/^ADS$/):upward()",
         "paired": false,
         "errors": {
@@ -5385,7 +5385,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48842",
+        "origin": "11:48843",
         "raw": "studydhaba.com##.sidebar-main > aside.widget_text > div.textwidget > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -5395,7 +5395,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48843",
+        "origin": "11:48844",
         "raw": "healthy4pepole.com##.sidebar > div.widget_text > div.textwidget > div[id^=\"div-gpt-ad-\"]:upward()",
         "paired": false,
         "errors": {
@@ -5405,7 +5405,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48844",
+        "origin": "11:48845",
         "raw": "investing.com##.wrapper div > div.OUTBRAIN:upward()",
         "paired": false,
         "errors": {
@@ -5415,7 +5415,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48845",
+        "origin": "11:48846",
         "raw": "upload-4ever.com##div[class^=\"my-\"] > ins.adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -5425,7 +5425,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48867",
+        "origin": "11:48868",
         "raw": "haho.moe##.mirror-video > div[class] > div[title=\"Click to Close the Ad\"]:upward()",
         "paired": false,
         "errors": {
@@ -5435,7 +5435,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:48873",
+        "origin": "11:48874",
         "raw": "tumblr.com###base-container aside > div[class^=\"_\"] > div[class^=\"_\"] > div[class^=\"_\"] > div[class^=\"_\"] > h1 + div[class] > div[class^=\"_\"] div.iab_sf:upward()",
         "paired": false,
         "errors": {
@@ -5445,7 +5445,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:49016",
+        "origin": "11:49017",
         "raw": "amazon.*##.s-widget > [data-cel-widget^=\"MAIN\"] > [data-cel-widget^=\"tetris\"] > div[id^=\"CardInstance\"][class^=\"_tetris-\"]:upward()",
         "paired": false,
         "errors": {
@@ -5455,7 +5455,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:49113",
+        "origin": "11:49114",
         "raw": "nytimes.com,nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion##section[aria-labelledby=\"new-york-section\"] > div > div[class^=\"css\"] > #pp_morein-wrapper:upward()",
         "paired": false,
         "errors": {
@@ -5465,7 +5465,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:49167",
+        "origin": "11:49168",
         "raw": "station-drivers.com##aside[class^=\"tm-sidebar-\"] > .uk-panel > .bannergroup:upward()",
         "paired": false,
         "errors": {
@@ -5475,7 +5475,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:49796",
+        "origin": "11:49797",
         "raw": "clickhole.com,lifehacker.com,splinternews.com,avclub.com,deadspin.com,gizmodo.com,jalopnik.com,jezebel.com,kotaku.com,qz.com,theinventory.com,theonion.com,theroot.com,thetakeout.com##section div[class] div[class] > .ad-container:upward()",
         "paired": false,
         "errors": {
@@ -5485,7 +5485,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:50384",
+        "origin": "11:50385",
         "raw": "techpp.com##div[class^=\"postBox\"] > div[class^=\"articleList\"] > .infeedBlock > .adsbygoogle:upward()",
         "paired": false,
         "errors": {
@@ -5495,7 +5495,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:50385",
+        "origin": "11:50386",
         "raw": "techpp.com###home-posts-section > .ct-section-inner-wrap > .ct-div-block > .ct-code-block > .code-block:upward()",
         "paired": false,
         "errors": {
@@ -5505,7 +5505,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:50386",
+        "origin": "11:50387",
         "raw": "videohelp.com##div[id] * > a[href^=\"https://go.nordvpn.net/aff_c?\"]:upward()",
         "paired": false,
         "errors": {
@@ -5515,7 +5515,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:50387",
+        "origin": "11:50388",
         "raw": "videohelp.com##div[id] a[href^=\"https://www.dvdfab.cn/\"] + a[href]:upward()",
         "paired": false,
         "errors": {
@@ -5525,7 +5525,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "11:50388",
+        "origin": "11:50389",
         "raw": "videohelp.com##div[id] a[href]:contains(/^\\n?Try (?:D.?V.?D.?F.?a.?b.?|StreamFab)|^StreamFab|^DVDFab$/) + a[href]:upward()",
         "paired": false,
         "errors": {
@@ -6215,7 +6215,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "25:74413",
+        "origin": "25:74411",
         "raw": "@@||lenovo.com/*/_cms_lazyload_include_/$xhr,jsinject,elemhide,extension",
         "paired": true,
         "errors": {
@@ -6225,7 +6225,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "25:74436",
+        "origin": "25:74434",
         "raw": "@@://localhost/$elemhide,jsinject,important,app=HDD Regenerator.exe",
         "paired": true,
         "errors": {
@@ -6247,7 +6247,7 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 188769,
+    "common_rules": 188793,
     "firefox_only_rules": 504,
     "chromium_only_rules": 356,
     "conditional_blocks": [
@@ -6258,25 +6258,25 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13482815,
-      "sha256": "8e1de52c5c03d18123ad1a02cf5ea771b36f9bd716386df22e2efdcd86cd7c64",
-      "lines": 189638,
-      "rule_lines": 189629,
+      "bytes": 13482636,
+      "sha256": "ecb0ea223f93a6e10d930735796e8cb1f3bde0a9dc48698266f6ed99a2aeb4b0",
+      "lines": 189662,
+      "rule_lines": 189653,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 23752468,
-      "sha256": "551d634593d671dc4cba0c18e490f9e37f6b1a9b3cf5327addd44cc2a70334df",
-      "lines": 545569,
-      "rule_lines": 545564,
+      "bytes": 23753332,
+      "sha256": "197765cd55099762ee480ef0e4b1eee6bbf6b18835df9039371f9317622329c2",
+      "lines": 545581,
+      "rule_lines": 545576,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 12254085,
+    "bytes": 12255114,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },
