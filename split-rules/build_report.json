@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-26T13:09:41.871Z",
+  "built_at": "2026-12-26T21:53:54.978Z",
   "status": "fourth pass (official uBO parser validated)",
   "agtree_version": "5.0.1",
   "adguard_scriptlets_version": "3.0.1",
@@ -19,8 +19,8 @@
     "policy": "Pure host rules are projected out of general filtering. @@||domain^ allows (no path/wildcard/modifier) are exported only as the DNS-scope host allowlist; pure ||domain^ blocks (same restrictions) are exported as the complete host blacklist input. Neither pure host form remains in these general filter outputs.",
     "allowlist_file": "automation/host-allowlist.active.txt",
     "blocklist_file": "automation/host-blocklist.active.txt",
-    "pure_host_allowlist_domains": 239,
-    "pure_host_block_domains": 1271020,
+    "pure_host_allowlist_domains": 241,
+    "pure_host_block_domains": 1270714,
     "pure_host_block_like_kept_in_adguard": [
       {
         "rule": "||89.127.233.127^",
@@ -1014,9 +1014,9 @@
       }
     ],
     "removed_from_outputs": {
-      "allow_removed_from_adguard": 239,
+      "allow_removed_from_adguard": 241,
       "allow_removed_from_ubo": 0,
-      "block_removed_from_adguard": 1271024
+      "block_removed_from_adguard": 1270718
     },
     "notes": "Domain names are lowercased in the exported files. Broad exceptions with $modifiers and path/URL-anchored exceptions are not part of this projection. Host validation exclusions (public suffix/local infrastructure names) are handled by the host-rules compiler."
   },
@@ -1030,13 +1030,13 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4195706,
-      "owned_rule_occurrences": 363234,
-      "skipped_consumed_top_level": 974361,
-      "duplicate_canonical_occurrences": 173603,
-      "unique_canonical_rules": 189297,
-      "unique_canonical_rules_before_host_projection": 189631,
-      "unique_canonical_rules_before_ubo_parser_filter": 189631,
+      "active_rule_lines": 4195861,
+      "owned_rule_occurrences": 363142,
+      "skipped_consumed_top_level": 987196,
+      "duplicate_canonical_occurrences": 173610,
+      "unique_canonical_rules": 189198,
+      "unique_canonical_rules_before_host_projection": 189532,
+      "unique_canonical_rules_before_ubo_parser_filter": 189532,
       "removed_by_ubo_parser": 334,
       "moved_to_chromium_only": 0
     },
@@ -1049,15 +1049,15 @@
       "includes_expanded": 53,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 49,
-      "active_rule_lines": 4195640,
-      "owned_rule_occurrences": 363244,
-      "skipped_consumed_top_level": 974361,
-      "duplicate_canonical_occurrences": 173584,
-      "unique_canonical_rules": 189149,
-      "unique_canonical_rules_before_host_projection": 189660,
-      "unique_canonical_rules_before_ubo_parser_filter": 189660,
-      "removed_by_ubo_parser": 511,
-      "moved_to_firefox_only": 177
+      "active_rule_lines": 4195795,
+      "owned_rule_occurrences": 363152,
+      "skipped_consumed_top_level": 987196,
+      "duplicate_canonical_occurrences": 173591,
+      "unique_canonical_rules": 189049,
+      "unique_canonical_rules_before_host_projection": 189561,
+      "unique_canonical_rules_before_ubo_parser_filter": 189561,
+      "removed_by_ubo_parser": 512,
+      "moved_to_firefox_only": 178
     },
     "adguardWindows": {
       "name": "AdGuard for Windows",
@@ -1068,46 +1068,46 @@
       "includes_expanded": 51,
       "blocked_include_targets_skipped": 0,
       "include_targets_loaded": 46,
-      "active_rule_lines": 4194092,
-      "owned_rule_occurrences": 3841524,
-      "skipped_consumed_top_level": 974361,
-      "duplicate_canonical_occurrences": 2024290,
-      "unique_canonical_rules": 545576,
-      "unique_canonical_rules_before_host_projection": 1818150,
-      "removed_pure_host_allow_rules": 239,
-      "removed_pure_host_block_rules": 1271024,
-      "unique_canonical_rules_before_runtime_filter": 546887,
+      "active_rule_lines": 4194247,
+      "owned_rule_occurrences": 3841771,
+      "skipped_consumed_top_level": 987196,
+      "duplicate_canonical_occurrences": 2024861,
+      "unique_canonical_rules": 545556,
+      "unique_canonical_rules_before_host_projection": 1817826,
+      "removed_pure_host_allow_rules": 241,
+      "removed_pure_host_block_rules": 1270718,
+      "unique_canonical_rules_before_runtime_filter": 546867,
       "removed_unresolved_scriptlet_rules": 1311
     }
   },
   "classification": {
-    "cache_size": 2020765,
+    "cache_size": 2020342,
     "skipped_comment": 0,
     "invalid": 2,
-    "ok_owner_ubo": 192907,
-    "ok_owner_ag": 1827856,
+    "ok_owner_ubo": 192808,
+    "ok_owner_ag": 1827532,
     "paired_rule_texts": 3470
   },
   "route_breakdown": [
     {
       "key": "ag|Common|NetworkRule",
-      "rules": 1800872
+      "rules": 1800551
     },
     {
       "key": "ubo|Common|ElementHidingRule",
-      "rules": 150617
+      "rules": 150606
     },
     {
       "key": "ubo|UblockOrigin|ScriptletInjectionRule",
-      "rules": 24915
+      "rules": 24844
     },
     {
       "key": "ubo|UblockOrigin|CssInjectionRule",
-      "rules": 15660
+      "rules": 15658
     },
     {
       "key": "ag|AdGuard|ScriptletInjectionRule",
-      "rules": 12140
+      "rules": 12137
     },
     {
       "key": "ag|AdGuard|CssInjectionRule",
@@ -1127,7 +1127,7 @@
     },
     {
       "key": "ubo|UblockOrigin|HtmlFilteringRule",
-      "rules": 451
+      "rules": 452
     },
     {
       "key": "ag|AdGuard|HtmlFilteringRule",
@@ -1135,7 +1135,7 @@
     },
     {
       "key": "ubo|UblockOrigin|ElementHidingRule",
-      "rules": 106
+      "rules": 90
     },
     {
       "key": "ag|AdblockPlus|CssInjectionRule",
@@ -1628,20 +1628,20 @@
       }
     },
     "rules_initial": {
-      "firefox": 189631,
-      "chromium_mv2": 189660
+      "firefox": 189532,
+      "chromium_mv2": 189561
     },
     "rules_after_auto_repair": {
-      "firefox": 189631,
-      "chromium_mv2": 189660
+      "firefox": 189532,
+      "chromium_mv2": 189561
     },
     "rules_after_filter": {
-      "firefox": 189297,
-      "chromium_mv2": 189149
+      "firefox": 189198,
+      "chromium_mv2": 189049
     },
     "failures_before_filter": {
       "firefox": 334,
-      "chromium_mv2": 511
+      "chromium_mv2": 512
     },
     "error_counts": {
       "firefox": {
@@ -1651,13 +1651,13 @@
       "chromium_mv2": {
         "AST_ERROR_0": 280,
         "AST_ERROR_OPTION_UNKNOWN": 54,
-        "AST_ERROR_CAPABILITY": 177
+        "AST_ERROR_CAPABILITY": 178
       }
     },
     "distinct_rejected_rules": 334,
     "quarantined_non_paired": 279,
     "dropped_ubo_side_still_in_adguard": 55,
-    "moved_to_firefox_only": 177,
+    "moved_to_firefox_only": 178,
     "moved_to_chromium_only": 0,
     "auto_repaired_distinct_rules": 68,
     "auto_repaired_profile_records": 136,
@@ -1817,7 +1817,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:41822",
+        "origin": "24:41824",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -1826,7 +1826,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:46489",
+        "origin": "24:46491",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -1835,7 +1835,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:46490",
+        "origin": "24:46492",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -1844,7 +1844,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:46491",
+        "origin": "24:46493",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -1853,7 +1853,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:66317",
+        "origin": "24:66319",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -1862,7 +1862,7 @@
       },
       {
         "profile": "uboFirefox",
-        "origin": "24:66319",
+        "origin": "24:66321",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2429,7 +2429,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:41822",
+        "origin": "24:41824",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -2438,7 +2438,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:46489",
+        "origin": "24:46491",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -2447,7 +2447,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:46490",
+        "origin": "24:46492",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -2456,7 +2456,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:46491",
+        "origin": "24:46493",
         "actions": [
           "quote :contains/:has-text argument"
         ],
@@ -2465,7 +2465,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:66317",
+        "origin": "24:66319",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2474,7 +2474,7 @@
       },
       {
         "profile": "uboChromiumMv2",
-        "origin": "24:66319",
+        "origin": "24:66321",
         "actions": [
           "matches-property→matches-prop"
         ],
@@ -2915,7 +2915,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "5:3285",
+        "origin": "5:3299",
         "raw": "indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: \"Ad\")))",
         "paired": false,
         "errors": {
@@ -2925,7 +2925,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "5:3286",
+        "origin": "5:3300",
         "raw": "indiatimes.com#?#div:-abp-has(> a p:-abp-has(> span:-abp-properties(content: \" Ad \")))",
         "paired": false,
         "errors": {
@@ -2935,7 +2935,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "5:5141",
+        "origin": "5:5155",
         "raw": "olx.*#?#div:-abp-has(> div:-abp-has(> div:-abp-has(> a div:-abp-has(> div:-abp-properties(/content: \"Wyróżnione\";|\"TOP\";|\"ТОП\";|\"PROMOVAT\";|\"Промотирана обява\";/)))))",
         "paired": false,
         "errors": {
@@ -2965,7 +2965,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102666",
+        "origin": "7:102805",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(*data:image*)",
         "paired": false,
         "errors": {
@@ -2975,7 +2975,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102667",
+        "origin": "7:102806",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(base64)",
         "paired": false,
         "errors": {
@@ -2985,7 +2985,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102668",
+        "origin": "7:102807",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(data:)",
         "paired": false,
         "errors": {
@@ -2995,7 +2995,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102669",
+        "origin": "7:102808",
         "raw": "pornhub.com,youporn.com#?#:-abp-properties(float: right; margin-top: 30px; width: 50%;)",
         "paired": false,
         "errors": {
@@ -3005,7 +3005,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102670",
+        "origin": "7:102809",
         "raw": "pornhub.com#?#:-abp-properties(height: 300px; width: 315px;)",
         "paired": false,
         "errors": {
@@ -3015,7 +3015,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "7:102671",
+        "origin": "7:102810",
         "raw": "redtube.com,tube8.com,tube8.es,tube8.fr,xvideos.com,youjizz.com,youporn.com#?#:-abp-properties(image/)",
         "paired": false,
         "errors": {
@@ -6205,7 +6205,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "24:52301",
+        "origin": "24:52303",
         "raw": "lemon8-app.com##:is(aside, footer) > div[class$=\"-reflow\"]:is(:has(> p:contains(Open)), :has(> .qrcode > img[alt=\"Scan to get the app\"]))",
         "paired": false,
         "errors": {
@@ -6215,7 +6215,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "25:74411",
+        "origin": "25:74412",
         "raw": "@@||lenovo.com/*/_cms_lazyload_include_/$xhr,jsinject,elemhide,extension",
         "paired": true,
         "errors": {
@@ -6225,7 +6225,7 @@
       },
       {
         "engine": "ubo",
-        "origin": "25:74434",
+        "origin": "25:74435",
         "raw": "@@://localhost/$elemhide,jsinject,important,app=HDD Regenerator.exe",
         "paired": true,
         "errors": {
@@ -6247,8 +6247,8 @@
   },
   "conversion_errors": [],
   "ubo_split": {
-    "common_rules": 188793,
-    "firefox_only_rules": 504,
+    "common_rules": 188693,
+    "firefox_only_rules": 505,
     "chromium_only_rules": 356,
     "conditional_blocks": [
       "!#if env_firefox",
@@ -6258,25 +6258,25 @@
   "outputs": {
     "ubo": {
       "file": "ubo.txt",
-      "bytes": 13482636,
-      "sha256": "ecb0ea223f93a6e10d930735796e8cb1f3bde0a9dc48698266f6ed99a2aeb4b0",
-      "lines": 189662,
-      "rule_lines": 189653,
+      "bytes": 13462419,
+      "sha256": "4862c7ed2f2a5e9ec0c432bffb5726e8b8abdfd19cb584c71946f165aa666578",
+      "lines": 189563,
+      "rule_lines": 189554,
       "header_lines": 5,
       "condition_lines": 4
     },
     "adguard_windows": {
       "file": "adguard-windows.txt",
-      "bytes": 23753332,
-      "sha256": "197765cd55099762ee480ef0e4b1eee6bbf6b18835df9039371f9317622329c2",
-      "lines": 545581,
-      "rule_lines": 545576,
+      "bytes": 23749407,
+      "sha256": "ed2678c5ef1e08716f667f56a923389f5a0a181852b920e2b146acd38a8c383b",
+      "lines": 545561,
+      "rule_lines": 545556,
       "header_lines": 5
     }
   },
   "provenance": {
     "file": "provenance.tsv.gz",
-    "bytes": 12255114,
+    "bytes": 12250522,
     "content": "gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule",
     "note": "first occurrence only"
   },

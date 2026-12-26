@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T13:11:55.670Z",
+  "checked_at": "2026-12-26T21:55:10.948Z",
   "engine": {
     "package": "@adguard/tsurlfilter",
     "version": "7.0.1",
@@ -8,11 +8,11 @@
   },
   "input": {
     "file": "host-rules.adp.txt",
-    "bytes": 27142246,
-    "sha256": "b7e2d221e4a4080241c8bb4184e2db1b2034f8a361cdba6ec9aab6d939eebfc6",
+    "bytes": 27133675,
+    "sha256": "cd1aef648ea70793556c5657070170043d12ab9f4bd69360ec2122f936adc6f7",
     "header_lines": 6,
-    "rule_lines": 1253217,
-    "denyallow_modified_rules": 28,
+    "rule_lines": 1252914,
+    "denyallow_modified_rules": 29,
     "standalone_allow_rules": 0,
     "rules_all_lowercase_hostnames": true,
     "rules_all_supported_host_block_shape": true
@@ -20,15 +20,15 @@
   "modes": [
     {
       "compatibility": "CoreLibs",
-      "engine_rules_count": 1253217,
+      "engine_rules_count": 1252914,
       "conversion_errors": 0,
       "conversion_error_examples": [],
-      "exact_document_requests_checked": 1253217,
-      "exact_script_requests_checked": 1253217,
-      "synthetic_subdomain_document_requests_checked": 1253217,
-      "host_allowlist_domains_checked": 239,
-      "host_allowlist_host_and_subdomain_document_requests_checked": 478,
-      "exact_document_matched_as_host_level_network_rule": 1253217,
+      "exact_document_requests_checked": 1252914,
+      "exact_script_requests_checked": 1252914,
+      "synthetic_subdomain_document_requests_checked": 1252914,
+      "host_allowlist_domains_checked": 241,
+      "host_allowlist_host_and_subdomain_document_requests_checked": 482,
+      "exact_document_matched_as_host_level_network_rule": 1252914,
       "failures": {
         "exactDocument": {
           "count_at_least": 0,
@@ -51,15 +51,15 @@
     },
     {
       "compatibility": "Extension",
-      "engine_rules_count": 1253217,
+      "engine_rules_count": 1252914,
       "conversion_errors": 0,
       "conversion_error_examples": [],
-      "exact_document_requests_checked": 1253217,
-      "exact_script_requests_checked": 1253217,
-      "synthetic_subdomain_document_requests_checked": 1253217,
-      "host_allowlist_domains_checked": 239,
-      "host_allowlist_host_and_subdomain_document_requests_checked": 478,
-      "exact_document_matched_as_host_level_network_rule": 1253217,
+      "exact_document_requests_checked": 1252914,
+      "exact_script_requests_checked": 1252914,
+      "synthetic_subdomain_document_requests_checked": 1252914,
+      "host_allowlist_domains_checked": 241,
+      "host_allowlist_host_and_subdomain_document_requests_checked": 482,
+      "exact_document_matched_as_host_level_network_rule": 1252914,
       "failures": {
         "exactDocument": {
           "count_at_least": 0,

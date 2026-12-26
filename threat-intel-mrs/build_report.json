@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-26T13:08:31.456Z",
+  "built_at": "2026-12-26T21:53:10.620Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -38,14 +38,14 @@
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 854985,
-      "rule_lines": 854970,
-      "simple_tilde_rules": 854970,
-      "plain_domain_targets": 854970,
+      "lines_in_file": 867820,
+      "rule_lines": 867805,
+      "simple_tilde_rules": 867805,
+      "plain_domain_targets": 867805,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 854970,
+      "unique_domains": 867805,
       "unique_ips": 0
     },
     {
@@ -158,9 +158,9 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 873405,
-    "unique_domains": 868767,
-    "duplicate_domain_occurrences_removed": 4638,
+    "domain_occurrences": 886240,
+    "unique_domains": 881609,
+    "duplicate_domain_occurrences_removed": 4631,
     "ip_occurrences": 56411,
     "unique_ips": 51811,
     "duplicate_ip_occurrences_removed": 4600,
@@ -170,22 +170,22 @@
   "mihomo_alpha": {
     "channel": "GitHub rolling release Prerelease-Alpha (never the stable release)",
     "release_tag": "Prerelease-Alpha",
-    "release_updated_at": "2026-12-26T03:34:16Z",
-    "version_txt": "alpha-a7491bf",
-    "asset": "mihomo-windows-amd64-alpha-a7491bf.zip",
-    "asset_updated_at": "2026-12-26T03:34:00Z",
-    "asset_size": 24937801,
-    "asset_sha256": "2ff1b9f13b4b9afb1ef9dc88bbca2c93f78ee4c2bf04cd16dc634db270d58db7",
-    "executable_sha256": "c47a72e5dbb47801dfd81fe17cb3d2042b489c5692c19320d74b08d2db62a14e",
-    "version_output": "Mihomo Meta alpha-a7491bf windows amd64 with go1.26.12 Sat Dec 26 03:21:47 UTC 2026\nUse tags: with_gvisor",
+    "release_updated_at": "2026-12-26T15:38:52Z",
+    "version_txt": "alpha-1014944",
+    "asset": "mihomo-windows-amd64-alpha-1014944.zip",
+    "asset_updated_at": "2026-12-26T15:38:13Z",
+    "asset_size": 24975175,
+    "asset_sha256": "22761dec51aceec592ec6b21b237811cb8a45c51c1ab5288be6567ba814d88f3",
+    "executable_sha256": "3bde931712374988b5d2c7e7a7022cea6dee929c0aac4f6faa4bae2e2478644a",
+    "version_output": "Mihomo Meta alpha-1014944 windows amd64 with go1.26.12 Sat Dec 26 15:25:39 UTC 2026\nUse tags: with_gvisor",
     "resolved_from": "https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha"
   },
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 15721413,
-      "sha256": "332b03097a9c3e67b53a13f933e420a18142c4da3738bbec9635611c739b0437",
-      "lines": 868767
+      "bytes": 15793003,
+      "sha256": "5298101b49f9cd8187d2ecddc70aa8ebd86758aed8130d57799dfeb20ffb46cd",
+      "lines": 881609
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
@@ -195,14 +195,14 @@
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 5631101,
-      "sha256": "4d9b60bdaed975ea025a25eed8aac26a0daa9bad731fb4891f114e5d7f05475a",
+      "bytes": 5738253,
+      "sha256": "3b31bccc2c8ecf281ee8afba5b46920c4f9b5130570581bcdabfe590f9da1da8",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 9771564,
-      "entry_count": 868767
+      "unpacked_bytes": 9773403,
+      "entry_count": 881609
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-26T13:08:31.438377900Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-26T13:08:31.438377900Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-26T13:08:31.438377900Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-26T13:08:31.443001100Z\" level=info msg=\"Initial configuration complete, total time: 4ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-3DPhdO\\config.yaml test is successful"
+      "time=\"2026-12-26T21:53:10.605710300Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-26T21:53:10.605710300Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-26T21:53:10.605710300Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-26T21:53:10.608947800Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-SWMSzu\\config.yaml test is successful"
     ]
   }
 }

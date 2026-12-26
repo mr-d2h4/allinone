@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-26T13:11:07.000Z",
+  "generated_at": "2026-12-26T21:54:40.584Z",
   "tool": "@adguard/hostlist-compiler",
   "version": "3.0.0",
   "output": {
     "header_lines": 6,
-    "compiler_compiled_rule_lines": 1253253,
-    "rule_lines": 1253217,
-    "distinct_rules": 1253217,
+    "compiler_compiled_rule_lines": 1252951,
+    "rule_lines": 1252914,
+    "distinct_rules": 1252914,
     "duplicates_in_output": 0,
-    "denyallow_modified_rules": 28,
-    "allowlisted_block_rules_removed": 36,
+    "denyallow_modified_rules": 29,
+    "allowlisted_block_rules_removed": 37,
     "standalone_allow_rules": 0,
     "uppercase_rules_after_projection": 0,
     "uppercase_rules": 0,
     "invalid_rule_lines": 0,
     "invalid_rule_examples": [],
-    "bytes": 27142246,
-    "sha256": "b7e2d221e4a4080241c8bb4184e2db1b2034f8a361cdba6ec9aab6d939eebfc6",
+    "bytes": 27133675,
+    "sha256": "cd1aef648ea70793556c5657070170043d12ab9f4bd69360ec2122f936adc6f7",
     "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
   },
   "raw_snapshots_scanned": 86,
@@ -900,10 +900,10 @@
     "host_rule_line_occurrences": 44545,
     "hostname_occurrences": 44546,
     "raw_host_rule_unique_hostnames": 44202,
-    "projected_network_block_domains": 1271020,
-    "projected_new_not_in_raw_host_rules": 1250588,
-    "unique_hostnames": 1294790,
-    "normalized_input_lines": 1295120,
+    "projected_network_block_domains": 1270714,
+    "projected_new_not_in_raw_host_rules": 1250282,
+    "unique_hostnames": 1294484,
+    "normalized_input_lines": 1294814,
     "candidates_prefiltered_before_HLC_Validate": 14
   },
   "hlc_prefilter": {
@@ -1026,19 +1026,19 @@
     "[info] Original length is 13117",
     "[info] Original length is 1",
     "[info] Original length is 1",
-    "[info] Original length is 1250588",
+    "[info] Original length is 1250282",
     "[info] Lines trimmed.",
     "[info] Removed 51 comments",
-    "[info] The list was compressed from 1295120 to 1253253",
+    "[info] The list was compressed from 1294814 to 1252951",
     "[info] Deduplication removed 0 rules",
     "[info] Final newline inserted",
-    "[info] Final length of the list is 1253260"
+    "[info] Final length of the list is 1252958"
   ],
   "host_allowlist_application": {
-    "allowlist_domains": 239,
-    "candidate_hostnames_allowed_by_policy": 45,
-    "candidate_hostnames_expected_blocked": 1294732,
-    "candidate_hostnames_blocked_by_final_output": 1294732,
+    "allowlist_domains": 241,
+    "candidate_hostnames_allowed_by_policy": 46,
+    "candidate_hostnames_expected_blocked": 1294425,
+    "candidate_hostnames_blocked_by_final_output": 1294425,
     "candidate_hostnames_not_blocked_by_final_output": [],
     "candidates_not_blocked_by_original_compiler_validation": [
       "net.ar",
@@ -1308,6 +1308,13 @@
         "covered_by": [
           "wl.jd.com"
         ]
+      },
+      {
+        "rule": "||zmfcxr.srnky.com^",
+        "domain": "zmfcxr.srnky.com",
+        "covered_by": [
+          "zmfcxr.srnky.com"
+        ]
       }
     ],
     "block_rules_kept_with_inline_denyallow": [
@@ -1455,6 +1462,14 @@
         ]
       },
       {
+        "rule": "||clksz.com^$denyallow=h8ww9.clksz.com",
+        "base_rule": "||clksz.com^",
+        "domain": "clksz.com",
+        "denyallow": [
+          "h8ww9.clksz.com"
+        ]
+      },
+      {
         "rule": "||e.kuaishou.com^$denyallow=tube.e.kuaishou.com",
         "base_rule": "||e.kuaishou.com^",
         "domain": "e.kuaishou.com",
@@ -1549,9 +1564,9 @@
     "rule_comment": "Parent blocks that would cover an allowed subdomain are kept as block rules with $denyallow=<allowed domains>. This preserves blocking outside the allowed subtree without emitting a standalone @@ host allow rule. Rules wholly inside an allowed subtree are removed."
   },
   "reconciliation": {
-    "unique_hostnames": 1294790,
-    "unique_hostnames_allowed_by_host_allowlist": 45,
-    "unique_hostnames_expected_blocked": 1294732,
+    "unique_hostnames": 1294484,
+    "unique_hostnames_allowed_by_host_allowlist": 46,
+    "unique_hostnames_expected_blocked": 1294425,
     "unique_hostnames_not_covered_by_output": 0,
     "names_not_covered_by_output": [],
     "names_not_covered_by_output_details": [],

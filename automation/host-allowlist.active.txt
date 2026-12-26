@@ -100,6 +100,7 @@ future.biz.weibo.com
 gma.alicdn.com
 guangming.org
 guestportal.clasohlson.eu
+h8ww9.clksz.com
 hbbtv.kika.de
 hbbtv.prosieben.de
 hbbtv.redbutton.de
@@ -237,3 +238,4 @@ zhengjian.org
 zhengwunet.org
 zhuichaguoji.org
 zhuti.xiaomi.com
+zmfcxr.srnky.com
