@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T21:53:56.447Z",
+  "checked_at": "2026-12-27T13:22:55.868Z",
   "checks": {
     "ubo_hash": true,
     "ag_hash": true,
@@ -23,14 +23,14 @@
     "ubo_no_unsupported_abp_properties": true
   },
   "ubo": {
-    "common": 188693,
-    "firefox_only": 505,
-    "chromium_only": 356,
-    "active_firefox": 189198,
-    "active_chromium_mv2": 189049,
+    "common": 188677,
+    "firefox_only": 509,
+    "chromium_only": 355,
+    "active_firefox": 189186,
+    "active_chromium_mv2": 189032,
     "parser": {
       "label": "uBO union",
-      "checked": 189554,
+      "checked": 189541,
       "invalid": 0,
       "samples": []
     }

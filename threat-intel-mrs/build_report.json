@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-26T21:53:10.620Z",
+  "built_at": "2026-12-27T13:21:57.240Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -12,67 +12,67 @@
     {
       "seq": 18,
       "file": "seq-018.txt",
-      "lines_in_file": 14507,
-      "rule_lines": 14500,
-      "simple_tilde_rules": 14500,
-      "plain_domain_targets": 14469,
+      "lines_in_file": 14371,
+      "rule_lines": 14364,
+      "simple_tilde_rules": 14364,
+      "plain_domain_targets": 14333,
       "plain_ip_targets": 30,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 1,
-      "unique_domains": 14469,
+      "unique_domains": 14333,
       "unique_ips": 30
     },
     {
       "seq": 37,
       "file": "seq-037.txt",
-      "lines_in_file": 939,
-      "rule_lines": 930,
-      "simple_tilde_rules": 920,
-      "plain_domain_targets": 920,
+      "lines_in_file": 940,
+      "rule_lines": 931,
+      "simple_tilde_rules": 921,
+      "plain_domain_targets": 921,
       "plain_ip_targets": 0,
       "excluded_non_simple": 10,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 920,
+      "unique_domains": 921,
       "unique_ips": 0
     },
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 867820,
-      "rule_lines": 867805,
-      "simple_tilde_rules": 867805,
-      "plain_domain_targets": 867805,
+      "lines_in_file": 872454,
+      "rule_lines": 872439,
+      "simple_tilde_rules": 872439,
+      "plain_domain_targets": 872439,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 867805,
+      "unique_domains": 872439,
       "unique_ips": 0
     },
     {
       "seq": 91,
       "file": "seq-091.txt",
-      "lines_in_file": 37687,
-      "rule_lines": 37686,
-      "simple_tilde_rules": 37686,
+      "lines_in_file": 38724,
+      "rule_lines": 38723,
+      "simple_tilde_rules": 38723,
       "plain_domain_targets": 0,
-      "plain_ip_targets": 37686,
+      "plain_ip_targets": 38723,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
       "unique_domains": 0,
-      "unique_ips": 37686
+      "unique_ips": 38723
     },
     {
       "seq": 94,
       "file": "seq-094.txt",
-      "lines_in_file": 21748,
-      "rule_lines": 21741,
-      "simple_tilde_rules": 21741,
-      "plain_domain_targets": 3046,
-      "plain_ip_targets": 18695,
+      "lines_in_file": 21828,
+      "rule_lines": 21821,
+      "simple_tilde_rules": 21821,
+      "plain_domain_targets": 3085,
+      "plain_ip_targets": 18736,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 3046,
-      "unique_ips": 18695
+      "unique_domains": 3085,
+      "unique_ips": 18736
     }
   ],
   "normalization": {
@@ -88,61 +88,61 @@
     "non_simple_examples": [
       {
         "seq": 37,
-        "line": 929,
+        "line": 930,
         "text": "||avito.avito.avito.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 930,
+        "line": 931,
         "text": ".com-id*.info^",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 931,
+        "line": 932,
         "text": ".com-id*.com^",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 932,
+        "line": 933,
         "text": "||yandex.avito.sber*",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 933,
+        "line": 934,
         "text": "||yandex.avito.www.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 934,
+        "line": 935,
         "text": "||yandex.pay.avito.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 935,
+        "line": 936,
         "text": ".avito.www.booking.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 936,
+        "line": 937,
         "text": "||booklng.com-*",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 937,
+        "line": 938,
         "text": "||avito.avito.www.avito.",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       },
       {
         "seq": 37,
-        "line": 938,
+        "line": 939,
         "text": "||booking.com-id*",
         "reason": "not a simple ||target^ block rule (wildcard/pattern/syntax)"
       }
@@ -150,7 +150,7 @@
     "not_domain_or_ip_examples": [
       {
         "seq": 18,
-        "line": 11352,
+        "line": 11243,
         "text": "reduce-repair-.start.page",
         "normalized": "reduce-repair-.start.page",
         "reason": "not a domain-like ASCII hostname after IDNA/lowercasing"
@@ -158,13 +158,13 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 886240,
-    "unique_domains": 881609,
-    "duplicate_domain_occurrences_removed": 4631,
-    "ip_occurrences": 56411,
-    "unique_ips": 51811,
-    "duplicate_ip_occurrences_removed": 4600,
-    "ipv4": 51809,
+    "domain_occurrences": 890778,
+    "unique_domains": 886212,
+    "duplicate_domain_occurrences_removed": 4566,
+    "ip_occurrences": 57489,
+    "unique_ips": 53070,
+    "duplicate_ip_occurrences_removed": 4419,
+    "ipv4": 53068,
     "ipv6": 2
   },
   "mihomo_alpha": {
@@ -183,37 +183,37 @@
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 15793003,
-      "sha256": "5298101b49f9cd8187d2ecddc70aa8ebd86758aed8130d57799dfeb20ffb46cd",
-      "lines": 881609
+      "bytes": 15885468,
+      "sha256": "a2c86805bac698a5085aa5288d1fa6fa5878de4fb788dded40d50fb5f516b1b3",
+      "lines": 886212
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
-      "bytes": 740355,
-      "sha256": "11a8f305826a11bd3a645a8f846da22291d00e134e612ccf3dd5b9d0ee12ea88",
-      "lines": 51811
+      "bytes": 758582,
+      "sha256": "beb2c510f27de451a1b09aa716aa90324c441becb6b4b0055f40030880bd78f9",
+      "lines": 53070
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 5738253,
-      "sha256": "3b31bccc2c8ecf281ee8afba5b46920c4f9b5130570581bcdabfe590f9da1da8",
+      "bytes": 5663733,
+      "sha256": "e4b3eaea183959840aac205a3f146c68e5889a0d0f3ec4743a35db30a1fcc0e8",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 9773403,
-      "entry_count": 881609
+      "unpacked_bytes": 9821414,
+      "entry_count": 886212
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
-      "bytes": 119614,
-      "sha256": "7edd04a89987d26cb2707261e34b90c5a22f37658eabaca72df09deea44b3343",
+      "bytes": 122111,
+      "sha256": "fa6639d87c004f3be61ed4f6e6b22b00f4f700c186d70671270d726aadd05d3d",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 1,
       "expected_behavior_byte": 1,
-      "unpacked_bytes": 1435774,
-      "entry_count": 51811
+      "unpacked_bytes": 1461982,
+      "entry_count": 53070
     }
   },
   "mihomo_commands": {
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-26T21:53:10.605710300Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-26T21:53:10.605710300Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-26T21:53:10.605710300Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-26T21:53:10.608947800Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-SWMSzu\\config.yaml test is successful"
+      "time=\"2026-12-27T13:21:57.224633200Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-27T13:21:57.224956700Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-27T13:21:57.224956700Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-27T13:21:57.228382000Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-NxUXT4\\config.yaml test is successful"
     ]
   }
 }
