@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-27T13:21:57.240Z",
+  "built_at": "2026-12-27T22:19:23.483Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -38,14 +38,14 @@
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 872454,
-      "rule_lines": 872439,
-      "simple_tilde_rules": 872439,
-      "plain_domain_targets": 872439,
+      "lines_in_file": 869965,
+      "rule_lines": 869950,
+      "simple_tilde_rules": 869950,
+      "plain_domain_targets": 869950,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 872439,
+      "unique_domains": 869950,
       "unique_ips": 0
     },
     {
@@ -158,9 +158,9 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 890778,
-    "unique_domains": 886212,
-    "duplicate_domain_occurrences_removed": 4566,
+    "domain_occurrences": 888289,
+    "unique_domains": 883739,
+    "duplicate_domain_occurrences_removed": 4550,
     "ip_occurrences": 57489,
     "unique_ips": 53070,
     "duplicate_ip_occurrences_removed": 4419,
@@ -183,9 +183,9 @@
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 15885468,
-      "sha256": "a2c86805bac698a5085aa5288d1fa6fa5878de4fb788dded40d50fb5f516b1b3",
-      "lines": 886212
+      "bytes": 15835730,
+      "sha256": "7a7894dc935e75bb5928708f5858404fe5135b21daf859b7434af1491d46c1a4",
+      "lines": 883739
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
@@ -195,14 +195,14 @@
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 5663733,
-      "sha256": "e4b3eaea183959840aac205a3f146c68e5889a0d0f3ec4743a35db30a1fcc0e8",
+      "bytes": 5698564,
+      "sha256": "6af7ae07cd713833531a6f5397798fe038a36452d70541a9cbaad92afd49bdf6",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 9821414,
-      "entry_count": 886212
+      "unpacked_bytes": 9793249,
+      "entry_count": 883739
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-27T13:21:57.224633200Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-27T13:21:57.224956700Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-27T13:21:57.224956700Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-27T13:21:57.228382000Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-NxUXT4\\config.yaml test is successful"
+      "time=\"2026-12-27T22:19:23.469825200Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-27T22:19:23.469825200Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-27T22:19:23.469825200Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-27T22:19:23.472997400Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-ubdvhF\\config.yaml test is successful"
     ]
   }
 }

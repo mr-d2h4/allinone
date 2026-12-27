@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-27T13:24:04.718Z",
+  "generated_at": "2026-12-27T22:20:52.219Z",
   "tool": "@adguard/hostlist-compiler",
   "version": "3.0.0",
   "output": {
     "header_lines": 6,
-    "compiler_compiled_rule_lines": 1257892,
-    "rule_lines": 1257855,
-    "distinct_rules": 1257855,
+    "compiler_compiled_rule_lines": 1259003,
+    "rule_lines": 1258966,
+    "distinct_rules": 1258966,
     "duplicates_in_output": 0,
     "denyallow_modified_rules": 29,
     "allowlisted_block_rules_removed": 37,
@@ -15,8 +15,8 @@
     "uppercase_rules": 0,
     "invalid_rule_lines": 0,
     "invalid_rule_examples": [],
-    "bytes": 27236869,
-    "sha256": "8c0c9bf3ae5dc391523211904710bc9e301e7395e778bbb5cbaa7a9b8c36c3f9",
+    "bytes": 27255510,
+    "sha256": "4f7e16ece3d2e60b9e3516130a493ad0e74ac599e41ae0a494c06da185596335",
     "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
   },
   "raw_snapshots_scanned": 86,
@@ -900,10 +900,10 @@
     "host_rule_line_occurrences": 44545,
     "hostname_occurrences": 44546,
     "raw_host_rule_unique_hostnames": 44202,
-    "projected_network_block_domains": 1275672,
-    "projected_new_not_in_raw_host_rules": 1255239,
-    "unique_hostnames": 1299441,
-    "normalized_input_lines": 1299771,
+    "projected_network_block_domains": 1276790,
+    "projected_new_not_in_raw_host_rules": 1256358,
+    "unique_hostnames": 1300560,
+    "normalized_input_lines": 1300890,
     "candidates_prefiltered_before_HLC_Validate": 14
   },
   "hlc_prefilter": {
@@ -1026,19 +1026,19 @@
     "[info] Original length is 13117",
     "[info] Original length is 1",
     "[info] Original length is 1",
-    "[info] Original length is 1255239",
+    "[info] Original length is 1256358",
     "[info] Lines trimmed.",
     "[info] Removed 51 comments",
-    "[info] The list was compressed from 1299771 to 1257892",
+    "[info] The list was compressed from 1300890 to 1259003",
     "[info] Deduplication removed 0 rules",
     "[info] Final newline inserted",
-    "[info] Final length of the list is 1257899"
+    "[info] Final length of the list is 1259010"
   ],
   "host_allowlist_application": {
     "allowlist_domains": 241,
     "candidate_hostnames_allowed_by_policy": 47,
-    "candidate_hostnames_expected_blocked": 1299381,
-    "candidate_hostnames_blocked_by_final_output": 1299381,
+    "candidate_hostnames_expected_blocked": 1300500,
+    "candidate_hostnames_blocked_by_final_output": 1300500,
     "candidate_hostnames_not_blocked_by_final_output": [],
     "candidates_not_blocked_by_original_compiler_validation": [
       "net.ar",
@@ -1564,9 +1564,9 @@
     "rule_comment": "Parent blocks that would cover an allowed subdomain are kept as block rules with $denyallow=<allowed domains>. This preserves blocking outside the allowed subtree without emitting a standalone @@ host allow rule. Rules wholly inside an allowed subtree are removed."
   },
   "reconciliation": {
-    "unique_hostnames": 1299441,
+    "unique_hostnames": 1300560,
     "unique_hostnames_allowed_by_host_allowlist": 47,
-    "unique_hostnames_expected_blocked": 1299381,
+    "unique_hostnames_expected_blocked": 1300500,
     "unique_hostnames_not_covered_by_output": 0,
     "names_not_covered_by_output": [],
     "names_not_covered_by_output_details": [],
