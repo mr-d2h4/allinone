@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-27T22:20:52.219Z",
+  "generated_at": "2026-12-28T16:45:34.371Z",
   "tool": "@adguard/hostlist-compiler",
   "version": "3.0.0",
   "output": {
     "header_lines": 6,
-    "compiler_compiled_rule_lines": 1259003,
-    "rule_lines": 1258966,
-    "distinct_rules": 1258966,
+    "compiler_compiled_rule_lines": 1259466,
+    "rule_lines": 1259430,
+    "distinct_rules": 1259430,
     "duplicates_in_output": 0,
     "denyallow_modified_rules": 29,
-    "allowlisted_block_rules_removed": 37,
+    "allowlisted_block_rules_removed": 36,
     "standalone_allow_rules": 0,
     "uppercase_rules_after_projection": 0,
     "uppercase_rules": 0,
     "invalid_rule_lines": 0,
     "invalid_rule_examples": [],
-    "bytes": 27255510,
-    "sha256": "4f7e16ece3d2e60b9e3516130a493ad0e74ac599e41ae0a494c06da185596335",
+    "bytes": 27258552,
+    "sha256": "c308a1b3150945da6580ffc4ef655ad82bc9c648409e6ddc12a17cd633f3bca8",
     "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
   },
   "raw_snapshots_scanned": 86,
@@ -101,8 +101,8 @@
       "raw_file": "seq-022.txt",
       "hosts_mapping_lines": 0,
       "hosts_hostname_occurrences": 0,
-      "bare_hostname_lines": 15303,
-      "normalized_lines": 15303,
+      "bare_hostname_lines": 16031,
+      "normalized_lines": 16031,
       "normalized_file": "host-rules-check\\normalized\\seq-022.hosts.txt"
     },
     {
@@ -327,8 +327,8 @@
       "raw_file": "seq-022.txt",
       "hosts_mapping_lines": 0,
       "hosts_hostname_occurrences": 0,
-      "bare_hostname_lines": 15303,
-      "normalized_lines": 15303,
+      "bare_hostname_lines": 16031,
+      "normalized_lines": 16031,
       "normalized_file": "host-rules-check\\normalized\\seq-022.hosts.txt"
     },
     {
@@ -896,14 +896,14 @@
   "totals": {
     "hosts_mapping_lines": 13476,
     "hosts_hostname_occurrences": 13477,
-    "bare_hostname_lines": 31069,
-    "host_rule_line_occurrences": 44545,
-    "hostname_occurrences": 44546,
-    "raw_host_rule_unique_hostnames": 44202,
-    "projected_network_block_domains": 1276790,
-    "projected_new_not_in_raw_host_rules": 1256358,
-    "unique_hostnames": 1300560,
-    "normalized_input_lines": 1300890,
+    "bare_hostname_lines": 31797,
+    "host_rule_line_occurrences": 45273,
+    "hostname_occurrences": 45274,
+    "raw_host_rule_unique_hostnames": 44930,
+    "projected_network_block_domains": 1277011,
+    "projected_new_not_in_raw_host_rules": 1255940,
+    "unique_hostnames": 1300870,
+    "normalized_input_lines": 1301200,
     "candidates_prefiltered_before_HLC_Validate": 14
   },
   "hlc_prefilter": {
@@ -1016,7 +1016,7 @@
     "[info] Original length is 352",
     "[info] Original length is 15208",
     "[info] Original length is 78",
-    "[info] Original length is 15303",
+    "[info] Original length is 16031",
     "[info] Original length is 1",
     "[info] Original length is 1",
     "[info] Original length is 27",
@@ -1026,19 +1026,19 @@
     "[info] Original length is 13117",
     "[info] Original length is 1",
     "[info] Original length is 1",
-    "[info] Original length is 1256358",
+    "[info] Original length is 1255940",
     "[info] Lines trimmed.",
     "[info] Removed 51 comments",
-    "[info] The list was compressed from 1300890 to 1259003",
+    "[info] The list was compressed from 1301200 to 1259466",
     "[info] Deduplication removed 0 rules",
     "[info] Final newline inserted",
-    "[info] Final length of the list is 1259010"
+    "[info] Final length of the list is 1259473"
   ],
   "host_allowlist_application": {
     "allowlist_domains": 241,
-    "candidate_hostnames_allowed_by_policy": 47,
-    "candidate_hostnames_expected_blocked": 1300500,
-    "candidate_hostnames_blocked_by_final_output": 1300500,
+    "candidate_hostnames_allowed_by_policy": 46,
+    "candidate_hostnames_expected_blocked": 1300811,
+    "candidate_hostnames_blocked_by_final_output": 1300811,
     "candidate_hostnames_not_blocked_by_final_output": [],
     "candidates_not_blocked_by_original_compiler_validation": [
       "net.ar",
@@ -1308,13 +1308,6 @@
         "covered_by": [
           "wl.jd.com"
         ]
-      },
-      {
-        "rule": "||zmfcxr.srnky.com^",
-        "domain": "zmfcxr.srnky.com",
-        "covered_by": [
-          "zmfcxr.srnky.com"
-        ]
       }
     ],
     "block_rules_kept_with_inline_denyallow": [
@@ -1564,9 +1557,9 @@
     "rule_comment": "Parent blocks that would cover an allowed subdomain are kept as block rules with $denyallow=<allowed domains>. This preserves blocking outside the allowed subtree without emitting a standalone @@ host allow rule. Rules wholly inside an allowed subtree are removed."
   },
   "reconciliation": {
-    "unique_hostnames": 1300560,
-    "unique_hostnames_allowed_by_host_allowlist": 47,
-    "unique_hostnames_expected_blocked": 1300500,
+    "unique_hostnames": 1300870,
+    "unique_hostnames_allowed_by_host_allowlist": 46,
+    "unique_hostnames_expected_blocked": 1300811,
     "unique_hostnames_not_covered_by_output": 0,
     "names_not_covered_by_output": [],
     "names_not_covered_by_output_details": [],

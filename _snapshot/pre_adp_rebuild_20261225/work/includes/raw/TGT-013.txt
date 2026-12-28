@@ -2801,3 +2801,10 @@ player.vidmario.net,vidrock.net##+js(trusted-suppress-native-method, TextEncoder
 /kw-pv/pv$script,domain=nekopoirn.com
 /kw-pk-$script,domain=nekopoirn.com
 nekopoirn.com##.kw-halo
+
+! https://filehost.net/v/lwsWsj49uCHP - popups
+filehost.net##+js(acs, document.addEventListener, window.open)
+
+! https://github.com/uBlockOrigin/uAssets/issues/36082
+outsidergaming.com##+js(trusted-replace-argument, Promise, 0, noopFunc, condition, =>setTimeout)
+||outsidergaming.com/js/raptive-detection.js
