@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-29T15:04:07.686Z",
+  "built_at": "2026-12-29T23:42:00.997Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot",
   "source_seqs": [
     18,
@@ -38,28 +38,28 @@
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 866011,
-      "rule_lines": 865996,
-      "simple_tilde_rules": 865996,
-      "plain_domain_targets": 865996,
+      "lines_in_file": 828976,
+      "rule_lines": 828961,
+      "simple_tilde_rules": 828961,
+      "plain_domain_targets": 828961,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 865996,
+      "unique_domains": 828961,
       "unique_ips": 0
     },
     {
       "seq": 91,
       "file": "seq-091.txt",
-      "lines_in_file": 38111,
-      "rule_lines": 38110,
-      "simple_tilde_rules": 38110,
+      "lines_in_file": 38106,
+      "rule_lines": 38105,
+      "simple_tilde_rules": 38105,
       "plain_domain_targets": 0,
-      "plain_ip_targets": 38110,
+      "plain_ip_targets": 38105,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
       "unique_domains": 0,
-      "unique_ips": 38110
+      "unique_ips": 38105
     },
     {
       "seq": 94,
@@ -158,62 +158,62 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 884506,
-    "unique_domains": 879876,
-    "duplicate_domain_occurrences_removed": 4630,
-    "ip_occurrences": 57115,
-    "unique_ips": 53067,
+    "domain_occurrences": 847471,
+    "unique_domains": 842886,
+    "duplicate_domain_occurrences_removed": 4585,
+    "ip_occurrences": 57110,
+    "unique_ips": 53062,
     "duplicate_ip_occurrences_removed": 4048,
-    "ipv4": 53065,
+    "ipv4": 53060,
     "ipv6": 2
   },
   "mihomo_alpha": {
     "channel": "GitHub rolling release Prerelease-Alpha (never the stable release)",
     "release_tag": "Prerelease-Alpha",
-    "release_updated_at": "2026-12-29T13:29:48Z",
-    "version_txt": "alpha-399800c",
-    "asset": "mihomo-windows-amd64-alpha-399800c.zip",
-    "asset_updated_at": "2026-12-29T13:25:07Z",
-    "asset_size": 25529068,
-    "asset_sha256": "94c941881786b9d063a02ef022e6d614f842faad6491bfa273452e9e791de6a4",
-    "executable_sha256": "797a4313beec3a30b5ee4f3375c8d697733d9284fb96e05be0044aac702254d1",
-    "version_output": "Mihomo Meta alpha-399800c windows amd64 with go1.26.12 Tue Dec 29 13:15:05 UTC 2026\nUse tags: with_gvisor",
+    "release_updated_at": "2026-12-29T16:15:46Z",
+    "version_txt": "alpha-6d6c306",
+    "asset": "mihomo-windows-amd64-alpha-6d6c306.zip",
+    "asset_updated_at": "2026-12-29T16:15:06Z",
+    "asset_size": 25535507,
+    "asset_sha256": "0e3fe32cfedcc351b4a890bb7b6a50b9f3bce3355cbd0ac41a28d62eb231d6fb",
+    "executable_sha256": "250f1136b3c15f795697a889dda1fba23c2d479137e5d50bb508a8e007add909",
+    "version_output": "Mihomo Meta alpha-6d6c306 windows amd64 with go1.26.12 Tue Dec 29 16:01:02 UTC 2026\nUse tags: with_gvisor",
     "resolved_from": "https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha"
   },
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 15758268,
-      "sha256": "23b7c803524e4ba70d77bf8af4386f647d0b76d9f34b88642ef01a222a263c3f",
-      "lines": 879876
+      "bytes": 15259577,
+      "sha256": "4fe884e0c63a72eb057519db41e6337814171ded4ab766330436235c6d8e34dc",
+      "lines": 842886
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
-      "bytes": 758426,
-      "sha256": "c93ef145c40958dd5cae68ba7d5dffdbd37c51effe6007912f03875d7acd5324",
-      "lines": 53067
+      "bytes": 758357,
+      "sha256": "8d95893e503f323f626583dd84ee9a43cf6dfbdbefc5ded22856496ec5203c6e",
+      "lines": 53062
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 5682440,
-      "sha256": "4e0d2fe7531d0105ad2d82623a8ac55a34645e21965183b48c8dba31437c39ff",
+      "bytes": 5543664,
+      "sha256": "6b32b6def279473e65db16bcb7a5e3aaf44b6d3034cbc592c722a3cf508efa49",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 9759820,
-      "entry_count": 879876
+      "unpacked_bytes": 9542980,
+      "entry_count": 842886
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
-      "bytes": 122538,
-      "sha256": "55c3bc026ad3f698676942e26dc21b1e1bc909955b6896e4343a76c098e0ab70",
+      "bytes": 122587,
+      "sha256": "0e1fd2b7571f50db9f14bb48e90703dbcf14aa34af91916ce557083528f58878",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 1,
       "expected_behavior_byte": 1,
-      "unpacked_bytes": 1470238,
-      "entry_count": 53067
+      "unpacked_bytes": 1470110,
+      "entry_count": 53062
     }
   },
   "mihomo_commands": {
@@ -253,11 +253,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-29T15:04:07.672596500Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-29T15:04:07.672596500Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-29T15:04:07.672596500Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-29T15:04:07.676063300Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-SM4NNu\\config.yaml test is successful"
+      "time=\"2026-12-29T23:42:00.974520400Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2026-12-29T23:42:00.974520400Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2026-12-29T23:42:00.974520400Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2026-12-29T23:42:00.978506200Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-CHLik9\\config.yaml test is successful"
     ]
   }
 }
