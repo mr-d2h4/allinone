@@ -130,13 +130,13 @@
 [info] Original length is 1
 [info] Length after applying transformations is 1
 [info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\from-split-network.host.txt
-[info] Original length is 1260360
-[info] Length after applying transformations is 1260360
+[info] Original length is 1262190
+[info] Length after applying transformations is 1262190
 [info] Lines trimmed.
 [info] Removed 51 comments
-[info] The list was compressed from 1305620 to 1263853
+[info] The list was compressed from 1307450 to 1265688
 [info] Deduplication removed 0 rules
 [info] Final newline inserted
-[info] Final length of the list is 1263860
+[info] Final length of the list is 1265695
 [info] Writing output to D:\a\allinone\allinone\host-rules-check\host-rules.compiled.txt
 [info] Finished compiling
