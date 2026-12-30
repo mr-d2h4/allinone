@@ -4,13 +4,13 @@
   "ubo_manifest_version": "1.9.15.101",
   "input": "split-rules/ubo.txt",
   "files": {
-    "common": 187188,
+    "common": 187200,
     "firefox_only": 482,
     "chromium_only": 328,
-    "union": 187998
+    "union": 188010
   },
   "firefox": {
-    "active": 187670,
+    "active": 187682,
     "invalid": 0,
     "unsupported": 0,
     "error_counts": [],
@@ -19,7 +19,7 @@
     "failures": []
   },
   "chromium_mv2": {
-    "active": 187516,
+    "active": 187528,
     "invalid": 0,
     "unsupported": 0,
     "error_counts": [],
@@ -28,7 +28,7 @@
     "failures": []
   },
   "all_lines": {
-    "active": 187998,
+    "active": 188010,
     "invalid": 0,
     "unsupported": 0,
     "error_counts": [],
