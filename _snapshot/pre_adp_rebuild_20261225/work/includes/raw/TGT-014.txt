@@ -514,6 +514,9 @@ amanguides.com,highkeyfinance.com##+js(rmnt, script, deblocker)
 @@*$ghide,domain=cuttty.com|exeygo.com
 @@||centratag.com^$xhr,script,domain=cuttty.com|exeygo.com
 @@*$xhr,domain=exeygo.com,to=adservice.google.com|as.casalemedia.com|track.adform.net|fastlane.rubiconproject.com|static.criteo.net|cdn.taboola.com|widgets.outbrain.com|b.scorecardresearch.com|sads.adsboosters.xyz|scripts.cleverwebserver.com|dampedvisored.com|orbsdiacle.com|kk.vaudona.com
+@@||cleverwebserver.com^$script,image,domain=exeygo.com
+||clvrads.com^$domain=exeygo.com
+exeygo.com##body > div[id^="clever-"]
 cuttty.com,exeygo.com##.steps-to-earn, .flex.share-icons-container, .register-banner, fieldset, .partners-container, .actions, .earning-steps, article:has(p), footer, header
 cuttty.com,exeygo.com##+js(set, blurred, false)
 cuttty.com,exeygo.com##+js(aeld, DOMContentLoaded, history.go)
@@ -1996,6 +1999,14 @@ financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com
 
 ! n3x.me => fx.sopwe8.online - anti-adblock
 sopwe8.online##+js(set, googletag._loaded_, true)
+
+! n3x.me => move2link.co => siendu.com - ads, fake buttons
+siendu.com##+js(nowoif)
+siendu.com##+js(set-cookie, m2l_std, 1)
+siendu.com##:has(#next-top) > :not(:has(#next-top), #next-top, #next-bottom)
+siendu.com###next-top :is(span, button:not(:has(> .gap-2)))
+siendu.com##div:has(> iframe[title="Advertisement"])
+go.move2link.co##[class*="bg-move2link-ad"]
 
 ! https://get4all.org/go/VDWHjU
 *$script,3p,redirect=noop.js,domain=get4all.org
