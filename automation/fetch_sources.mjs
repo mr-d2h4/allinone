@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Refresh the 86-source snapshot from the URLs in SOURCES.md.
-// seq119 is the local User allowlist and is copied from automation/seq-119.handover-derived.txt.
+// Refresh the source snapshot from the URLs in SOURCES.md.
+// The single row without a URL is the local source file under automation/.
 import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -21,14 +21,18 @@ for (const line of sourcesText.split(/\r?\n/)) {
   const urlMatch = line.match(/<(https?:\/\/[^>]+)>/);
   sources.push({ seq, url: urlMatch ? urlMatch[1] : null });
 }
-if (sources.length !== 86) throw new Error(`Expected 86 entries in SOURCES.md, got ${sources.length}`);
+if (!sources.length) throw new Error('SOURCES.md has no source rows');
+if (new Set(sources.map((s) => s.seq)).size !== sources.length) throw new Error('SOURCES.md has duplicate seq values');
 const remote = sources.filter((s) => s.url);
-if (remote.length !== 85 || sources.find((s) => s.seq === 119)?.url) {
-  throw new Error(`Unexpected source split: remote=${remote.length}, seq119 has URL=${Boolean(sources.find((s) => s.seq === 119)?.url)}`);
-}
+const localSources = sources.filter((s) => !s.url);
+if (localSources.length !== 1) throw new Error(`SOURCES.md must have exactly one local source (no URL), got ${localSources.length}`);
+if (!remote.length) throw new Error('SOURCES.md has no remote sources');
+const localSeq = localSources[0].seq;
+// Start clean so a source removed from SOURCES.md cannot survive from an older snapshot.
+fs.rmSync(RAW, { recursive: true, force: true });
 fs.mkdirSync(RAW, { recursive: true });
 
-const fileName = (seq) => seq === 119 ? 'seq-119.handover-derived.txt' : `seq-${String(seq).padStart(3, '0')}.txt`;
+const fileName = (seq) => `seq-${String(seq).padStart(3, '0')}${seq === localSeq ? '.handover-derived' : ''}.txt`;
 
 async function download(item) {
   const dst = path.join(RAW, fileName(item.seq));
@@ -69,8 +73,8 @@ async function download(item) {
 }
 
 // Local User source.
-const local = path.join(ROOT, 'automation/seq-119.handover-derived.txt');
-const localTarget = path.join(RAW, fileName(119));
+const local = path.join(ROOT, 'automation', `seq-${String(localSeq).padStart(3, '0')}.handover-derived.txt`);
+const localTarget = path.join(RAW, fileName(localSeq));
 fs.copyFileSync(local, localTarget);
 
 let cursor = 0;
@@ -83,6 +87,9 @@ const workers = Array.from({ length: 3 }, async () => {
   }
 });
 await Promise.all(workers);
-const names = fs.readdirSync(RAW).filter((n) => /^seq-\d+(?:\.handover-derived)?\.txt$/.test(n));
-if (names.length !== 86) throw new Error(`Snapshot has ${names.length} raw source files, expected 86`);
-console.log(`Snapshot refreshed: ${done} remote + 1 local = ${names.length} sources in ${RAW}`);
+const actualNames = fs.readdirSync(RAW).sort();
+const expectedNames = sources.map((s) => fileName(s.seq)).sort();
+if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) {
+  throw new Error(`Snapshot file set does not match SOURCES.md: got ${actualNames.length}, expected ${expectedNames.length}`);
+}
+console.log(`Snapshot refreshed: ${done} remote + 1 local = ${actualNames.length} sources in ${RAW}`);

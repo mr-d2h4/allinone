@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Merge the threat-intelligence-class DNS feeds from the 86-source snapshot,
-// normalize and deduplicate into pure domain and IP lists, then always fetch
-// the current mihomo Prerelease-Alpha and compile two MRS rule-sets.
+// Merge the threat-intelligence-class DNS feeds from the source snapshot,
+// normalize and deduplicate into pure domain and IP lists, then resolve the
+// latest mihomo release dynamically and compile two MRS rule-sets.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,18 +13,21 @@ import { domainToASCII, fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
-const ARCHIVE = process.env.RULES_ARCHIVE || path.join(path.dirname(ROOT), `${path.basename(ROOT)}_归档_20261225`);
+const LOCAL_ARCHIVE = path.join(ROOT, '_snapshot');
+const ARCHIVE = process.env.RULES_ARCHIVE || (fs.existsSync(LOCAL_ARCHIVE) ? LOCAL_ARCHIVE : path.join(path.dirname(ROOT), `${path.basename(ROOT)}_归档_20261225`));
 const RAW = path.join(ARCHIVE, 'pre_adp_rebuild_20261225/work/fetch/raw');
 const DOMAIN_TXT = path.join(HERE, 'threat-intel-domains.txt');
 const IP_TXT = path.join(HERE, 'threat-intel-ips.txt');
 const DOMAIN_MRS = path.join(HERE, 'threat-intel-domains.mrs');
 const IP_MRS = path.join(HERE, 'threat-intel-ips.mrs');
 const REPORT = path.join(HERE, 'build_report.json');
-const VERSION_TXT = path.join(HERE, 'mihomo-alpha-version.txt');
+const VERSION_TXT = path.join(HERE, 'mihomo-version.txt');
 
-// TIF itself (domain + IP feeds) and the three strictly TIF-class DNS feeds:
-// Phishing (seq18), Scam (seq37), Malicious URL / URLhaus (seq94).
-const SELECTED = [18, 37, 90, 91, 94];
+const SOURCE_ROLES = JSON.parse(fs.readFileSync(path.join(ROOT, 'automation/source_roles.json'), 'utf8'));
+const SELECTED = SOURCE_ROLES.threat_intel_source_seqs;
+if (!Array.isArray(SELECTED) || !SELECTED.length || SELECTED.some((s) => !Number.isInteger(s))) {
+  throw new Error('automation/source_roles.json: threat_intel_source_seqs must be a non-empty integer array');
+}
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const fail = (message) => { throw new Error(message); };
@@ -126,9 +129,10 @@ const domainText = sortedDomains.join('\n') + '\n';
 const ipText = sortedIps.join('\n') + '\n';
 
 // ---------------------------------------------------------------------------
-// Always resolve the rolling mihomo Prerelease-Alpha release and download it.
+// Resolve the most recently created non-draft GitHub release. Do not pin a
+// tag or channel: stable/prerelease is recorded from the actual API response.
 // ---------------------------------------------------------------------------
-const RELEASE_API = 'https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha';
+const RELEASES_API = 'https://api.github.com/repos/MetaCubeX/mihomo/releases?per_page=100';
 const headers = {
   'User-Agent': 'dsh-threat-intel-mrs-builder',
   Accept: 'application/vnd.github+json',
@@ -141,21 +145,39 @@ async function fetchChecked(url, options = {}) {
   return res;
 }
 
-const release = await (await fetchChecked(RELEASE_API)).json();
-if (release.tag_name !== 'Prerelease-Alpha' || release.prerelease !== true) fail('Unexpected mihomo Alpha release metadata');
-const versionAsset = release.assets.find((a) => a.name === 'version.txt');
-if (!versionAsset) fail('mihomo Alpha release has no version.txt');
-const alphaVersion = (await (await fetchChecked(versionAsset.browser_download_url)).text()).trim();
-const alphaHash = alphaVersion.replace(/^alpha-/, '');
-if (!/^[0-9a-f]{7,40}$/.test(alphaHash)) fail(`Unexpected mihomo Alpha version: ${alphaVersion}`);
-
+const releases = await (await fetchChecked(RELEASES_API)).json();
+if (!Array.isArray(releases)) fail('mihomo releases API did not return an array');
+const eligible = releases.filter((r) => r && r.draft !== true && typeof r.tag_name === 'string' && r.tag_name && Array.isArray(r.assets));
+if (!eligible.length) fail('mihomo releases API returned no non-draft releases');
+const timestamp = (r) => Date.parse(r.created_at || r.published_at || 0) || 0;
 const arch = process.arch === 'x64' ? 'amd64' : process.arch;
-const zipName = `mihomo-windows-${arch}-${alphaVersion}.zip`;
-const zipAsset = release.assets.find((a) => a.name === zipName);
-if (!zipAsset) fail(`No Windows ${arch} asset in mihomo Alpha: expected ${zipName}`);
+let release, versionAsset, binaryVersion, zipAsset, zipName;
+const skippedReleases = [];
+for (const candidate of eligible.sort((a, b) => timestamp(b) - timestamp(a))) {
+  const va = candidate.assets.find((a) => a.name === 'version.txt');
+  if (!va) { skippedReleases.push({ tag: candidate.tag_name, reason: 'no version.txt' }); continue; }
+  const candidateVersion = (await (await fetchChecked(va.browser_download_url)).text()).trim();
+  if (!/^[0-9A-Za-z._-]{1,100}$/.test(candidateVersion)) {
+    skippedReleases.push({ tag: candidate.tag_name, reason: `unexpected binary version: ${candidateVersion.slice(0, 80)}` });
+    continue;
+  }
+  const candidateZipName = `mihomo-windows-${arch}-${candidateVersion}.zip`;
+  const za = candidate.assets.find((a) => a.name === candidateZipName);
+  if (!za) {
+    skippedReleases.push({ tag: candidate.tag_name, reason: `no Windows ${arch} asset named ${candidateZipName}` });
+    continue;
+  }
+  release = candidate;
+  versionAsset = va;
+  binaryVersion = candidateVersion;
+  zipAsset = za;
+  zipName = candidateZipName;
+  break;
+}
+if (!release) fail(`No usable mihomo release with a Windows ${arch} asset: ${JSON.stringify(skippedReleases)}`);
 const expectedDigest = zipAsset.digest?.startsWith('sha256:') ? zipAsset.digest.slice(7) : null;
 
-const cacheDir = path.join(os.tmpdir(), `dsh-${alphaVersion}-${arch}`);
+const cacheDir = path.join(os.tmpdir(), `dsh-${binaryVersion}-${arch}`);
 fs.mkdirSync(cacheDir, { recursive: true });
 const zipPath = path.join(cacheDir, zipName);
 let needDownload = !fs.existsSync(zipPath);
@@ -168,16 +190,16 @@ if (needDownload) {
   fs.writeFileSync(zipPath, bytes);
 }
 const zipHash = sha256(fs.readFileSync(zipPath));
-if (expectedDigest && zipHash !== expectedDigest) fail(`mihomo Alpha zip SHA-256 mismatch: ${zipHash} vs ${expectedDigest}`);
+if (expectedDigest && zipHash !== expectedDigest) fail(`mihomo zip SHA-256 mismatch: ${zipHash} vs ${expectedDigest}`);
 
 const extract = spawnSync('tar.exe', ['-xf', zipPath, '-C', cacheDir], { encoding: 'utf8' });
-if (extract.status !== 0) fail(`Could not extract mihomo Alpha: ${extract.stderr || extract.stdout}`);
+if (extract.status !== 0) fail(`Could not extract mihomo: ${extract.stderr || extract.stdout}`);
 const exePath = path.join(cacheDir, `mihomo-windows-${arch}.exe`);
-if (!fs.existsSync(exePath)) fail(`mihomo Alpha executable not found: ${exePath}`);
+if (!fs.existsSync(exePath)) fail(`mihomo executable not found: ${exePath}`);
 const exeHash = sha256(fs.readFileSync(exePath));
 const versionRun = spawnSync(exePath, ['-v'], { encoding: 'utf8' });
 const versionOutput = `${versionRun.stdout || ''}${versionRun.stderr || ''}`.trim();
-if (versionRun.status !== 0 || !versionOutput.includes(alphaVersion)) fail(`mihomo version check failed: ${versionOutput}`);
+if (versionRun.status !== 0 || !versionOutput.includes(binaryVersion)) fail(`mihomo version check failed: ${versionOutput}`);
 
 // ---------------------------------------------------------------------------
 // Stage plain text lists, compile, and load-test both MRS files.
@@ -256,13 +278,13 @@ fs.copyFileSync(stagedDomain, DOMAIN_TXT);
 fs.copyFileSync(stagedIp, IP_TXT);
 fs.copyFileSync(stagedDomainMrs, DOMAIN_MRS);
 fs.copyFileSync(stagedIpMrs, IP_MRS);
-fs.writeFileSync(VERSION_TXT, `${alphaVersion}\n`, 'utf8');
+fs.writeFileSync(VERSION_TXT, `${binaryVersion}\n`, 'utf8');
 
 const excludedNonSimple = excluded.filter((e) => e.reason.startsWith('not a simple') || e.reason.startsWith('allow rule'));
 const excludedBadTarget = excluded.filter((e) => !e.reason.startsWith('not a simple') && !e.reason.startsWith('allow rule'));
 const report = {
   built_at: new Date().toISOString(),
-  scope: 'TIF-class malicious/threat-intelligence DNS feeds: TIF domain feed (90), TIF IP feed (91), Phishing (18), Scam (37), Malicious URL/URLhaus (94) from the 86-source snapshot',
+  scope: 'TIF-class malicious/threat-intelligence DNS feeds selected by source_roles.json from the current source snapshot',
   source_seqs: SELECTED,
   sources,
   normalization: {
@@ -288,18 +310,23 @@ const report = {
     ipv4: sortedIps.filter((ip) => net.isIP(ip) === 4).length,
     ipv6: sortedIps.filter((ip) => net.isIP(ip) === 6).length,
   },
-  mihomo_alpha: {
-    channel: 'GitHub rolling release Prerelease-Alpha (never the stable release)',
+  mihomo_release: {
+    channel: release.prerelease ? 'prerelease' : 'stable',
+    selected_by: 'most recent created_at among non-draft GitHub releases',
     release_tag: release.tag_name,
+    release_id: release.id,
+    release_created_at: release.created_at,
     release_updated_at: release.updated_at,
-    version_txt: alphaVersion,
+    release_published_at: release.published_at,
+    version_txt: binaryVersion,
+    skipped_newer_unusable_releases: skippedReleases,
     asset: zipName,
     asset_updated_at: zipAsset.updated_at,
     asset_size: zipAsset.size,
     asset_sha256: zipHash,
     executable_sha256: exeHash,
     version_output: versionOutput,
-    resolved_from: RELEASE_API,
+    resolved_from: RELEASES_API,
   },
   outputs: {
     domains_txt: { file: path.basename(DOMAIN_TXT), bytes: Buffer.byteLength(domainText), sha256: sha256(Buffer.from(domainText)), lines: sortedDomains.length },
@@ -322,7 +349,7 @@ console.log(JSON.stringify({
   ...report.merge,
   excluded: report.excluded.count,
   excluded_bad: report.excluded.not_domain_or_ip_examples,
-  mihomo_alpha: report.mihomo_alpha.version_txt,
+  mihomo_release: { tag: report.mihomo_release.release_tag, channel: report.mihomo_release.channel, binary_version: report.mihomo_release.version_txt },
   domain_mrs: report.outputs.domains_mrs,
   ip_mrs: report.outputs.ips_mrs,
   load_test: report.mihomo_load_test.exit_code,

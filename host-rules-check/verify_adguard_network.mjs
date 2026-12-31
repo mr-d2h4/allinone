@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Validate the compiled list with AdGuard's non-DNS content-blocking engine.
 // Uses @adguard/tsurlfilter 7.0.1 from the already-installed corelibs-probe.
-// Optional: --previous <file> records why an earlier output was not usable.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -131,39 +130,6 @@ const report = {
   passed: modes.every((m) => m.passed),
 };
 
-const prevIndex = process.argv.indexOf('--previous');
-if (prevIndex !== -1 && process.argv[prevIndex + 1]) {
-  const previousPath = path.resolve(process.argv[prevIndex + 1]);
-  if (fs.existsSync(previousPath)) {
-    const previousText = fs.readFileSync(previousPath, 'utf8');
-    const previousRules = previousText.split(/\r?\n/).filter((line) => line.startsWith('||'));
-    setConfiguration({ compatibility: CompatibilityTypes.CoreLibs });
-    const previousEngine = Engine.createSync({ filters: [{ id: 0, content: previousText }] });
-    const failed = [];
-    for (const rule of previousRules) {
-      const domain = rule.slice(2, -1);
-      const url = `https://${domain.toLowerCase()}/`;
-      const result = previousEngine.matchRequest(request(url, RequestType.Document)).getBasicResult();
-      if (!result || result.isAllowlist()) failed.push(rule);
-    }
-    report.previous_output_regression = {
-      sha256: crypto.createHash('sha256').update(previousText).digest('hex'),
-      rule_lines: previousRules.length,
-      uppercase_rule_lines: previousRules.filter((line) => /[A-Z]/.test(line)).length,
-      rules_not_matched_by_lowercase_document_request: failed.length,
-      failed_rules: failed,
-      explanation: 'The old compiler output kept mixed-case hostnames such as ||AUSpolice.com^. The network engine did not match them against https://auspolice.com/. All such rules were normalized to lowercase before the rebuilt compilation.',
-    };
-  }
-}
-if (!report.previous_output_regression) {
-  // Keep the recorded before/after evidence when the old file is no longer on disk.
-  const savedRegression = path.join(HERE, 'previous_output_regression.json');
-  if (fs.existsSync(savedRegression)) {
-    report.previous_output_regression = JSON.parse(fs.readFileSync(savedRegression, 'utf8'));
-  }
-}
-
 fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');
 console.log(JSON.stringify({
   engine: report.engine,
@@ -180,10 +146,5 @@ console.log(JSON.stringify({
     passed: m.passed,
   })),
   passed: report.passed,
-  previous_output_regression: report.previous_output_regression && {
-    rule_lines: report.previous_output_regression.rule_lines,
-    uppercase_rule_lines: report.previous_output_regression.uppercase_rule_lines,
-    rules_not_matched: report.previous_output_regression.rules_not_matched_by_lowercase_document_request,
-  },
 }, null, 2));
 if (!report.passed) process.exitCode = 1;

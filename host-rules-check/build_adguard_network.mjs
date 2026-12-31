@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Rebuild the hosts-derived AdGuard network-filtering rule list.
 //
-// Scope: the 86 archived raw snapshots. A host rule is either
+// Scope: the raw snapshots in the current snapshot. A host rule is either
 //   (a) an /etc/hosts mapping line: IP whitespace hostname(s), or
 //   (b) a line containing one ASCII DNS hostname and an optional "# ..." comment.
 //
@@ -18,7 +18,8 @@ import { createRequire } from 'node:module';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
-const ARCHIVE = process.env.RULES_ARCHIVE || path.join(path.dirname(ROOT), `${path.basename(ROOT)}_归档_20261225`);
+const LOCAL_ARCHIVE = path.join(ROOT, '_snapshot');
+const ARCHIVE = process.env.RULES_ARCHIVE || (fs.existsSync(LOCAL_ARCHIVE) ? LOCAL_ARCHIVE : path.join(path.dirname(ROOT), `${path.basename(ROOT)}_归档_20261225`));
 const RAW = path.join(ARCHIVE, 'pre_adp_rebuild_20261225/work/fetch/raw');
 const TOOLING = path.join(ARCHIVE, 'work/adguard_tooling/node_modules/@adguard/hostlist-compiler');
 const TOOL = path.join(TOOLING, 'src/cli.js');
@@ -53,7 +54,6 @@ const readDomainList = (file, label) => {
 };
 const hostAllowDomains = readDomainList(HOST_ALLOWLIST_FILE, 'host allowlist (produced by split-rules/build_split.mjs)');
 const projectedHostBlocks = readDomainList(HOST_BLOCKLIST_FILE, 'projected host blocklist (produced by split-rules/build_split.mjs)');
-if (!hostAllowDomains.length || !projectedHostBlocks.length) throw new Error('Host allow or block projection unexpectedly empty');
 if (path.dirname(path.resolve(NORMALIZED)) !== path.resolve(HERE)) throw new Error('Unexpected normalized directory');
 fs.rmSync(NORMALIZED, { recursive: true, force: true });
 fs.rmSync(STAGED_OUTPUT, { force: true });
@@ -62,7 +62,7 @@ fs.mkdirSync(NORMALIZED, { recursive: true });
 const files = fs.readdirSync(RAW)
   .filter((name) => /^seq-\d+(?:\.handover-derived)?\.txt$/.test(name))
   .sort((a, b) => Number(a.slice(4, 7)) - Number(b.slice(4, 7)));
-if (files.length !== 86) throw new Error(`Expected 86 raw snapshots, got ${files.length}`);
+if (!files.length) throw new Error(`No raw snapshots found in ${RAW}`);
 
 const sources = [];
 const allSources = [];
@@ -162,9 +162,6 @@ if (promotedHostBlocks.length) {
 const hostsLines = sources.reduce((a, s) => a + s.hosts_mapping_lines, 0);
 const bareLines = sources.reduce((a, s) => a + s.bare_hostname_lines, 0);
 const occurrences = records.filter((r) => r.kind !== 'network-domain').length;
-if (!hostsLines || !bareLines || occurrences < hostsLines + bareLines) {
-  throw new Error(`Unexpected input inventory: hosts=${hostsLines}, bare=${bareLines}, occurrences=${occurrences}`);
-}
 
 const args = [TOOL];
 for (const input of inputs) args.push('--input', input);

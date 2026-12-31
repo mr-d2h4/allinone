@@ -1,6 +1,6 @@
 # 其余规则分流：第三轮结果
 
-> 注：以下数字是首次/早期快照的静态记录，自动更新和后续修复后以 `build_report.json`、`verification_report.json` 为准。第四轮已改用官方 uBO 1.78.2 `AstFilterParser`：最初 402 条 Firefox 拒绝规则中，68 条经确定性语法修正并通过解析器复验后保留；279 条非成对规则进入隔离区、55 条成对规则仅删 uBO 侧；177 条 HTML 过滤规则仅保留 Firefox 条件块。详见 `split-audit/UBO_PARSER_VALIDATION.md`。
+> 注：以下数字是首次/早期快照的静态记录，自动更新和后续修复后以 `build_report.json`、`verification_report.json` 为准。第四轮已改用官方 uBO `AstFilterParser`（当时最新稳定版为 1.78.2；现在每次动态取最新稳定版）：最初 402 条 Firefox 拒绝规则中，68 条经确定性语法修正并通过解析器复验后保留；279 条非成对规则进入隔离区、55 条成对规则仅删 uBO 侧；177 条 HTML 过滤规则仅保留 Firefox 条件块。详见 `split-audit/UBO_PARSER_VALIDATION.md`。
 
 > Host 投影更新：分流器现在把纯 `@@||域名^` 放行导出到 `automation/host-allowlist.active.txt`，把纯 `||域名^` 阻断导出到 `automation/host-blocklist.active.txt`，二者都不再留在本目录通用输出中；当前条数以 `build_report.json` 的 `host_projection` 与 `outputs` 为准，规则见根目录 [HOST_ALLOWLIST_POLICY.md](../HOST_ALLOWLIST_POLICY.md)。
 

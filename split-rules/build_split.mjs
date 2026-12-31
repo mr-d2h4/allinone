@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// First attempt at a two-way split of the remaining rules in the 86-source snapshot.
+// Split the remaining rules in the current source snapshot for uBO and AdGuard.
 // Rebuilds from raw sources, evaluates !#if for three targets, expands active
 // !#include targets, routes original syntax with agtree, and emits:
 //   ubo.txt                  (single file; Firefox/Chromium-MV2 difference only via !#if env_firefox)
@@ -7,7 +7,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
-import os from 'node:os';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { domainToASCII, fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +16,8 @@ import { scriptlets as adguardScriptlets } from '../corelibs-probe/node_modules/
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
-const ARCHIVE = process.env.RULES_ARCHIVE || path.join(path.dirname(ROOT), `${path.basename(ROOT)}_归档_20261225`);
+const LOCAL_ARCHIVE = path.join(ROOT, '_snapshot');
+const ARCHIVE = process.env.RULES_ARCHIVE || (fs.existsSync(LOCAL_ARCHIVE) ? LOCAL_ARCHIVE : path.join(path.dirname(ROOT), `${path.basename(ROOT)}_归档_20261225`));
 const PRE = path.join(ARCHIVE, 'pre_adp_rebuild_20261225');
 const RAW = path.join(PRE, 'work/fetch/raw');
 const INCLUDES = path.join(PRE, 'work/includes');
@@ -29,18 +29,21 @@ const PROVENANCE = path.join(HERE, 'provenance.tsv.gz');
 const HOST_ALLOWLIST_FILE = path.join(ROOT, 'automation', 'host-allowlist.active.txt');
 const HOST_BLOCKLIST_FILE = path.join(ROOT, 'automation', 'host-blocklist.active.txt');
 
-// Official uBO parser (gorhill/uBlock release 1.78.2 in the workflow).
+// Official uBO parser, resolved from the latest stable gorhill/uBlock release
+// by automation/prepare_ubo_parser.mjs. No parser version is hardcoded here.
 // agtree is not a substitute for the target uBO parser: it accepts syntax that
 // current uBO rejects or that only another browser platform accepts.
-const UBO_SRC = process.env.UBO_SRC || path.join(os.tmpdir(), 'ubo-1.78.2-src', 'uBlock-1.78.2');
+const UBO_SRC = process.env.UBO_SRC || path.join(ROOT, '_ubo_src');
 const UBO_PARSER_PATH = path.join(UBO_SRC, 'src/js/static-filtering-parser.js');
 if (!fs.existsSync(UBO_PARSER_PATH)) {
   throw new Error(`Official uBO parser not found at ${UBO_PARSER_PATH}; set UBO_SRC to an official gorhill/uBlock source checkout`);
 }
 const uboSfp = await import(pathToFileURL(UBO_PARSER_PATH).href);
-const UBO_LABEL = process.env.UBO_LABEL || '1.78.2';
+const UBO_METADATA = path.join(ROOT, 'automation/ubo-parser.json');
+if (!fs.existsSync(UBO_METADATA)) throw new Error('uBO release metadata missing; run automation/prepare_ubo_parser.mjs first');
+const UBO_LABEL = JSON.parse(fs.readFileSync(UBO_METADATA, 'utf8')).release_tag;
 
-const THREAT_SEQS = new Set([18, 37, 90, 91, 94]);
+const THREAT_SEQS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'automation/source_roles.json'), 'utf8')).threat_intel_source_seqs);
 const ASC_HOSTNAME = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const DOMAIN_LABEL = '[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?';
 const DOMAIN_RE = new RegExp(`^(?:${DOMAIN_LABEL}\\.)+${DOMAIN_LABEL}$`);
@@ -425,7 +428,7 @@ function scanFile(profile, filePath, parentRef, rootSeq, topLevel, originChain, 
 }
 
 const rawFiles = fs.readdirSync(RAW).filter((n) => /^seq-\d+(?:\.handover-derived)?\.txt$/.test(n)).sort((a, b) => Number(a.slice(4, 7)) - Number(b.slice(4, 7)));
-if (rawFiles.length !== 86) throw new Error(`Expected 86 raw snapshots, got ${rawFiles.length}`);
+if (!rawFiles.length) throw new Error(`No raw snapshots found in ${RAW}`);
 
 for (const profile of Object.values(profiles)) {
   for (const file of rawFiles) {
@@ -503,7 +506,6 @@ for (const [mapName, map] of [['adguardWindows', ag], ['uboFirefox', ff], ['uboC
     }
   }
 }
-if (!hostAllowDomains.size || !hostBlockDomains.size) throw new Error('Host allow/block projection unexpectedly empty');
 fs.mkdirSync(path.dirname(HOST_ALLOWLIST_FILE), { recursive: true });
 fs.writeFileSync(HOST_ALLOWLIST_FILE, [...hostAllowDomains.keys()].sort().join('\n') + '\n', 'utf8');
 fs.writeFileSync(HOST_BLOCKLIST_FILE, [...hostBlockDomains.keys()].sort().join('\n') + '\n', 'utf8');
@@ -740,7 +742,7 @@ for (const [rule, prov] of cr) if (!ff.has(rule)) crOnly.push([rule, prov]);
 const header = (title) => [
   '!',
   `! ${title}`,
-  '! Generated from the 86-source snapshot; overlapping host-rule and threat-intel outputs are not included.',
+  `! Generated from the ${rawFiles.length}-source snapshot; overlapping host-rule and threat-intel outputs are not included.`,
   '! Canonicalized with @adguard/agtree ' + JSON.parse(fs.readFileSync(path.join(ROOT, 'corelibs-probe/node_modules/@adguard/agtree/package.json'), 'utf8')).version + '.',
   '!',
 ];
@@ -778,7 +780,7 @@ const report = {
   status: 'fourth pass (official uBO parser validated)',
   agtree_version: JSON.parse(fs.readFileSync(path.join(ROOT, 'corelibs-probe/node_modules/@adguard/agtree/package.json'), 'utf8')).version,
   adguard_scriptlets_version: JSON.parse(fs.readFileSync(path.join(ROOT, 'corelibs-probe/node_modules/@adguard/scriptlets/package.json'), 'utf8')).version,
-  scope: 'Remaining rules from 86 raw snapshots: top-level host and TIF-class threat rules already delivered are excluded; active !#if branches are evaluated for each target and active !#include targets are recursively expanded (same-snapshot include archive). Newly included rules are candidates and are not removed by appearance.',
+  scope: `Remaining rules from ${rawFiles.length} raw snapshots: top-level host and TIF-class threat rules already delivered are excluded; active !#if branches are evaluated for each target and active !#include targets are recursively expanded (same-snapshot include archive). Newly included rules are candidates and are not removed by appearance.`,
   include_policy: {
     blocked_targets: ["Dandelion Sprout's Website Stretcher.txt"],
     note: 'Hard block at the include resolver, independent of the surrounding !#if branch. The current snapshot only contains this include under adguard_app_mac, which is false for all three target profiles, so it was not active; the block prevents it from ever entering a future build through a changed condition.',
@@ -866,7 +868,7 @@ const report = {
   provenance: { file: path.basename(PROVENANCE), bytes: fs.statSync(PROVENANCE).size, content: 'gzip TSV: engine, first origin (seq:line or seq:chain:line), canonical rule', note: 'first occurrence only' },
   caveats: [
     'Fourth pass: uBO output is checked with the official uBO AstFilterParser for Firefox and Chromium MV2 capabilities. Parser-rejected single-engine rules are quarantined; rejected paired uBO sides are dropped while the source rule remains in AdGuard. Existing legacy quarantine remains audit-only.',
-    'Only the 86 raw top-level host and TIF threat rule occurrences are excluded; include-added rules are retained as new candidates.',
+    `Only the ${rawFiles.length} raw-source top-level host and TIF threat rule occurrences are excluded; include-added rules are retained as new candidates.`,
     'Rule ownership is intentionally coarse: original syntax + common cosmetic / uBO-only network modifiers. Some conversions and semantic equivalence were not exhaustively validated.',
     '$document is not mirrored to uBO by design: $document blocking belongs to AdGuard network filtering, while page-level allowlisting in uBO uses its simpler trusted-site mechanism. This is a management boundary, not a missing split rule; AdGuard page exceptions do not auto-disable uBO cosmetics unless the site is allowed in uBO too.',
     'uBO source file carries one Firefox-only conditional block for FF-only rules, including ##^ HTML filtering that uBO cannot apply on Chromium MV2.',

@@ -1,8 +1,8 @@
 # uBO 官方解析器本地校验
 
-使用 `gorhill/uBlock` 官方发布 **1.78.2** 源码中的 `src/js/static-filtering-parser.js`，实例化 `AstFilterParser`，按与 uBO 过滤器编辑器 linter 相同的标志解析最终 `split-rules/ubo.txt`：
+使用 `gorhill/uBlock` 官方发布源码中的 `src/js/static-filtering-parser.js`，实例化 `AstFilterParser`，按与 uBO 过滤器编辑器 linter 相同的标志解析最终 `split-rules/ubo.txt`。下面记录的是 2026-12-25 首次实验；当时最新稳定版是 1.78.2，现在工作流每次动态解析最新稳定 release，标签记录在 `automation/ubo-parser.json`。
 
-以下数字是 2026-12-25 本地一次刷新的结果；上游列表每天变化，后续每次以 `build_report.json` 与 `ubo_local_validation_report.json` 的当次数字为准。
+以下数字是当时一次刷新的历史结果；上游列表和 uBO 版本都会变化，每次以 `build_report.json` 与 `ubo_local_validation_report.json` 的当次数字为准。
 
 - 同时检查 Firefox 与 Chromium MV2 启用的规则（解析 `!#if env_firefox` / `!#if env_chromium`）。
 - 选项：`interactive: true`、`trustedSource: true`、`nativeCssHas: true`。
@@ -56,12 +56,10 @@
 ## 复跑
 
 ```powershell
-# UBO_SRC 指向官方 gorhill/uBlock 1.78.2 源码根目录
-$env:UBO_SRC = "C:\path\to\uBlock-1.78.2"
-$env:UBO_LABEL = "1.78.2"
+node automation/prepare_ubo_parser.mjs
 node split-audit/validate_ubo_local.mjs
 ```
 
-工作流会拉取固定 tag `1.78.2` 到被忽略的 `_ubo_src/`，`build_split.mjs` 内置同样校验并自动清理/分流，最后再独立运行本脚本复核；不通过则退出非 0、不提交。
+工作流从 GitHub 最新稳定 release 动态取得 tag 和源码，解压到被忽略的 `_ubo_src/` 并把实际 tag 写入 `automation/ubo-parser.json`。`build_split.mjs` 内置同样校验并自动清理/分流，最后再独立运行本脚本复核；版本不写死在脚本或 YAML 中，不通过则退出非 0、不提交。
 
 完整逐条失败原因在 `split-rules/build_report.json` 的 `ubo_validation.rejected_rules`；清理前的错误分类来自本次本地实验，清理后的结果写入 `split-audit/ubo_local_validation_report.json`。

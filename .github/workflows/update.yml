@@ -18,9 +18,6 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 120
     env:
-      RULES_ARCHIVE: ${{ github.workspace }}/_snapshot
-      UBO_SRC: ${{ github.workspace }}/_ubo_src
-      UBO_LABEL: '1.78.2'
       NODE_OPTIONS: --max-old-space-size=6144
       TZ: Asia/Shanghai
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -33,80 +30,56 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Fetch official uBlock Origin parser (pinned 1.78.2)
-        shell: pwsh
-        run: |
-          $dst = Join-Path $env:GITHUB_WORKSPACE '_ubo_src'
-          if (-not (Test-Path (Join-Path $dst 'src\js\static-filtering-parser.js'))) {
-            git init $dst
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            git -C $dst remote add origin https://github.com/gorhill/uBlock.git
-            git -C $dst fetch --depth 1 origin refs/tags/1.78.2
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            git -C $dst checkout --detach FETCH_HEAD
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
-          Test-Path (Join-Path $dst 'src\js\static-filtering-parser.js')
+      - name: Resolve and download latest official uBO parser
+        shell: bash
+        run: node automation/prepare_ubo_parser.mjs
 
-      - name: Refresh 86 raw source snapshots
-        shell: pwsh
+      - name: Refresh source snapshots
+        shell: bash
         run: node automation/fetch_sources.mjs
 
-      - name: Refresh active include target snapshots
-        shell: pwsh
+      - name: Refresh include snapshots
+        shell: bash
         run: node automation/refresh_includes.mjs
 
-      - name: Build and verify threat-intel domain/IP MRS (latest mihomo Alpha)
-        shell: pwsh
-        run: |
-          node threat-intel-mrs/build_threat_intel_mrs.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build threat-intel MRS
+        shell: bash
+        run: node threat-intel-mrs/build_threat_intel_mrs.mjs
 
-      - name: Build and verify uBO / AdGuard for Windows split
-        shell: pwsh
-        run: |
-          node --max-old-space-size=6144 split-rules/build_split.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --max-old-space-size=6144 split-rules/verify_split.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build uBO and AdGuard split
+        shell: bash
+        run: node split-rules/build_split.mjs
 
-      - name: Build and verify complete host rules
-        shell: pwsh
-        run: |
-          node --max-old-space-size=6144 host-rules-check/build_adguard_network.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node host-rules-check/verify_adguard_network.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify split consistency
+        shell: bash
+        run: node split-rules/verify_split.mjs
 
-      - name: Independently validate final uBO rules with official uBO parser
-        shell: pwsh
-        run: |
-          node split-audit/validate_ubo_local.mjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build host rules
+        shell: bash
+        run: node host-rules-check/build_adguard_network.mjs
+
+      - name: Verify host rules
+        shell: bash
+        run: node host-rules-check/verify_adguard_network.mjs
+
+      - name: Validate uBO output with official parser
+        shell: bash
+        run: node split-audit/validate_ubo_local.mjs
 
       - name: Commit refreshed artifacts
-        shell: pwsh
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) {
-            Write-Output 'No changes to commit'
-          } else {
-            git commit -m 'chore: refresh 86-source rule artifacts'
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'chore: refresh rule artifacts'
             git push
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
+          fi
 
-      - name: Job summary
-        shell: pwsh
-        run: |
-          @'
-          import fs from 'node:fs';
-          for (const p of ['host-rules-check/build_report.json','threat-intel-mrs/build_report.json','split-rules/build_report.json']) {
-            const r = JSON.parse(fs.readFileSync(p,'utf8'));
-            console.log(p, r.tool || r.agtree_version || r.status);
-          }
-          '@ | node --input-type=module | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Write job summary
+        shell: bash
+        run: node automation/write_summary.mjs

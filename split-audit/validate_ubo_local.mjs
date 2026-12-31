@@ -3,18 +3,19 @@
 // UBO_SRC must point at an official uBlock Origin source checkout (gorhill/uBlock).
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const UBO_SRC = process.env.UBO_SRC || path.join(os.tmpdir(), 'ubo-master-css', 'uBlock-master');
+const UBO_SRC = process.env.UBO_SRC || path.join(ROOT, '_ubo_src');
 const parserPath = path.join(UBO_SRC, 'src/js/static-filtering-parser.js');
 if (!fs.existsSync(parserPath)) throw new Error(`UBO_SRC parser not found: ${parserPath}`);
 const sfp = await import(pathToFileURL(parserPath).href);
 const manifestVersion = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(UBO_SRC, 'platform/firefox/manifest.json'), 'utf8')).version; } catch { return 'unknown'; }
 })();
-const version = process.env.UBO_LABEL || manifestVersion;
+const metadataPath = path.join(ROOT, 'automation/ubo-parser.json');
+if (!fs.existsSync(metadataPath)) throw new Error(`uBO release metadata not found: ${metadataPath}; run automation/prepare_ubo_parser.mjs`);
+const version = JSON.parse(fs.readFileSync(metadataPath, 'utf8')).release_tag;
 
 const file = process.argv[2] || path.join(ROOT, 'split-rules/ubo.txt');
 const rawLines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
