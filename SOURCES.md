@@ -62,11 +62,11 @@
 | 86 | Dandelion Legitimate URL Shortener | <https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt> | Dandelion 合法 URL 短链清理与跳转纯化列表。 |
 | 87 | Dandelion Staying On The Phone Browser | <https://raw.githubusercontent.com/DandelionSprout/adfilt/master/stayingonbrowser/Staying%20On%20The%20Phone%20Browser> | Dandelion 移动端浏览器体验保持列表。 |
 | 88 | Dandelion Anti-AI in non-AI List | <https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Anti-%C2%ABA%C4%B0inNonA%C4%B0%C2%BB%20List.txt> | Dandelion 非 AI 站点反 AI 组件列表。 |
-| 89 | HaGeZi's Multi PRO | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt> | HaGeZi Multi PRO 综合 DNS 过滤，覆盖广告、追踪、恶意。 |
-| 90 | HaGeZi's Threat Intelligence Feeds | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt> | HaGeZi TIF 威胁情报聚合列表，采用 DNS 规则。 |
-| 91 | HaGeZi's Threat Intelligence Feeds IPs | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif-ips.txt> | HaGeZi TIF 的 IP 威胁覆盖列表。 |
-| 92 | HaGeZi's Gambling | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/gambling.txt> | HaGeZi Gambling 赌博域名过滤列表。 |
-| 93 | HaGeZi's Microsoft Tracker (native.winoffice) | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.winoffice.txt> | HaGeZi Microsoft Tracker，过滤 native.winoffice 的微软遥测与追踪。 |
+| 89 | HaGeZi's Multi PRO | <https://hagezi-mirror.dnsbunker.org/adblock/pro.txt> | HaGeZi Multi PRO 综合 DNS 过滤，覆盖广告、追踪、恶意。 |
+| 90 | HaGeZi's Threat Intelligence Feeds | <https://hagezi-mirror.dnsbunker.org/adblock/tif.txt> | HaGeZi TIF 威胁情报聚合列表，采用 DNS 规则。 |
+| 91 | HaGeZi's Threat Intelligence Feeds IPs | <https://hagezi-mirror.dnsbunker.org/adblock/tif-ips.txt> | HaGeZi TIF 的 IP 威胁覆盖列表。 |
+| 92 | HaGeZi's Gambling | <https://hagezi-mirror.dnsbunker.org/adblock/gambling.txt> | HaGeZi Gambling 赌博域名过滤列表。 |
+| 93 | HaGeZi's Microsoft Tracker (native.winoffice) | <https://hagezi-mirror.dnsbunker.org/adblock/native.winoffice.txt> | HaGeZi Microsoft Tracker，过滤 native.winoffice 的微软遥测与追踪。 |
 | 94 | Malicious URL Blocklist (AdGuard Home) | <https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-agh.txt> | URLhaus 恶意 URL 过滤的 AdGuard Home 版本。 |
 | 95 | WindowsSpyBlocker hosts spy rules | <https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt> | WindowsSpyBlocker 的 hosts 间谍与遥测规则，采用 `0.0.0.0 域名` 格式。 |
 | 96 | Cats-Team AdRules DNS Filter (ABP) | <https://raw.githubusercontent.com/Cats-Team/dns-filter/main/abp.txt> | Cats-Team AdRules DNS 广告过滤列表的 ABP 格式版本。 |
