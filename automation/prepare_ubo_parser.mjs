@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DEST = path.join(ROOT, '_ubo_src');
 const META = path.join(ROOT, 'automation', 'ubo-parser.json');
+const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
 const HEADERS = {
   'User-Agent': 'allinone-rules-updater/1.0 (+https://github.com/mr-d2h4/allinone)',
   Accept: 'application/vnd.github+json',
@@ -36,7 +37,7 @@ try {
   fs.writeFileSync(zip, bytes);
   const extractDir = path.join(work, 'extract');
   fs.mkdirSync(extractDir);
-  const extract = spawnSync('tar.exe', ['-xf', zip, '-C', extractDir], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  const extract = spawnSync(TAR, ['-xf', zip, '-C', extractDir], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
   if (extract.status !== 0) throw new Error(`uBO source extraction failed: ${extract.stderr || extract.stdout}`);
   const roots = fs.readdirSync(extractDir, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name);
   if (roots.length !== 1) throw new Error(`Unexpected uBO archive layout: ${roots.join(', ')}`);

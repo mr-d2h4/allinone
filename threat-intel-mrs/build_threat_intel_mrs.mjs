@@ -192,7 +192,8 @@ if (needDownload) {
 const zipHash = sha256(fs.readFileSync(zipPath));
 if (expectedDigest && zipHash !== expectedDigest) fail(`mihomo zip SHA-256 mismatch: ${zipHash} vs ${expectedDigest}`);
 
-const extract = spawnSync('tar.exe', ['-xf', zipPath, '-C', cacheDir], { encoding: 'utf8' });
+const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+const extract = spawnSync(TAR, ['-xf', zipPath, '-C', cacheDir], { encoding: 'utf8' });
 if (extract.status !== 0) fail(`Could not extract mihomo: ${extract.stderr || extract.stdout}`);
 const exePath = path.join(cacheDir, `mihomo-windows-${arch}.exe`);
 if (!fs.existsSync(exePath)) fail(`mihomo executable not found: ${exePath}`);
