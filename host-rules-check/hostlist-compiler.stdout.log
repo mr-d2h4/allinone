@@ -94,8 +94,8 @@
 [info] Original length is 352
 [info] Length after applying transformations is 352
 [info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-015.hosts.txt
-[info] Original length is 15208
-[info] Length after applying transformations is 15208
+[info] Original length is 15210
+[info] Length after applying transformations is 15210
 [info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\seq-021.hosts.txt
 [info] Original length is 78
 [info] Length after applying transformations is 78
@@ -130,13 +130,13 @@
 [info] Original length is 1
 [info] Length after applying transformations is 1
 [info] Start compiling D:\a\allinone\allinone\host-rules-check\normalized\from-split-network.host.txt
-[info] Original length is 1265548
-[info] Length after applying transformations is 1265548
+[info] Original length is 1265193
+[info] Length after applying transformations is 1265193
 [info] Lines trimmed.
 [info] Removed 51 comments
-[info] The list was compressed from 1310808 to 1269634
+[info] The list was compressed from 1310455 to 1269303
 [info] Deduplication removed 0 rules
 [info] Final newline inserted
-[info] Final length of the list is 1269641
+[info] Final length of the list is 1269310
 [info] Writing output to D:\a\allinone\allinone\host-rules-check\host-rules.compiled.txt
 [info] Finished compiling

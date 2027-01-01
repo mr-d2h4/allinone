@@ -12954,6 +12954,7 @@ _800x80_
 ||affiliateedge.com^$third-party
 ||affiliategroove.com^$third-party
 ||affilimateapis.com^$third-party
+||affilimatejs.com^$third-party
 ||affilist.com^$third-party
 ||affinity.com^$third-party
 ||afishamedia.net^$third-party
@@ -28328,6 +28329,7 @@ $third-party,xmlhttprequest,domain=opensubtitles.org
 ||paypal.com^*/pixel.gif$third-party
 ||paypalobjects.com^*/pixel.gif
 ||pbd.yahoo.com/data/analytics
+||pbjs.mobkoi.com/pixeliframe?
 ||pbs.yahoo.com/setuid
 ||pc161021.com/scripts/noui/eventlogger.js
 ||pc161021.com/scripts/noui/StatProvider.js
@@ -153951,6 +153953,8 @@ $uritransform=/#Echobox=[\d]{10}$//,to=iltalehti.fi|hs.fi
 /api/view$method=post,xmlhttprequest,ping,domain=vidhigh-play.com|vidhigh-player.com|vidhigh-embed.com
 ||exopanda.com/js/telemetry.js
 ||vli-platform.github.io/adb-analytics/
+||peeplayer.com^$ping,~third-party
+||peeplayer.com/api/view/
 /edgemesh.*.js$script,domain=~edgemesh.com|~edgeno.de
 ||safelinkconverter.com^$script,third-party
 /adsensebase.js$script
@@ -175165,9 +175169,12 @@ $document,replace=/(<script\b[^>]*\/script\.min\.js[^>]*>)/<script src="https:\/
 ||intercelestial.com^$document,replace=/(?<=[;\s\/])if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\{(?=(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,30};(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*return(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*\2(?:\s|\/\*\w*\*\/)*=)/if(\$1&&0){/g
 ||intercelestial.com^$document,replace=/(?<=\bif(?:\s|\/\*\w*\*\/)*\()(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*===[^;{}]{1\,30}\)(?=(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\([^;{}]{1\,30}\);(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*!--(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\1(?:\s|\/\*\w*\*\/)*\()/!1)/g
 ||intercelestial.com^$document,replace=/<script([^>]*)>(self\[(?!(?:(?!<\/script)[\s\S])*?function \w+\((\w+)\)\{(?:\w+\['length'\]=0;)?var \w+=!\[\]\,\w+=!\[\]\,[^;]{3\,160};if\(\w+\(\3\,)[\s\S]{100000\,}?)<\/script>/<script\$1>if(0){\$2}<\/script>/
-||pahe.plus^$document,replace=/(?<=\b\w+\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=")(?=(?:[^"\\]|\\.){250})/)]}/g
-||pahe.plus^$document,replace=/animation(?:-fill-mode)?:[^;{}]*\b(?:forwards|both)\b[^;{}]*//g
-||pahe.plus^$document,replace=/(@(?:-\w+-)?keyframes[^{}]+\{\s*(?:to|100%)\s*\{[^{}]*?)\b(?:visibility|opacity|display)\s*:[^;{}]+/\$1/g
+||intercelestial.com^$document,replace=/(\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\*(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*\+(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*(?:\[[^\]]{1\,80}\]|\.(?:\s|\/\*\w*\*\/)*\w+)(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\|(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*;)/\$1\$2=(t=>t.length>\$2.length?\$2:t.padEnd(\$2.length))([[\/(?<=function \w+\((\w+)\)\{var \w+=)!\[\](\,\w+=)!\[\](?=\,[^;]{3\,160};if\(\w+\(\1\,)\/\,'\$\$1.length=0\$\$20']\,[\/if\(\w+\)\w+\(\w+\);else (?=\w+\(\);\}try\{setTimeout\(function\(\)\{)\/\,'']\,[\/if~\(~\w+~\)~\{(?=~(\w+)~=[^;{}]{1\,30};~\w+~\(~\);~\w+~\(~\);~return~;?~\}~\1~=)\/\,'if(0){']\,[\/\w+~===[^;{}]{1\,30}\)(?=~(\w+)~\([^;{}]{1\,30}\);~if~\(~!--~\w+~\)~\1~\()\/\,'!1)']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2));/g
+||intercelestial.com^$document,replace=/(\btry(?:\s|\/\*\w*\*\/)*\{(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*(?:\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*)?\((?:\s|\/\*\w*\*\/)*)(\w+)(?=(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*catch\b)/\$1typeof \$2=='string'?[[\/(?<='detected':)(\w+)(?=\,'overlayShown':\1&&)\/\,'\$\$1=!1']\,[\/if~\(~\w+~\)~\{(?=~(\w+)~=[^;{}]{1\,30};~\w+~\(~\);~\w+~\(~\);~return~;?~\}~\1~=)\/\,'if(0){']\,[\/\w+~===[^;{}]{1\,30}\)(?=~(\w+)~\([^;{}]{1\,30}\);~if~\(~!--~\w+~\)~\1~\()\/\,'!1)']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2):\$2/g
+||pahe.plus^$document,replace=/(\btry(?:\s|\/\*\w*\*\/)*\{(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*(?:\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*)?\((?:\s|\/\*\w*\*\/)*)(\w+)(?=(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*catch\b)/\$1typeof \$2=='string'?[[\/(?<=function \w+\((\w+)\)\{var \w+=)!\[\](\,\w+=)!\[\](?=\,[^;]{3\,160};if\(\w+\(\1\,)\/\,'\$\$1.length=0\$\$20']\,[\/(?<='detected':)(\w+)(?=\,'overlayShown':\1&&)\/\,'\$\$1=!1']\,[\/if~\(~\w+~\)~\{(?=~\w+~=[^;{}]{1\,16};~\w+~\(~\);~if~\(~\w+~\)~\w+~=[^;{}]{1\,16};~else\b)\/\,'if(0){']\,[\/if~\(~(\w+)~\)~return~;~\1~=[^;{}]{1\,16};~(?=\w+~=~\w+~;~if~\()\/\,'return;']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2):\$2/g
+||pahe.plus^$document,replace=/(\b(\w+)(?:\s|\/\*\w*\*\/)*\+=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*<(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*\?(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*:(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\})/\$1\$2=[[\/if~\(~\w+~\)~\{(?=~\w+~=[^;{}]{1\,16};~\w+~\(~\);~if~\(~\w+~\)~\w+~=[^;{}]{1\,16};~else\b)\/\,'if(0){']\,[\/if~\(~(\w+)~\)~return~;~\1~=[^;{}]{1\,16};~(?=\w+~=~\w+~;~if~\()\/\,'return;']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2);/
+||pahe.plus^$document,replace=/\bif(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\{(?=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*else\b)/if(0){/
+||pahe.plus^$document,replace=/\bif(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*return(?:\s|\/\*\w*\*\/)*;(?:\s|\/\*\w*\*\/)*\1(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*(?=\w+(?:\s|\/\*\w*\*\/)*=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*;(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\()/return;/
 ||intercelestial.com^$csp=script-src * 'unsafe-inline'
 ||pahe.plus^$csp=script-src * 'unsafe-inline'
 ||pahe.plus^$csp=sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-same-origin allow-scripts allow-top-navigation

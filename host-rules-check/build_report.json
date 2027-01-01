@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T15:01:07.424Z",
+  "generated_at": "2027-01-01T23:43:45.702Z",
   "tool": "@adguard/hostlist-compiler",
   "version": "3.0.0",
   "output": {
     "header_lines": 6,
-    "compiler_compiled_rule_lines": 1269634,
-    "rule_lines": 1269598,
-    "distinct_rules": 1269598,
+    "compiler_compiled_rule_lines": 1269303,
+    "rule_lines": 1269267,
+    "distinct_rules": 1269267,
     "duplicates_in_output": 0,
     "denyallow_modified_rules": 28,
     "allowlisted_block_rules_removed": 36,
@@ -15,8 +15,8 @@
     "uppercase_rules": 0,
     "invalid_rule_lines": 0,
     "invalid_rule_examples": [],
-    "bytes": 27495192,
-    "sha256": "c1131e537745564eec039060d9746f23a8767d19e044e42b38738bde1641eb8a",
+    "bytes": 27485092,
+    "sha256": "24eb163726afec9e81bfc70463dc6b72a97b98c9573c10094e3933ed1512cc86",
     "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
   },
   "raw_snapshots_scanned": 86,
@@ -38,7 +38,7 @@
       "ethpolice.com",
       "geopolice.com"
     ],
-    "bare_hostname_category_comments_removed": 15561,
+    "bare_hostname_category_comments_removed": 15563,
     "note": "Lowercasing is required for generated host-level network rules to match lowercase URL hostnames. The bare-hostname category comments are not part of the hostname."
   },
   "sources": [
@@ -83,8 +83,8 @@
       "raw_file": "seq-015.txt",
       "hosts_mapping_lines": 0,
       "hosts_hostname_occurrences": 0,
-      "bare_hostname_lines": 15209,
-      "normalized_lines": 15208,
+      "bare_hostname_lines": 15211,
+      "normalized_lines": 15210,
       "normalized_file": "host-rules-check\\normalized\\seq-015.hosts.txt"
     },
     {
@@ -301,8 +301,8 @@
       "raw_file": "seq-015.txt",
       "hosts_mapping_lines": 0,
       "hosts_hostname_occurrences": 0,
-      "bare_hostname_lines": 15209,
-      "normalized_lines": 15208,
+      "bare_hostname_lines": 15211,
+      "normalized_lines": 15210,
       "normalized_file": "host-rules-check\\normalized\\seq-015.hosts.txt"
     },
     {
@@ -896,14 +896,14 @@
   "totals": {
     "hosts_mapping_lines": 13476,
     "hosts_hostname_occurrences": 13477,
-    "bare_hostname_lines": 31797,
-    "host_rule_line_occurrences": 45273,
-    "hostname_occurrences": 45274,
-    "raw_host_rule_unique_hostnames": 44930,
-    "projected_network_block_domains": 1286604,
-    "projected_new_not_in_raw_host_rules": 1265548,
-    "unique_hostnames": 1310478,
-    "normalized_input_lines": 1310808,
+    "bare_hostname_lines": 31799,
+    "host_rule_line_occurrences": 45275,
+    "hostname_occurrences": 45276,
+    "raw_host_rule_unique_hostnames": 44932,
+    "projected_network_block_domains": 1286255,
+    "projected_new_not_in_raw_host_rules": 1265193,
+    "unique_hostnames": 1310125,
+    "normalized_input_lines": 1310455,
     "candidates_prefiltered_before_HLC_Validate": 14
   },
   "hlc_prefilter": {
@@ -911,7 +911,7 @@
     "candidates": [
       {
         "seq": 15,
-        "line": 13363,
+        "line": 13365,
         "kind": "bare",
         "hostname": "net.ar",
         "reason": "public-suffix-root-rejected-by-HLC-Validate"
@@ -1014,7 +1014,7 @@
     "[info] Original length is 1",
     "[info] Original length is 1",
     "[info] Original length is 352",
-    "[info] Original length is 15208",
+    "[info] Original length is 15210",
     "[info] Original length is 78",
     "[info] Original length is 16031",
     "[info] Original length is 1",
@@ -1026,19 +1026,19 @@
     "[info] Original length is 13117",
     "[info] Original length is 1",
     "[info] Original length is 1",
-    "[info] Original length is 1265548",
+    "[info] Original length is 1265193",
     "[info] Lines trimmed.",
     "[info] Removed 51 comments",
-    "[info] The list was compressed from 1310808 to 1269634",
+    "[info] The list was compressed from 1310455 to 1269303",
     "[info] Deduplication removed 0 rules",
     "[info] Final newline inserted",
-    "[info] Final length of the list is 1269641"
+    "[info] Final length of the list is 1269310"
   ],
   "host_allowlist_application": {
     "allowlist_domains": 239,
     "candidate_hostnames_allowed_by_policy": 45,
-    "candidate_hostnames_expected_blocked": 1310420,
-    "candidate_hostnames_blocked_by_final_output": 1310420,
+    "candidate_hostnames_expected_blocked": 1310067,
+    "candidate_hostnames_blocked_by_final_output": 1310067,
     "candidate_hostnames_not_blocked_by_final_output": [],
     "candidates_not_blocked_by_original_compiler_validation": [
       "net.ar",
@@ -1549,9 +1549,9 @@
     "rule_comment": "Parent blocks that would cover an allowed subdomain are kept as block rules with $denyallow=<allowed domains>. This preserves blocking outside the allowed subtree without emitting a standalone @@ host allow rule. Rules wholly inside an allowed subtree are removed."
   },
   "reconciliation": {
-    "unique_hostnames": 1310478,
+    "unique_hostnames": 1310125,
     "unique_hostnames_allowed_by_host_allowlist": 45,
-    "unique_hostnames_expected_blocked": 1310420,
+    "unique_hostnames_expected_blocked": 1310067,
     "unique_hostnames_not_covered_by_output": 0,
     "names_not_covered_by_output": [],
     "names_not_covered_by_output_details": [],
