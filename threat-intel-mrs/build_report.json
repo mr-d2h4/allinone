@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-31T23:39:12.598Z",
+  "built_at": "2027-01-01T14:59:46.207Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds selected by source_roles.json from the current source snapshot",
   "source_seqs": [
     18,
@@ -12,15 +12,15 @@
     {
       "seq": 18,
       "file": "seq-018.txt",
-      "lines_in_file": 14303,
-      "rule_lines": 14296,
-      "simple_tilde_rules": 14296,
-      "plain_domain_targets": 14268,
-      "plain_ip_targets": 27,
+      "lines_in_file": 14217,
+      "rule_lines": 14210,
+      "simple_tilde_rules": 14210,
+      "plain_domain_targets": 14184,
+      "plain_ip_targets": 25,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 1,
-      "unique_domains": 14268,
-      "unique_ips": 27
+      "unique_domains": 14184,
+      "unique_ips": 25
     },
     {
       "seq": 37,
@@ -38,41 +38,41 @@
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 999560,
-      "rule_lines": 999545,
-      "simple_tilde_rules": 999545,
-      "plain_domain_targets": 999545,
+      "lines_in_file": 1000715,
+      "rule_lines": 1000700,
+      "simple_tilde_rules": 1000700,
+      "plain_domain_targets": 1000700,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 999545,
+      "unique_domains": 1000700,
       "unique_ips": 0
     },
     {
       "seq": 91,
       "file": "seq-091.txt",
-      "lines_in_file": 38616,
-      "rule_lines": 38615,
-      "simple_tilde_rules": 38615,
+      "lines_in_file": 38885,
+      "rule_lines": 38884,
+      "simple_tilde_rules": 38884,
       "plain_domain_targets": 0,
-      "plain_ip_targets": 38615,
+      "plain_ip_targets": 38884,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
       "unique_domains": 0,
-      "unique_ips": 38615
+      "unique_ips": 38884
     },
     {
       "seq": 94,
       "file": "seq-094.txt",
-      "lines_in_file": 22282,
-      "rule_lines": 22275,
-      "simple_tilde_rules": 22275,
-      "plain_domain_targets": 3186,
-      "plain_ip_targets": 19089,
+      "lines_in_file": 22359,
+      "rule_lines": 22352,
+      "simple_tilde_rules": 22352,
+      "plain_domain_targets": 3204,
+      "plain_ip_targets": 19148,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 3186,
-      "unique_ips": 19089
+      "unique_domains": 3204,
+      "unique_ips": 19148
     }
   ],
   "normalization": {
@@ -150,7 +150,7 @@
     "not_domain_or_ip_examples": [
       {
         "seq": 18,
-        "line": 11256,
+        "line": 11199,
         "text": "reduce-repair-.start.page",
         "normalized": "reduce-repair-.start.page",
         "reason": "not a domain-like ASCII hostname after IDNA/lowercasing"
@@ -158,13 +158,13 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 1017918,
-    "unique_domains": 1013114,
-    "duplicate_domain_occurrences_removed": 4804,
-    "ip_occurrences": 57731,
-    "unique_ips": 54169,
-    "duplicate_ip_occurrences_removed": 3562,
-    "ipv4": 54167,
+    "domain_occurrences": 1019007,
+    "unique_domains": 1014186,
+    "duplicate_domain_occurrences_removed": 4821,
+    "ip_occurrences": 58057,
+    "unique_ips": 54724,
+    "duplicate_ip_occurrences_removed": 3333,
+    "ipv4": 54722,
     "ipv6": 2
   },
   "mihomo_release": {
@@ -172,53 +172,53 @@
     "selected_by": "most recent created_at among non-draft GitHub releases",
     "release_tag": "Prerelease-Alpha",
     "release_id": 169820418,
-    "release_created_at": "2026-12-31T18:41:23Z",
-    "release_updated_at": "2026-12-31T19:14:52Z",
+    "release_created_at": "2027-01-01T13:55:29Z",
+    "release_updated_at": "2027-01-01T14:30:36Z",
     "release_published_at": "2024-08-12T17:01:02Z",
-    "version_txt": "alpha-b461ca1",
+    "version_txt": "alpha-59d8e46",
     "skipped_newer_unusable_releases": [],
-    "asset": "mihomo-windows-amd64-alpha-b461ca1.zip",
-    "asset_updated_at": "2026-12-31T19:14:36Z",
-    "asset_size": 25675383,
-    "asset_sha256": "9158add517e5c4ec75c1a16d34a892c44ebe1e7d7fa27a76afc8e679b8d0b0df",
-    "executable_sha256": "0290f3f0d00778834639c504d66a774229770c5e89b1e19f2116e3b7c8080ec0",
-    "version_output": "Mihomo Meta alpha-b461ca1 windows amd64 with go1.26.12 Thu Dec 31 19:02:35 UTC 2026\nUse tags: with_gvisor",
+    "asset": "mihomo-windows-amd64-alpha-59d8e46.zip",
+    "asset_updated_at": "2027-01-01T14:30:06Z",
+    "asset_size": 25685708,
+    "asset_sha256": "729414454924537ae8343d50b4fa3e33643c7cda4ae1369defdce1539b79bd74",
+    "executable_sha256": "8950a2b04d3c79b0e38cdb514021ffb6abdb8fe701e296a91ee6a1a5ed524f1e",
+    "version_output": "Mihomo Meta alpha-59d8e46 windows amd64 with go1.26.12 Fri Jan  1 14:16:03 UTC 2027\nUse tags: with_gvisor",
     "resolved_from": "https://api.github.com/repos/MetaCubeX/mihomo/releases?per_page=100"
   },
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 18222993,
-      "sha256": "0745a6ee139dfbb6fd197c2b0a1d90cd06cf194bcd14d335a4b69a96ad7a7148",
-      "lines": 1013114
+      "bytes": 18227245,
+      "sha256": "6477f81487d55aed55dac49649519b964e4b16ffaf05143e84e977f5d2ad16f7",
+      "lines": 1014186
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
-      "bytes": 773123,
-      "sha256": "f81dbf29f9891bac6703da0ed77475c02c6bfb5a3584e1b885c68f44a7997c7b",
-      "lines": 54169
+      "bytes": 781248,
+      "sha256": "e059e1599ca0624fa2b60bfd313b4eeb71efb9ef7c72c27345c865c0e63ce957",
+      "lines": 54724
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 6446602,
-      "sha256": "f2306327911a0be1b8d76892d30f82c0f705b1b5981666c625a26ef676b8cd7e",
+      "bytes": 6444956,
+      "sha256": "32a219c6c7cf4d40c9fa5e9d067124b9c1ea7c1b3f72f6f0f98e57bc02753b7b",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 11251458,
-      "entry_count": 1013114
+      "unpacked_bytes": 11247558,
+      "entry_count": 1014186
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
-      "bytes": 123418,
-      "sha256": "3f5911bf4412765a3624a9be0095d6abaecb66fd1a643c0e544efcc9f5513237",
+      "bytes": 124055,
+      "sha256": "cb2203a648f5b1bd3854005889bb4e8cb5ca864ff175783f424863d89ea7dd50",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 1,
       "expected_behavior_byte": 1,
-      "unpacked_bytes": 1479870,
-      "entry_count": 54169
+      "unpacked_bytes": 1488574,
+      "entry_count": 54724
     }
   },
   "mihomo_commands": {
@@ -258,11 +258,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2026-12-31T23:39:12.572855200Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2026-12-31T23:39:12.572855200Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2026-12-31T23:39:12.572855200Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2026-12-31T23:39:12.576542300Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-G9wizN\\config.yaml test is successful"
+      "time=\"2027-01-01T14:59:46.187851600Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2027-01-01T14:59:46.187851600Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2027-01-01T14:59:46.187851600Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2027-01-01T14:59:46.191933400Z\" level=info msg=\"Initial configuration complete, total time: 4ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-quk6w3\\config.yaml test is successful"
     ]
   }
 }
