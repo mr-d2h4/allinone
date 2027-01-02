@@ -1,5 +1,5 @@
 {
-  "built_at": "2027-01-01T23:41:35.665Z",
+  "built_at": "2027-01-02T13:46:48.508Z",
   "scope": "TIF-class malicious/threat-intelligence DNS feeds selected by source_roles.json from the current source snapshot",
   "source_seqs": [
     18,
@@ -12,14 +12,14 @@
     {
       "seq": 18,
       "file": "seq-018.txt",
-      "lines_in_file": 14217,
-      "rule_lines": 14210,
-      "simple_tilde_rules": 14210,
-      "plain_domain_targets": 14184,
+      "lines_in_file": 14024,
+      "rule_lines": 14017,
+      "simple_tilde_rules": 14017,
+      "plain_domain_targets": 13991,
       "plain_ip_targets": 25,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 1,
-      "unique_domains": 14184,
+      "unique_domains": 13991,
       "unique_ips": 25
     },
     {
@@ -38,41 +38,41 @@
     {
       "seq": 90,
       "file": "seq-090.txt",
-      "lines_in_file": 997880,
-      "rule_lines": 997865,
-      "simple_tilde_rules": 997865,
-      "plain_domain_targets": 997865,
+      "lines_in_file": 996315,
+      "rule_lines": 996300,
+      "simple_tilde_rules": 996300,
+      "plain_domain_targets": 996300,
       "plain_ip_targets": 0,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 997865,
+      "unique_domains": 996300,
       "unique_ips": 0
     },
     {
       "seq": 91,
       "file": "seq-091.txt",
-      "lines_in_file": 38885,
-      "rule_lines": 38884,
-      "simple_tilde_rules": 38884,
+      "lines_in_file": 39476,
+      "rule_lines": 39475,
+      "simple_tilde_rules": 39475,
       "plain_domain_targets": 0,
-      "plain_ip_targets": 38884,
+      "plain_ip_targets": 39475,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
       "unique_domains": 0,
-      "unique_ips": 38884
+      "unique_ips": 39475
     },
     {
       "seq": 94,
       "file": "seq-094.txt",
-      "lines_in_file": 22359,
-      "rule_lines": 22352,
-      "simple_tilde_rules": 22352,
-      "plain_domain_targets": 3204,
-      "plain_ip_targets": 19148,
+      "lines_in_file": 22367,
+      "rule_lines": 22360,
+      "simple_tilde_rules": 22360,
+      "plain_domain_targets": 3238,
+      "plain_ip_targets": 19122,
       "excluded_non_simple": 0,
       "excluded_not_domain_or_ip": 0,
-      "unique_domains": 3204,
-      "unique_ips": 19148
+      "unique_domains": 3238,
+      "unique_ips": 19122
     }
   ],
   "normalization": {
@@ -150,7 +150,7 @@
     "not_domain_or_ip_examples": [
       {
         "seq": 18,
-        "line": 11199,
+        "line": 11025,
         "text": "reduce-repair-.start.page",
         "normalized": "reduce-repair-.start.page",
         "reason": "not a domain-like ASCII hostname after IDNA/lowercasing"
@@ -158,13 +158,13 @@
     ]
   },
   "merge": {
-    "domain_occurrences": 1016172,
-    "unique_domains": 1011392,
-    "duplicate_domain_occurrences_removed": 4780,
-    "ip_occurrences": 58057,
-    "unique_ips": 54724,
-    "duplicate_ip_occurrences_removed": 3333,
-    "ipv4": 54722,
+    "domain_occurrences": 1014448,
+    "unique_domains": 1009711,
+    "duplicate_domain_occurrences_removed": 4737,
+    "ip_occurrences": 58622,
+    "unique_ips": 55514,
+    "duplicate_ip_occurrences_removed": 3108,
+    "ipv4": 55512,
     "ipv6": 2
   },
   "mihomo_release": {
@@ -188,37 +188,37 @@
   "outputs": {
     "domains_txt": {
       "file": "threat-intel-domains.txt",
-      "bytes": 18181261,
-      "sha256": "c578b61f6d4d626f4262858535ecab8a62f84a3d1a2454f79b2a214a11538291",
-      "lines": 1011392
+      "bytes": 18152388,
+      "sha256": "61564296d1462f3aabfef3ea9e69238feb9a5e08504f8d2a140fcf43481b4350",
+      "lines": 1009711
     },
     "ips_txt": {
       "file": "threat-intel-ips.txt",
-      "bytes": 781248,
-      "sha256": "e059e1599ca0624fa2b60bfd313b4eeb71efb9ef7c72c27345c865c0e63ce957",
-      "lines": 54724
+      "bytes": 792663,
+      "sha256": "ad17e0d72beb901ade14fe917a4f0258b46924015129afc311fd6893fb7bd781",
+      "lines": 55514
     },
     "domains_mrs": {
       "file": "threat-intel-domains.mrs",
-      "bytes": 6635009,
-      "sha256": "28766d2ee78091aac5f86cc76941120a02fa0c9b77ad1046495f06a7da4902ee",
+      "bytes": 6476117,
+      "sha256": "b8006e4931b2a15a1b127edcb1bfb3db7771616f89c5b4e6c028119ada570ab4",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 0,
       "expected_behavior_byte": 0,
-      "unpacked_bytes": 11220828,
-      "entry_count": 1011392
+      "unpacked_bytes": 11208245,
+      "entry_count": 1009711
     },
     "ips_mrs": {
       "file": "threat-intel-ips.mrs",
-      "bytes": 124055,
-      "sha256": "cb2203a648f5b1bd3854005889bb4e8cb5ca864ff175783f424863d89ea7dd50",
+      "bytes": 125964,
+      "sha256": "e5b3b382f3ca42f6e5a7068191b16cfeb62ec415a9b0d66f73bab0156d7b392e",
       "zstd_magic": true,
       "mrs_magic": true,
       "behavior_byte": 1,
       "expected_behavior_byte": 1,
-      "unpacked_bytes": 1488574,
-      "entry_count": 54724
+      "unpacked_bytes": 1507966,
+      "entry_count": 55514
     }
   },
   "mihomo_commands": {
@@ -258,11 +258,11 @@
     "exit_code": 0,
     "successful": true,
     "output": [
-      "time=\"2027-01-01T23:41:35.644996400Z\" level=info msg=\"Start initial configuration in progress\"",
-      "time=\"2027-01-01T23:41:35.645564800Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
-      "time=\"2027-01-01T23:41:35.645564800Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
-      "time=\"2027-01-01T23:41:35.649985400Z\" level=info msg=\"Initial configuration complete, total time: 4ms\"",
-      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-tzPcOT\\config.yaml test is successful"
+      "time=\"2027-01-02T13:46:48.492415100Z\" level=info msg=\"Start initial configuration in progress\"",
+      "time=\"2027-01-02T13:46:48.492415100Z\" level=info msg=\"Geodata Loader mode: memconservative\"",
+      "time=\"2027-01-02T13:46:48.492415100Z\" level=info msg=\"Geosite Matcher implementation: succinct\"",
+      "time=\"2027-01-02T13:46:48.495555400Z\" level=info msg=\"Initial configuration complete, total time: 3ms\"",
+      "configuration file C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\dsh-threat-intel-mrs-stage-XODQHv\\config.yaml test is successful"
     ]
   }
 }

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-01T23:43:45.702Z",
+  "generated_at": "2027-01-02T13:48:09.807Z",
   "tool": "@adguard/hostlist-compiler",
   "version": "3.0.0",
   "output": {
     "header_lines": 6,
-    "compiler_compiled_rule_lines": 1269303,
-    "rule_lines": 1269267,
-    "distinct_rules": 1269267,
+    "compiler_compiled_rule_lines": 1269974,
+    "rule_lines": 1269938,
+    "distinct_rules": 1269938,
     "duplicates_in_output": 0,
     "denyallow_modified_rules": 28,
     "allowlisted_block_rules_removed": 36,
@@ -15,8 +15,8 @@
     "uppercase_rules": 0,
     "invalid_rule_lines": 0,
     "invalid_rule_examples": [],
-    "bytes": 27485092,
-    "sha256": "24eb163726afec9e81bfc70463dc6b72a97b98c9573c10094e3933ed1512cc86",
+    "bytes": 27508823,
+    "sha256": "c1b1ca73249eeba59b2c498959d498be9107c21bb82a58314454a72d5c34fe58",
     "ordering": "rule order as emitted by the compiler; not claimed to be host-order provenance"
   },
   "raw_snapshots_scanned": 86,
@@ -162,10 +162,10 @@
     {
       "seq": 106,
       "raw_file": "seq-106.txt",
-      "hosts_mapping_lines": 13129,
-      "hosts_hostname_occurrences": 13130,
+      "hosts_mapping_lines": 13130,
+      "hosts_hostname_occurrences": 13131,
       "bare_hostname_lines": 0,
-      "normalized_lines": 13117,
+      "normalized_lines": 13118,
       "normalized_file": "host-rules-check\\normalized\\seq-106.hosts.txt"
     },
     {
@@ -804,10 +804,10 @@
     {
       "seq": 106,
       "raw_file": "seq-106.txt",
-      "hosts_mapping_lines": 13129,
-      "hosts_hostname_occurrences": 13130,
+      "hosts_mapping_lines": 13130,
+      "hosts_hostname_occurrences": 13131,
       "bare_hostname_lines": 0,
-      "normalized_lines": 13117,
+      "normalized_lines": 13118,
       "normalized_file": "host-rules-check\\normalized\\seq-106.hosts.txt"
     },
     {
@@ -894,16 +894,16 @@
     }
   ],
   "totals": {
-    "hosts_mapping_lines": 13476,
-    "hosts_hostname_occurrences": 13477,
+    "hosts_mapping_lines": 13477,
+    "hosts_hostname_occurrences": 13478,
     "bare_hostname_lines": 31799,
-    "host_rule_line_occurrences": 45275,
-    "hostname_occurrences": 45276,
-    "raw_host_rule_unique_hostnames": 44932,
-    "projected_network_block_domains": 1286255,
-    "projected_new_not_in_raw_host_rules": 1265193,
-    "unique_hostnames": 1310125,
-    "normalized_input_lines": 1310455,
+    "host_rule_line_occurrences": 45276,
+    "hostname_occurrences": 45277,
+    "raw_host_rule_unique_hostnames": 44933,
+    "projected_network_block_domains": 1287090,
+    "projected_new_not_in_raw_host_rules": 1266026,
+    "unique_hostnames": 1310959,
+    "normalized_input_lines": 1311289,
     "candidates_prefiltered_before_HLC_Validate": 14
   },
   "hlc_prefilter": {
@@ -995,14 +995,14 @@
       },
       {
         "seq": 106,
-        "line": 1913,
+        "line": 1914,
         "kind": "hosts",
         "hostname": "dig",
         "reason": "public-suffix-root-rejected-by-HLC-Validate"
       },
       {
         "seq": 106,
-        "line": 3309,
+        "line": 3310,
         "kind": "hosts",
         "hostname": "wpad",
         "reason": "public-suffix-root-rejected-by-HLC-Validate"
@@ -1023,22 +1023,22 @@
     "[info] Original length is 76",
     "[info] Original length is 347",
     "[info] Original length is 4",
-    "[info] Original length is 13117",
+    "[info] Original length is 13118",
     "[info] Original length is 1",
     "[info] Original length is 1",
-    "[info] Original length is 1265193",
+    "[info] Original length is 1266026",
     "[info] Lines trimmed.",
     "[info] Removed 51 comments",
-    "[info] The list was compressed from 1310455 to 1269303",
+    "[info] The list was compressed from 1311289 to 1269974",
     "[info] Deduplication removed 0 rules",
     "[info] Final newline inserted",
-    "[info] Final length of the list is 1269310"
+    "[info] Final length of the list is 1269981"
   ],
   "host_allowlist_application": {
     "allowlist_domains": 239,
     "candidate_hostnames_allowed_by_policy": 45,
-    "candidate_hostnames_expected_blocked": 1310067,
-    "candidate_hostnames_blocked_by_final_output": 1310067,
+    "candidate_hostnames_expected_blocked": 1310901,
+    "candidate_hostnames_blocked_by_final_output": 1310901,
     "candidate_hostnames_not_blocked_by_final_output": [],
     "candidates_not_blocked_by_original_compiler_validation": [
       "net.ar",
@@ -1549,9 +1549,9 @@
     "rule_comment": "Parent blocks that would cover an allowed subdomain are kept as block rules with $denyallow=<allowed domains>. This preserves blocking outside the allowed subtree without emitting a standalone @@ host allow rule. Rules wholly inside an allowed subtree are removed."
   },
   "reconciliation": {
-    "unique_hostnames": 1310125,
+    "unique_hostnames": 1310959,
     "unique_hostnames_allowed_by_host_allowlist": 45,
-    "unique_hostnames_expected_blocked": 1310067,
+    "unique_hostnames_expected_blocked": 1310901,
     "unique_hostnames_not_covered_by_output": 0,
     "names_not_covered_by_output": [],
     "names_not_covered_by_output_details": [],

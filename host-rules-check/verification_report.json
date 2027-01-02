@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T23:44:34.404Z",
+  "checked_at": "2027-01-02T13:48:42.081Z",
   "engine": {
     "package": "@adguard/tsurlfilter",
     "version": "7.0.1",
@@ -8,10 +8,10 @@
   },
   "input": {
     "file": "host-rules.adp.txt",
-    "bytes": 27485092,
-    "sha256": "24eb163726afec9e81bfc70463dc6b72a97b98c9573c10094e3933ed1512cc86",
+    "bytes": 27508823,
+    "sha256": "c1b1ca73249eeba59b2c498959d498be9107c21bb82a58314454a72d5c34fe58",
     "header_lines": 6,
-    "rule_lines": 1269267,
+    "rule_lines": 1269938,
     "denyallow_modified_rules": 28,
     "standalone_allow_rules": 0,
     "rules_all_lowercase_hostnames": true,
@@ -20,15 +20,15 @@
   "modes": [
     {
       "compatibility": "CoreLibs",
-      "engine_rules_count": 1269267,
+      "engine_rules_count": 1269938,
       "conversion_errors": 0,
       "conversion_error_examples": [],
-      "exact_document_requests_checked": 1269267,
-      "exact_script_requests_checked": 1269267,
-      "synthetic_subdomain_document_requests_checked": 1269267,
+      "exact_document_requests_checked": 1269938,
+      "exact_script_requests_checked": 1269938,
+      "synthetic_subdomain_document_requests_checked": 1269938,
       "host_allowlist_domains_checked": 239,
       "host_allowlist_host_and_subdomain_document_requests_checked": 478,
-      "exact_document_matched_as_host_level_network_rule": 1269267,
+      "exact_document_matched_as_host_level_network_rule": 1269938,
       "failures": {
         "exactDocument": {
           "count_at_least": 0,
@@ -51,15 +51,15 @@
     },
     {
       "compatibility": "Extension",
-      "engine_rules_count": 1269267,
+      "engine_rules_count": 1269938,
       "conversion_errors": 0,
       "conversion_error_examples": [],
-      "exact_document_requests_checked": 1269267,
-      "exact_script_requests_checked": 1269267,
-      "synthetic_subdomain_document_requests_checked": 1269267,
+      "exact_document_requests_checked": 1269938,
+      "exact_script_requests_checked": 1269938,
+      "synthetic_subdomain_document_requests_checked": 1269938,
       "host_allowlist_domains_checked": 239,
       "host_allowlist_host_and_subdomain_document_requests_checked": 478,
-      "exact_document_matched_as_host_level_network_rule": 1269267,
+      "exact_document_matched_as_host_level_network_rule": 1269938,
       "failures": {
         "exactDocument": {
           "count_at_least": 0,
